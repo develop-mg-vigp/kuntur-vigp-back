@@ -1,0 +1,8 @@
+﻿query GetAllVersionEntity($request: String) {
+  getAllVersionEntity(request: $request) {
+    version
+    updatedAt
+    entity
+    lastVersion
+  }
+}

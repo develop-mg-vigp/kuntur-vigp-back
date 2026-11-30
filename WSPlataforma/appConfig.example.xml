@@ -1,0 +1,1145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<appSettings>
+		<!-- CORS -->
+		<!--<add key="corsAllowedOrigins" value="https://plataformadigital.ecom.qas.protectasecuritycloud.pe,https://otro-origen.ejemplo.com,http://localhost:4200/" />-->
+		<add key="corsAllowedOrigins" value="" />
+		<!-- Rutas -->
+		<add key="pathPrincipal" value="C:\Laboratorio\{0}" />
+		<add key="pathpdf" value="C:\Laboratorio\" />
+		<!--CVQ-->
+		<add key="pathCotizacion" value="Cotizacion\" />
+		<add key="pathAgenciamiento" value="Agenciamiento\" />
+		<add key="pathPoliza" value="Poliza\" />
+		<add key="pathTransaccion" value="Poliza\" />
+		<add key="pathExcel" value="D:\\{0}" />
+		<add key="rutaExcel" value="Laboratorio\Excel\demo-{0}.xlsx" />
+		<add key="rutaExcelVCF" value="D:\doc_templates\cobranzas\qa_prod\" />
+		<add key="pathMovementsVCF" value="D:\doc_templates\cobranzas\qa_prod\" />
+
+		<!-- DGC - VIGP CARGA DOCUMENTOS - 23/01/2024 - INICIO -->
+		<add key="pathRutaDocumentosVIGP" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\vigp\" />
+		<add key="pathRutaDocumentosDEV" value="\\Prtsrvnasapp\QA\pry_devoluciones\" />
+		<!--<add key="documentsListVIGP" value="file_del_cliente,solicitud_del_seguro,cotizacion_oficial_de_firma,informacion_complementaria,constancia_de_pago,formato_pep,declaracion_jurada_de_antecedentes,declaracion_de_fondos,informe_pep,documentos_de_sustento_de_origen_de_fondos,cronograma_de_pagos,cuadro_de_rescate,declaracion_jurada_del_perfil_inversionista,dni_del_cliente,dni_de_beneficiarios_menores_de_edad,voucher_de_pago,ficha_reniec_asegurado_contratante,ficha_reniec_beneficiarios,reporte_experian,otros" />-->
+		<!--<add key="documentsNumbVIGP" value="0,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3" />-->
+		<add key="documentsListVIGP" value="file_del_cliente,file_del_cliente_firmado,solicitud_del_seguro,solicitud_del_seguro_firmado,cotizacion_oficial_de_firma,informacion_complementaria,constancia_de_pago,formato_pep,declaracion_jurada_de_antecedentes,declaracion_de_fondos,informe_pep,declaracion_jurada_del_perfil_inversionista,documentos_de_sustento_de_origen_de_fondos,dni_del_cliente,dni_de_beneficiarios_menores_de_edad,voucher_de_pago,ficha_reniec_asegurado_contratante,ficha_reniec_beneficiarios,reporte_experian,otros" />
+		<add key="documentsNumbVIGP" value="6,7,8,9,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,3" />
+		<!-- 1: AUTOGENERADO / 2: MANUAL / 3: OTROS / 4: OTROS ARCHIVOS / 5: OTROS ARCHIVOS FRONT / 6: FILE DEL CLIENTE / 7: FILE DEL CLIENTE FIRMADO / 8: AUTOGENERADO DOC LINEA DE TIEMPO / 9: Autogenerar doc linea de tiempo firmado   -->
+		<add key="vigpCodProduct" value="6" />
+		<!-- DGC - VIGP CARGA DOCUMENTOS - 23/01/2024 - FIN -->
+		<add key ="pathInsuredPolicyReport" value ="D:\doc_templates\reportes\dev\Template_Insured_Policy.xlsx"/>
+		<!-- DGC - VIGP FIRMA ELECTRÓNICA - 26/06/2024 - INICIO -->
+		<add key="usernameVIGP" value="" />
+		<add key="passwordVIGP" value="" />
+		<add key="idOrganizacionVIGP" value="PROTECTA" />
+		<add key="subscriptionKeyVIGP" value="" />
+		<add key="tipoFirmaVIGP" value="FE" />
+
+		<!-- INICIO  NO SE SI SE DEBE COMENTAR O NO ¿?-->
+		<add key="documentotipoVIGP" value="21" />
+		<add key="documentoproductoVIGP" value="VI" />
+		<add key="documentocreadorfirmacorreoVIGP" value="administrador@protecta.pe" />
+		<!-- FIN NO SE SI SE DEBE COMENTAR O NO ¿?-->
+
+
+		<add key="apiFirmaElectronicaVIGP" value="https://test36.davicloud.com/API/sign/v1/api_rest.php/" />
+		<add key="apiVerfificarConectividadVIGP" value="servicio" />
+		<add key="apiSolicitarTokenVIGP" value="access_token" />
+		<add key="apiRegistroFirmanteVIGP" value="registra_firmante" />
+		<add key="apiRegistroDocumentoVIGP" value="registra_documento_comercializacion" />
+		<add key="apiIniciarProcesoFirmaVIGP" value="proceso_firma_comercializacion" />
+		<!-- DGC - VIGP FIRMA ELECTRÓNICA - 26/06/2024 - FIN -->
+
+		<add key="pathImpresion" value="\\PRTSRVS3D1\doc_generated\carga_masiva\qa\" />
+		<!--<add key="pathImpresionNas" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\" />-->
+		<add key="pathImpresionTras" value="D:\doc_generated\carga_masiva\qa_test\" />
+		<add key="pathImpresionCovid" value="D:\doc_generated\carga_masiva\desa\covid\" />
+		<add key="pathImpresionSctr" value="\\PRTSRVS3D1\Laboratorio-des" />
+		<add key="pathImpresion73" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\vley\" />
+		<add key="pathImpresion72" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\vgrupo\" />
+		<add key="pathImpresion61" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\apersonales\" />
+		<add key="pathImpresion77" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\sctr\" />
+		<add key="pathImpresion71" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\vcredito\" />
+		<add key="pathImpresion74" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\vdevolucion\" />
+		<add key="pathImpresion716" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\vigp\" />
+		<add key="urlApiNas" value="https://serviciosqa.protectasecurity.pe/ApiNasPool/api/NasFile" />
+
+		<add key="simularPrimas" value="1"/>
+
+		<add key="pathSlip73" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\" />
+		<add key="pathSlip72" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\vgrupo\" />
+		<add key="pathSlip61" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\apersonales\" />
+		<add key="pathSlip77" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\sctr\" />
+		<add key="pathSlip71" value="\\Prtsrvnasapp\QA\doc_generated\cotizacion\qa_prod\desgravamen_vilp\" />
+		<add key="pathAdjuntos" value="Adjuntos\" />
+		<add key="pathMasivo" value="D:\ExeKunturLoadMassiveQA\LoadMasiveSCTR.exe" />
+		<!--<add key="pathMasivo" value="D:\ServiceInstallerQa_New\ServiceLoadMasiva.exe" />-->
+		<add key="pathImpresionExe" value="D:\executeservicewordqa\PrintPolicyDesktop.exe" />
+		<add key="pathToExePdf" value="D:\wkhtmltopdf\bin\wkhtmltopdf.exe" />
+		<add key="pathSlipSctr" value="\\PRTSRVS3D1\doc_generated\cotizacion\vt7\sctr" />
+		<add key="pathSlipCotizacionDes" value="D:\doc_generated\cotizacion\qa_prod\desgravamen_vilp" />
+		<!--<add key="pathCuadroPolicySctr" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\qa_prod\sctr\" />-->
+		<add key="pathCuadroPolicySctrNAS" value="carga_masiva\qa_prod\sctr\" />
+		<add key="reportPath" value="D:\ReportesGenerados\"/>
+		<add key="pathSLA" value="D:\doc_templates\reportes\dev\"/>
+		<add key="reportPathRPTDetalleResumen" value="C:\ReportesGenerados\RPTDetalleResumen" />
+
+		<add key="reportPathPreliminay" value="D:\ReportesGenerados\Preliminary"/>
+		<!--INI MMQ 14-04-2021 REQ-SCTR-002 FIN-->
+		<add key="reportPathBroker" value="D:\ReportesGenerados\AsessorBroker"/>
+		<!--INI MMQ 03-05-2021 REQ-SCTR-004 FIN-->
+		<add key="reportPathClossing" value="D:\ReportesGenerados\ClossingReport"/>
+		<!--INI MMQ 09-06-2021 REQ-SCTR-005 FIN-->
+		<add key="reportPathCreditNote" value="D:\ReportesGenerados\CreditNote"/>
+		<!--INI MMQ 09-06-2021 REQ-SCTR-003 FIN-->
+		<add key="reportPathCtaXcobrar" value="D:\ReportesGenerados\CtaXcobrar"/>
+		<!--INI TAS 02-07-2021 REQ-SCTR-005 FIN-->
+		<add key="reportPathRPTSoat" value="D:\ReportesGenerados\RPTSoat"/>
+		<!--INI TAS 02-07-2021 REQ-SCTR-005 FIN-->
+		<add key="reportPathTramasH" value="D:\ReportesGenerados\TramasHistoricas"/>
+		<!--INI DGC 08-02-2023 REQ-SCTR-005 FIN-->
+		<add key="reportPathRPTProviComisiones" value="D:\ReportesGenerados\RPTProviComisiones\"/>
+		<!--YVO 28-12-2022 REQ-REPORTE PROVISIONES-->
+		<add key="reportOnlineInterfaceContable" value="D:\Reportes_OnlineDB\Contable"/>
+		<add key="reportOnlineInterfaceOperativo" value="D:\Reportes_OnlineDB\Operativo"/>
+		<!-- INI SD-72290 - 01-09-2025 -->
+		<add key="reportOnlineInterfaceCentroCostos" value="D:\Reportes_OnlineDB\CentroCostos"/>
+		<!-- FIN SD-72290 - 01-09-2025 -->
+		<add key="reportOnlineInterfaceOperativoRes" value="D:\Reportes_OnlineDB\OperativoRes"/>
+		<add key="reportOnlineInterfaceCBCO" value="D:\Reportes_OnlineDB\ControlBancario"/>
+		<add key="reportOnlinePrelError" value="D:\Reportes_OnlineDB\PreliminarERR"/>
+		<add key="reportInmobControlSeg" value="D:\Reportes_Inmobiliarias\ControlSeguimiento"/>
+		<add key="reportInmobCierre" value="D:\Reportes_Inmobiliarias\Cierre"/>
+		<!--INI MMQ 04-04-2023 FIN-->
+
+		<add key="exePath" value="D:\AppBackground\AppBackground.exe"/>
+		<!-- <add key="exePathFastReport" value="D:\AppBackground\AppBackground.exe"/> -->
+		<!-- <add key="exePathFastReport" value="D:\AppFastReportQaAntiguo\AppFastReport.exe"/> -->
+		<add key="exePathFastReport" value="D:\AppFastReport\AppFastReport.exe"/>
+		<add key="exePathRepro" value="D:\AppBackground\AppReproceso\ReprocApp.exe"/>
+		<add key="jsonData" value="D:\doc_templates\carga_masiva\data\vidaley\qa_prod\dataJson.json"/>
+		<add key="constanciaProvisional73" value="10_Constancia_provisional.pdf"/>
+		<add key="constanciaProvisional77" value="5_Constancia_provisional.pdf"/>
+		<add key="reporteTramasHistoricas" value="D:\Reportes_Tramas_Historicas"/>
+
+		<add key="pathTramite" value="Tramite\" />
+
+		<add key="reportRentasRes" value="D:\Reportes_Rentas\Resumen"/>
+		<!--INI - 26/06/2025  | NUEVO CAMPO DE FECHA DE SOLICITUD-->
+		<add key="reportProvisionAuto" value="D:\Reportes_Rentas\Devoluciones"/>
+		<add key="reportProvisionDev" value="D:\Reportes_Rentas\Devoluciones"/>
+		<add key="reportPagoDev" value="D:\Reportes_Rentas\Devoluciones"/>
+		<add key="reportSinResDev" value="D:\Reportes_Rentas\Devoluciones"/>
+		<!--FIN - 26/06/2025  | NUEVO CAMPO DE FECHA DE SOLICITUD-->
+		<add key="reportRentasDet" value="D:\Reportes_Rentas\Detalle"/>
+		<add key="usrNAS" value="" />
+		<add key="pwdNAS" value="" />
+		<!-- Poliza Electronica -->
+		<add key="outPoliza" value="cuadro-de-poliza" />
+		<add key="orderPoliza" value="condiciones-generales-pension.pdf;condiciones-particulares-pension.pdf;resumen-informativo-pension.pdf;solicitud-pension.pdf;constancia-pension.pdf;proforma_pension.pdf" />
+		<add key="epolicyEps1" value="1" />
+		<add key="epolicyEps2" value="2" />
+		<add key="epolicyEps3" value="3" />
+		<add key="amountActive" value="0" />
+		<add key="planName771" value="Póliza Electrónica_SCTR_Soles" />
+		<add key="planName772" value="Póliza Electrónica_SCTR_Soles" />
+
+		<!-- Datos Mapfre -->
+		<add key="mapfreRrtt" value="https://api.pre.mapfre.com.pe/app/rrtt/api/v1.0/{0}" />
+		<!--<add key="mapfreRrtt" value="http://localhost:8092/https://api.pre.mapfreperu.com/app/rrtt/api/v1.0/{0}" />-->
+		<add key="mapfreCore" value="https://api.pre.mapfre.com.pe/app/core/api/v1.0/{0}" />
+		<!--<add key="mapfreCore" value="http://localhost:8092/https://api.pre.mapfreperu.com/app/core/api/v1.0/{0}" />-->
+		<add key="codAplicacion" value="INT" />
+		<add key="codUsuarioMP" value="protecta" />
+		<add key="codAgente" value="28598" />
+		<add key="codCia" value="3" />
+		<add key="codRamo" value="702" />
+		<add key="codUsuarioConfig" value="168" />
+		<add key="mcaEmiteSalud" value="N" />
+		<add key="login" value="login" />
+		<add key="cotizar" value="sctr/cotizacion" />
+		<add key="ajustarTasa" value="sctr/tasa/ajustar" />
+		<add key="validarCliente" value="sctr/cliente/validar" />
+		<add key="validarAsegurado" value="sctr/asegurado/validar" />
+		<add key="validarList" value="CF;CP;CI;CO;MO;DE" />
+		<add key="emitir" value="sctr/poliza/emitir" />
+		<add key="declarar" value="sctr/poliza/declarar" />
+		<add key="polizaDocumentoKey" value="documento/poliza" />
+		<add key="constanciaDocumentoKey" value="sctr/documento/constancia" />
+		<add key="condicionadoDocumentoKey" value="sctr/documento/condicionado" />
+		<add key="procedimientoDocumentoKey" value="sctr/documento/procedimientosiniestros" />
+		<add key="clinicaDocumentoKey" value="sctr/documento/clinicasafiliadas" />
+		<add key="reciboDocumentoKey" value="documento/recibo" />
+		<add key="transaccion1" value="polizaDocumentoKey;constanciaDocumentoKey;condicionadoDocumentoKey;procedimientoDocumentoKey;clinicaDocumentoKey;reciboDocumentoKey" />
+		<!--Emision-->
+		<add key="transaccion4" value="polizaDocumentoKey;constanciaDocumentoKey;condicionadoDocumentoKey;procedimientoDocumentoKey;clinicaDocumentoKey;reciboDocumentoKey" />
+		<!--Renovar-->
+		<add key="transaccion2" value="constanciaDocumentoKey;reciboDocumentoKey" />
+		<!--Inclusion-->
+		<add key="tipoImpresion" value="S"/>
+		<add key="nomCategoriaMP" value="Empleados"/>
+		<add key="mcaValidar" value="S"/>
+		<add key="mcaExoneraSueldoC" value="N"/>
+		<add key="mcaExoneraSueldoP" value="N"/>
+		<add key="mcaSueldoTopeC" value="N"/>
+		<add key="mcaSueldoTopeP" value="N"/>
+		<add key="renovacion" value="TABLE35"/>
+		<add key="tipDocumento" value="TABLE5645"/>
+		<add key="cargo" value="TABLE283"/>
+		<add key="profesion" value="TABLE222"/>
+		<add key="actividadEconomica" value="TABLE611"/>
+		<add key="estadoCivil" value="TABLE14"/>
+		<add key="nacionalidad" value="TABLE5518"/>
+		<add key="departamento" value="PROVINCE"/>
+		<add key="provincia" value="TAB_LOCAT"/>
+		<add key="distrito" value="MUNICIPALITY"/>
+		<add key="tipDomicilio" value="TABLE600"/>
+		<add key="tipNumero" value="TABLE603"/>
+		<add key="tipInterior" value="TABLE602"/>
+		<add key="tipZona" value="TABLE603"/>
+		<add key="codPostal" value="CODPOST"/>
+		<add key="pkg_Integracion" value="PKG_INTEGRA_SCTR_MPE.{0}" />
+		<add key="tableKey" value="SEL_TIPO_MAPFRE" />
+		<add key="ubigeoKey" value="SEL_UBIGEO_MAPFRE" />
+		<add key="equiTransaccionKey" value="equiTransaccion{0}" />
+		<add key="equiTransaccion1" value="EM" />
+		<add key="equiTransaccion2" value="IN" />
+		<add key="equiTransaccion4" value="DE" />
+		<add key="equiTransaccionDE" value="4" />
+		<add key="equiTransaccionIN" value="2" />
+		<add key="equiTransaccionEM" value="1" />
+		<add key="msjDireccion" value="Dirección - " />
+		<add key="msjTelefono" value="Teléfono - " />
+		<add key="msjContacto" value="Contacto - " />
+		<add key="msjCiiu" value="CIIU - " />
+		<add key="msjCliente360" value="El contratante no cuenta con algún dato requerido para cotizar. &lt;br&gt; Debe registrar los siguientes datos en el aplicativo Cliente 360: &lt;br&gt; {0}" />
+		<add key="mProvicional" value="S" />
+		<add key="aprobadoMapfre" value="0;9834" />
+		<add key="pendienteActivo" value="1" />
+		<add key="usuarioWS" value="" />
+		<add key="passwordWS" value="" />
+		<add key="sinToken" value="No se generó el token correctamente" />
+		<add key="errorMapfre" value="El servicio Mapfre no se encuentra disponible" />
+		<add key="primaMinimaMapfre" value="100" />
+
+		<!-- Datos Tarifario -->
+		<!--Calidad-->
+		<!--<add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/search">-->
+		<!--<add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/getRate" />
+		<add key="tarifarioToken" value="https://tarifario.protectasecurity.pe/auth/realms/soat/protocol/openid-connect/token" />
+		<add key="tarifarioUser" value="" />
+		<add key="tarifarioPwd" value="" />-->
+
+		<add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/search" />
+		<add key="tarifarioToken" value="https://tarifario.protectasecurity.pe/auth/realms/soat/protocol/openid-connect/token" />
+		<add key="tarifarioUser" value="" />
+		<add key="tarifarioPwd" value="" />
+
+		<!--Datos Tarifario 01/2022 
+		<add key="tarifario" value="https://protecta.devmente.io/kuntur/api/tariff/search" />
+		<add key="tarifarioToken" value="https://protecta.devmente.io/auth/realms/soat/protocol/openid-connect/token" />
+		<add key="tarifarioUser" value="" />
+		<add key="tarifarioPwd" value="" />-->
+
+		<!-- Datos Tarifario Produccion 08062023 se modifico HJCG
+		<add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/search" /> -->
+		<!-- <add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/getRate" /> 
+		<add key="tarifarioToken" value="https://tarifario.protectasecurity.pe/auth/realms/soat/protocol/openid-connect/token" />
+		<add key="tarifarioUser" value="" />
+		<add key="tarifarioPwd" value="" />-->
+
+		<!-- FIN Datos Tarifario Produccion 08062023 se modifico HJCG -->
+
+
+		<!-- INI Tarifario VIGP-->
+
+		<!--Desarrollo-->
+		<!--<add key="listaTarifariosVIGP" value="https://api.vdiv.dev.protectasecuritycloud.pe/v1/tariff/list" />
+		<add key="planesTarifarioVIGP" value="https://api.vdiv.dev.protectasecuritycloud.pe/v1/tariff/{0}/plan/list" />
+		<add key="tarifarioVIGP" value="https://api.vdiv.dev.protectasecuritycloud.pe/v1/tariff/{0}/plan/{1}" />-->
+		<!--Calidad-->
+		<add key="listaTarifariosVIGP" value="https://api.vdiv.qas.protectasecuritycloud.pe/v1/tariff/list" />
+		<add key="planesTarifarioVIGP" value="https://api.vdiv.qas.protectasecuritycloud.pe/v1/tariff/{0}/plan/list" />
+		<add key="tarifarioVIGP" value="https://api.vdiv.qas.protectasecuritycloud.pe/v1/tariff/{0}/plan/{1}" />
+		<add key="authtarifarioVIGP" value="https://api.vdiv.qas.protectasecuritycloud.pe/v1/auth/login" />
+		<!--Prod-->
+		<!--<add key="listaTarifariosVIGP" value="" />
+		<add key="planesTarifarioVIGP" value="" />
+		<add key="tarifarioVIGP" value="" />-->
+
+		<!-- FIN Tarifario VIGP-->
+		
+		<!-- Registro Negativo-->
+		<!-- Calidad-->
+		<add key="pathRegistroNegativo" value="https://serviciosqa.protectasecurity.pe/RegNegativoApiQA/API/REGNEGATIVO/getCoincidenceRegNegativo" />
+		
+		<!-- Prod-->
+		<!--<add key="pathRegistroNegativo" value="https://servicios.protectasecurity.pe/RegNegativoApi/API/REGNEGATIVO/getCoincidenceRegNegativo" /> -->
+		
+		<!-- Fin Registro Negativo-->
+
+		<!-- Scoring VIGP-->
+		<!--Desarrollo-->
+		<!--<add key="CalculateScoreVIGP" value="https://localhost:7126/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" /> -->
+		<!--Calidad-->
+		<add key="CalculateScoreVIGP" value="https://protectavigp.protectasecurity.pe/backend/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" /> 
+		<!--<add key="CalculateScoreVIGP" value="https://servicios360.protectasecurity.pe/qa/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" />-->
+		<!--Prod-->
+		<!--<add key="CalculateScoreVIGP" value="" />-->
+		<!-- FIN Scoring VIGP-->
+
+		<!-- Url de servicios -->
+		<add key="cliente360Reniec" value="https://serviciosqa.protectasecurity.pe/WSClientReniec/api/Cliente/Manage/GestionarClienteReniec" />
+		<add key="cliente360" value="https://serviciosqa.protectasecurity.pe/ApiWSGClienteQA/api/{0}" />
+		<!--<add key="cliente360" value="https://soatservicios.protectasecurity.pe/WSGCliente/Api/{0}" />-->
+		<!-- DEV -->
+		<!--<add key="PagoGeneraCIP" value="https://servicios.protectasecurity.pe/WSPlataformaDigitaldev/api/Pago/pagoefectivo/generarcip" />-->
+		<!-- QA -->
+		<!-- <add key="PagoGeneraCIP" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/Pago/pagoefectivo/generarcip" />-->
+		<add key="PagoGeneraCIP" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/Pago/pagoefectivo/generarcip" />
+		<!--PROD-->
+		<!--<add key="PagoGeneraCIP" value="https://servicios.protectasecurity.pe/WSPlataformaDigital/api/Pago/pagoefectivo/generarcip" />-->
+		<add key="sunatBase" value="http://172.23.2.103:82" />
+		<!--<add key="pagosBase" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/{0}" />-->
+		<add key="pagosBase" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/{0}" />
+		<add key="pagosBaseKushki" value="https://serviciosqa.protectasecurity.pe/wspdqas/api/{0}" />
+		<!--<add key="pagosBaseNiubiz" value ="https://serviciosqa.protectasecurity.pe/wspdqas/api/{0}" />-->
+		<!--<add key="pagosBaseNiubiz" value ="https://servicesdev.protectasecurity.pe/wspd/api/{0}" />-->
+		<add key="pagosBaseNiubiz" value ="https://serviciosqa.protectasecurity.pe/wspdqas/api/{0}" />
+		<!-- <add key="pagosBase" value="http://190.216.170.173/apistaging/api/{0}" /> -->
+		<!--<add key="pagosBase" value="http://190.216.170.173/apitime7/api/{0}" />-->
+		<!--<add key="pagosBase" value="https://servicios.protectasecurity.pe/WSPlataformaDigital/api/{0}" />-->
+		<add key="consultarCliente" value="Cliente/GestionarCliente" />
+		<add key="consultarCliente1" value="Cliente/GestionarClienteReniec" />
+		<add key="pagosCanal" value="codechannel/obtenertipopagocanal/" />
+		<add key="visaToken" value="pago/GenerateVisaSecurityToken" />
+		<add key="niubizToken" value ="pago/niubiz/token" />
+		<add key="pagoKushki" value="pago/kushki" />
+		<add key="tiposPagoKushki" value="pago/tipo/obtener" />
+
+		<add key="pagoEfectivo" value="Pago/getProductosPE" />
+		<add key="pagoEfectivo1" value="Pago/getProductosPE" />
+		<add key="PagoGeneraCIP_Multiple" value="https://serviciosqa.protectasecurity.pe/wspdqas/api/pago/pagoEfectivo/generarCIP" />
+		<add key="PagoGeneraCIP_Kushki" value="https://serviciosqa.protectasecurity.pe/wspdqas/api/pago/kushki" />
+		<!--Tramas-->
+		<add key="planillaMax" value="150000" />
+		<add key="topeLey" value="20000" />
+		<add key="riesgoDefaultAP" value="Empleado" />
+
+		<!--Datos NAS-->
+		<!--QA-->
+		<add key="usrNAS" value=""/>
+		<add key="pwdNAS" value=""/>
+		<add key="pathNAS" value="@\\Prtsrvnasapp\QA"/>
+		<!--LOCAL
+		<add key="usrNAS" value=""/>
+		<add key="pwdNAS" value=""/>
+		<add key="pathNAS" value="@\\10.10.1.56\"/>-->
+
+		<!--Vida Devolucion ATP -->
+		<add key="docSuspension" value="Suspension_Poliza" />
+		<add key="rutaTemplateSusp" value="D:\doc_templates\carga_masiva\templates\ATP\" />
+		<add key="rutaTmpSusp" value="D:\doc_temporales\carga_masiva\ATP\" />
+		<add key="rutaDestinoSusp" value="\\Prtsrvnasapp\QA\doc_generated\carga_masiva\ATP_Carta_QA\" />
+		<add key="rutaLogVDP" value="D:/log/VDP/" />
+
+		<!-- Configuracion -->
+		<add key="systemCode" value="1"/>
+		<add key="codigo_OK" value="0"/>
+		<add key="codigo_NO" value="1"/>
+		<add key="codigo_NO_EPS" value="-1"/>
+		<add key="pensionKey" value="1"/>
+		<add key="pensionOldKey" value="120"/>
+		<add key="saludKey" value="2"/>
+		<add key="saludOldKey" value="130"/>
+		<add key="vidaLeyKey" value="1"/>
+		<add key="covidKey" value="2"/>
+		<add key="accPersonalesKey" value="10"/>
+		<add key="vidaGrupoKey" value="42"/>
+		<add key="sctrBranch" value="77"/>
+		<add key="vidaGrupoBranch" value="72"/>
+		<add key="vidaLeyBranch" value="73"/>
+		<add key="accidentesBranch" value="61"/>
+		<add key="vidaIndividualBranch" value="71"/>
+		<add key="desgravamenBranch" value="74"/>
+		<add key="rentaEstIndiv" value="3"/>
+		<add key="rentaEstGrupal" value="7"/>
+		<add key="perfilEstIndiv" value="3"/>
+		<add key="perfilEstGrupal" value="7"/>
+		<add key="productoKey0" value="SCTR SALUD / SCTR PENSIÓN"/>
+		<add key="productoKey771" value="SCTR PENSIÓN"/>
+		<add key="productoKey772" value="SCTR SALUD"/>
+		<add key="productoKey731" value="VIDA LEY"/>
+		<add key="productoKey61" value="ACCIDENTES PERSONALES"/>
+		<add key="productoKey722" value="VIDA GRUPO"/>
+		<add key="productoKey74" value="DESGRAVAMEN"/>
+		<add key="productoKey71" value="VIDA INDIVIDUAL"/>
+		<add key="comercioKey" value="PTR" />
+		<add key="codAppCliente" value="SCTR"/>
+		<add key="documentAuth" value="2;4;6" />
+		<add key="documentAuth0" value="1;2;4;6" />
+		<add key="documentAuth2" value="1" />
+		<add key="documentAuth3" value="1" />
+		<add key="documentAuth4" value="1" />
+		<add key="documentAuth6" value="1;2;4;6" />
+		<add key="documentAuth7" value="1" />
+		<add key="documentAuth8" value="1;2;4;6" />
+		<add key="documentAuth99" value="1" />
+		<add key="documentAuth11" value="1;2" />
+		<add key="documentAuth12" value="1;2" />
+		<add key="documentAuth13" value="2;4;6;14" />
+		<add key="documentAuth18" value="2;4" />
+		<add key="typefactura6" value="1;2" />
+		<add key="typefactura8" value="1;2" />
+		<add key="typefactura11" value="1;2" />
+		<add key="typefactura12" value="1;2" />
+		<add key="typefactura4" value="1;2" />
+		<add key="typefactura10" value="1;2" />
+		<add key="typefactura14" value="1;2" />
+		<add key="statusList22" value="1;2;3;4" />
+		<add key="statusList23" value="1;2;3;4;10;11;13" />
+		<add key="statusList27" value="1;2;3;4;10;11;13" />
+		<add key="statusList32" value="1;2;3;4;24" />
+		<add key="statusList33" value="1;2;3;4;10;11;13" />
+		<add key="statusList34" value="1;2;3;4;10;11;13" />
+		<add key="statusList36" value="1;2;3;4;10;11;13" />
+		<add key="statusList37" value="1;2;3;4;10;11;13" />
+		<add key="statusList36" value="1;2;3;4;10;11;13" />
+		<add key="statusList38" value="1;2;3;4;10;11;13" />
+		<add key="statusList133" value="2;3;4;5;10;11;13;16;17;18;19;20" />
+		<add key="statusList311" value="1;2;3;4;10;11;13" />
+		<add key="statusList312" value="1;2;3;4;10;11;13;23" />
+		<!-- INI AGF VIGP-->
+		<!--<add key="statusList318" value="1;3;27;6;28;29;30;4;31"/>-->
+		<add key="statusList318" value="1;27;6;28;29;30;4;31"/>
+		<add key="statusList418" value="34;35;4"/>
+		<!-- FIN AGF VIGP-->
+
+		<add key="activityExc" value="" />
+		<add key="renovacionExcProd2" value="" />
+		<add key="renovacionExcProd3" value="6;7" />
+		<add key="renovacionExcProd6" value="7" />
+		<add key="renovacionExcProd7" value="1;4;5;6;7" />
+		<add key="renovacionExcProd8" value="7" />
+		<add key="renovacionExcProd11" value="" />
+		<add key="renovacionExcProd12" value="" />
+		<add key="renovacionExcProd4" value="" />
+		<add key="renovacionExcProd10" value="" />
+		<add key="renovacionExcProd4" value="" />
+		<add key="freqRenovaction7" value="1;2;3;4;5" />
+		<add key="freqRenovaction0" value="6" />
+		<add key="freqRenovaction6" value="" />
+		<add key="freqRenovaction8" value="" />
+		<add key="freqRenovaction4" value="" />
+		<add key="freqRenovaction11" value="" />
+		<add key="freqRenovaction12" value="" />
+		<add key="renovacionExcEps0" value="" />
+		<add key="renovacionExcEps3" value="" />
+		<add key="renovacionExcEps1" value="" />
+		<add key="renovacionExcEps10" value="" />
+		<add key="freqRenovaction4" value="" />
+		<add key="renovacionExcEps2" value="6;7" />
+		<add key="ramoList21" value="77"/>
+		<add key="ramoList31" value="73"/>
+		<add key="ramoList61" value="61"/>
+		<add key="ramoList72" value="72"/>
+		<add key="ramoList81" value="72"/>
+		<add key="ramoList71" value="71"/>
+		<add key="ramoList74" value="74"/>
+
+		<add key="productoList" value="" />
+		<add key="productoList0" value="" />
+		<add key="productoList2" value="1;2" />
+		<add key="productoList21" value="1;2" />
+		<add key="productoList22" value="1;2" />
+
+		<add key="productoList23" value="1;2" />
+
+		<add key="productoList3" value="1" />
+		<add key="productoList31" value="1" />
+		<add key="productoList6" value="1;2;3;4;5;6;7;8" />
+		<add key="productoList61" value="1;2;3;4;5;6;7;8" />
+		<add key="productoList72" value="2;3;6" />
+		<add key="productoList73" value="1" />
+		<add key="productoList7" value="2" />
+		<add key="productoList71" value="2" />
+		<add key="productoList8" value="2;3;6" />
+		<add key="productoList81" value="2;3;6" />
+		<add key="productoList77" value="1;2" />
+		<add key="productoList11" value="1;2;3;4;5;6;7;8" />
+		<add key="productoList12" value="1;2;3;4;5;6;7;8" />
+		<add key="productoList111" value="1;2;3;4;5;6;7;8" />
+
+		<add key="productoList41" value="10" />
+		<add key="productoList74" value="2" />
+
+		<!-- Variables Pago Visa-Niubiz-->
+		<add key="Pagoweb71" value ="paycard" />
+		<add key="Pagoweb61" value ="web" />
+		<add key="Pagoweb72" value ="web" />
+		<add key="Pagoweb73" value ="web" />
+		<add key="Pagoweb74" value ="web" />
+		<add key="Pagoweb77" value ="web" />
+
+		<add key="CodProductAP" value="6;8"/>
+		<add key="ProdIndividual" value="1"/>
+		<add key="policy6" value="1;2" />
+		<add key="policy8" value="1;2" />
+		<add key="CharSpec" value="á,é,í,ó,ú,Á,É,Í,Ó,Ú,ñ,Ñ,º,°" />
+		<add key="excelFilas" value="5"/>
+		<add key="maxTimePDF" value="60"/>
+		<add key="personaNatural" value="1" />
+		<add key="personaJuridica" value="2" />
+		<add key="flatKey" value="" />
+		<add key="cotizacionKey" value="Adjuntos" />
+		<add key="movimientoKey" value="movimiento{0}" />
+		<add key="movimiento" value="Transacciones" />
+		<add key="movimiento1" value="Emision" />
+		<add key="movimiento11" value="Declaracion" />
+		<add key="movimiento2" value="Inclusion" />
+		<add key="movimiento3" value="Exclusion" />
+		<add key="movimiento4" value="Renovacion" />
+		<add key="movimiento5" value="Neteo" />
+		<add key="movimiento6" value="AnularMovimiento" />
+		<add key="movimiento7" value="Anular" />
+		<add key="movimiento8" value="Endoso" />
+		<add key="movimiento9" value="GenerarRecibos" />
+		<add key="movimiento10" value="Facturar" />
+		<add key="transaccionPoliza" value="2;3;4;5;8;11" />
+		<add key="anulacionPoliza" value="6;7;9;10" />
+		<add key="neteoKey" value="5" />
+		<add key="inclusionKey" value="I" />
+		<add key="exclusionKey" value="E" />
+		<add key="constanciaAll" value="constancia*" />
+		<add key="constanciaInc" value="constancia-inclusion*" />
+		<add key="constanciaExc" value="constancia-exclusion*" />
+		<add key="emailBK" value="jdelacruz@materiagris.pe" />
+		<add key="perfilExtKey" value="134" />
+		<add key="protectaKey" value="1"/>
+		<add key="mapfreKey" value="2"/>
+		<add key="grandiaKey" value="3"/>
+		<add key="renovacion1" value="12" />
+		<add key="renovacion2" value="6" />
+		<add key="renovacion3" value="3" />
+		<add key="renovacion4" value="2" />
+		<add key="renovacion5" value="1" />
+		<add key="renovacion6" value="1" />
+		<add key="renovacion7" value="1" />
+		<add key="renovacionM0" value="12" />
+		<add key="renovacionM1" value="1" />
+		<add key="renovacionM2" value="2" />
+		<add key="renovacionM3" value="3" />
+		<add key="renovacionM6" value="6" />
+		<add key="errorsede" value="SCTR-ERROR-SEDE-MAS-120-CARACTERES" />
+		<add key="minsede" value="120" />
+		<add key="rows0" value="11" />
+		<add key="rows173" value="12" />
+		<add key="rows120" value="12" />
+		<add key="rows2" value="12" />
+		<add key="rows61" value="12" />
+		<add key="rows161" value="12" />
+		<add key="rows261" value="12" />
+		<add key="rows361" value="12" />
+		<add key="rows461" value="12" />
+		<add key="rows561" value="12" />
+		<add key="rows661" value="12" />
+		<add key="rows761" value="12" />
+		<add key="rows861" value="12" />
+		<add key="rows961" value="12" />
+		<add key="rows1061" value="12" />
+		<add key="rows7" value="12" />
+		<add key="rows72" value="12" />
+		<add key="rows172" value="12" />
+		<add key="rows272" value="12" />
+		<add key="rows272" value="12" />
+		<add key="rows71" value="11" />
+		<add key="rows271" value="11" />
+		<add key="rows371" value="11" />
+		<add key="rows471" value="11" />
+		<add key="rows571" value="11" />
+		<add key="rows372" value="12" />
+		<add key="rows472" value="12" />
+		<add key="rows572" value="12" />
+		<add key="rows672" value="12" />
+		<add key="rows772" value="12" />
+		<add key="rows872" value="12" />
+		<add key="rows1074" value="1" />
+		<add key="rows1174" value="1" />
+		<add key="rows74" value="1" />
+		<add key="rows77" value="12" />
+		<add key="nombrePlanillaPL731" value="Póliza Electrónica_Vida Ley_Soles" />
+		<add key="nombrePlanillaPL611" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL612" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL613" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL614" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL615" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL616" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL617" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL618" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL721" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL722" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL723" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL724" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL725" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL726" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL771" value="Póliza Electrónica_SCTR_Soles" />
+		<add key="mesesGrati" value="1,7,8,12" />
+		<add key="timeout" value="180"/>
+		<add key="desTimeout" value="{'codError':'1', 'descError': 'La solicitud a superado el tiempo establecido' }"/>
+		<add key="comercio73" value="522591303" />
+		<add key="comercio72" value="522591303" />
+		<add key="comercio61" value="522591303" />
+		<add key="comercio71" value="522591303" />
+		<add key="comercio74" value="522591303" />
+
+		<add key="defaultUbigeo" value="150101"/>
+
+		<!-- http-->
+		<!--	
+    <add key="action77" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action73" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action61" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action72" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action71" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action74" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />		
+	-->
+		<!-- https-->
+
+		<add key="action77" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action73" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action61" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action72" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action71" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action74" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+
+		<add key="planMaestro61" value="3" />
+		<add key="planMaestro72" value="1" />
+		<add key ="rechazoEjecutivo" value="1"/>
+
+		<add key="productoList41" value="10" />
+		<add key="productoList74" value="2" />
+
+		<!-- Variables Pago Visa-Niubiz-->
+		<add key="Pagoweb71" value ="paycard" />
+		<add key="Pagoweb61" value ="web" />
+		<add key="Pagoweb72" value ="web" />
+		<add key="Pagoweb73" value ="web" />
+		<add key="Pagoweb74" value ="web" />
+		<add key="Pagoweb77" value ="web" />
+
+		<add key="CodProductAP" value="6;8"/>
+		<add key="ProdIndividual" value="1"/>
+		<add key="policy6" value="1;2" />
+		<add key="policy8" value="1;2" />
+		<add key="CharSpec" value="á,é,í,ó,ú,Á,É,Í,Ó,Ú,ñ,Ñ,º,°" />
+		<add key="excelFilas" value="5"/>
+		<add key="maxTimePDF" value="60"/>
+		<add key="personaNatural" value="1" />
+		<add key="personaJuridica" value="2" />
+		<add key="flatKey" value="" />
+		<add key="cotizacionKey" value="Adjuntos" />
+		<add key="movimientoKey" value="movimiento{0}" />
+		<add key="movimiento" value="Transacciones" />
+		<add key="movimiento1" value="Emision" />
+		<add key="movimiento2" value="Inclusion" />
+		<add key="movimiento3" value="Exclusion" />
+		<add key="movimiento4" value="Renovacion" />
+		<add key="movimiento5" value="Neteo" />
+		<add key="movimiento6" value="AnularMovimiento" />
+		<add key="movimiento7" value="Anular" />
+		<add key="movimiento8" value="Endoso" />
+		<add key="movimiento9" value="GenerarRecibos" />
+		<add key="movimiento10" value="Facturar" />
+		<add key="transaccionPoliza" value="2;3;4;5;8;11" />
+		<add key="anulacionPoliza" value="6;7;9;10" />
+		<add key="neteoKey" value="5" />
+		<add key="inclusionKey" value="I" />
+		<add key="exclusionKey" value="E" />
+		<add key="constanciaAll" value="constancia*" />
+		<add key="constanciaInc" value="constancia-inclusion*" />
+		<add key="constanciaExc" value="constancia-exclusion*" />
+		<add key="emailBK" value="jdelacruz@materiagris.pe" />
+		<add key="perfilExtKey" value="134" />
+		<add key="protectaKey" value="1"/>
+		<add key="mapfreKey" value="2"/>
+		<add key="renovacion1" value="12" />
+		<add key="renovacion2" value="6" />
+		<add key="renovacion3" value="3" />
+		<add key="renovacion4" value="2" />
+		<add key="renovacion5" value="1" />
+		<add key="renovacion6" value="1" />
+		<add key="renovacion7" value="1" />
+		<add key="renovacionM0" value="12" />
+		<add key="renovacionM1" value="1" />
+		<add key="renovacionM2" value="2" />
+		<add key="renovacionM3" value="3" />
+		<add key="renovacionM6" value="6" />
+		<add key="rows0" value="11" />
+		<add key="rows173" value="12" />
+		<add key="rows120" value="12" />
+		<add key="rows2" value="12" />
+		<add key="rows61" value="12" />
+		<add key="rows161" value="12" />
+		<add key="rows261" value="12" />
+		<add key="rows361" value="12" />
+		<add key="rows461" value="12" />
+		<add key="rows561" value="12" />
+		<add key="rows661" value="12" />
+		<add key="rows761" value="12" />
+		<add key="rows861" value="12" />
+		<add key="rows961" value="12" />
+		<add key="rows1061" value="12" />
+		<add key="rows7" value="12" />
+		<add key="rows72" value="12" />
+		<add key="rows172" value="12" />
+		<add key="rows272" value="12" />
+		<add key="rows272" value="12" />
+		<add key="rows71" value="11" />
+		<add key="rows271" value="11" />
+		<add key="rows371" value="11" />
+		<add key="rows471" value="11" />
+		<add key="rows571" value="11" />
+		<add key="rows372" value="12" />
+		<add key="rows472" value="12" />
+		<add key="rows572" value="12" />
+		<add key="rows672" value="12" />
+		<add key="rows772" value="12" />
+		<add key="rows872" value="12" />
+		<add key="rows1074" value="1" />
+		<add key="rows1174" value="1" />
+		<add key="rows74" value="1" />
+		<add key="rows73" value="12" />
+		<add key="rows61" value="12" />
+		<add key="rows72" value="12" />
+		<add key="rows71" value="11" />
+		<add key="rows74" value="1" />
+		<add key="nombrePlanillaPL731" value="Póliza Electrónica_Vida Ley_Soles" />
+		<add key="nombrePlanillaPL611" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL612" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL613" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL614" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL615" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL616" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL617" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL618" value="Póliza Electrónica_Accidentes_Personales" />
+		<add key="nombrePlanillaPL721" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL722" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL723" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL724" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL725" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL726" value="Póliza Electrónica_Vida_Grupo" />
+		<add key="nombrePlanillaPL771" value="Póliza Electrónica_SCTR_Soles" />
+		<add key="mesesGrati" value="1,7,8,12" />
+		<add key="timeout" value="180"/>
+		<add key="desTimeout" value="{'codError':'1', 'descError': 'La solicitud a superado el tiempo establecido' }"/>
+		<add key="timeoutTarifario" value="210"/>
+		<add key="comercio73" value="522591303" />
+		<add key="comercio72" value="522591303" />
+		<add key="comercio61" value="522591303" />
+		<add key="comercio71" value="522591303" />
+		<add key="comercio74" value="522591303" />
+		<!--http-->
+		<!--
+    <add key="action77" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action73" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action61" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action72" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action71" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />
+    <add key="action74" value="http://190.216.170.173/apistaging/api/pago/formresponse/9" />		
+    -->
+		<!--https-->
+
+		<add key="action77" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action73" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action61" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action72" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action71" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+		<add key="action74" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/pago/formresponse/9" />
+
+		<add key="planMaestro61" value="3" />
+		<add key="planMaestro72" value="1" />
+		<add key ="rechazoEjecutivo" value="1"/>
+
+		<add key="planMaestro71" value="1" />
+		<add key="planMaestro74" value="1" />
+
+		<add key="timeoutUrl771" value="extranet/request-status" />
+		<add key="timeoutUrl772" value="extranet/policy-transactions" />
+		<add key="timeoutUrl774" value="extranet/policy-transactions" />
+		<add key="timeoutUrl730" value="extranet/request-status" />
+		<add key="timeoutUrl731" value="extranet/request-status" />
+		<add key="timeoutUrl732" value="extranet/policy-transactions-all" />
+		<add key="timeoutUrl7314" value="extranet/policy-transactions-all" />
+		<add key="timeoutUrl734" value="extranet/policy-transactions-all" />
+		<add key="timeoutUrl738" value="extranet/policy-transactions-all" />
+		<add key="timeoutUrl610" value="extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="timeoutUrl611" value="extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="timeoutUrl6111" value="extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="timeoutUrl612" value="extranet/accidentes-personales/consulta-poliza" />
+		<add key="timeoutUrl614" value="extranet/accidentes-personales/consulta-poliza" />
+		<add key="timeoutUrl618" value="extranet/accidentes-personales/consulta-poliza" />
+		<add key="timeoutUrl720" value="extranet/vida-grupo/consulta-cotizacion" />
+		<add key="timeoutUrl721" value="extranet/vida-grupo/consulta-cotizacion" />
+		<add key="timeoutUrl722" value="extranet/vida-grupo/consulta-cotizacion" />
+		<add key="timeoutUrl724" value="extranet/vida-grupo/consulta-poliza" />
+		<add key="timeoutUrl7211" value="extranet/vida-grupo/consulta-poliza" />
+		<!-- AVS - RENTAS -->
+		<add key="timeoutUrl728" value="extranet/vida-grupo/consulta-poliza"/>
+
+		<add key="timeoutUrl710" value="extranet/desgravamen/consulta-cotizacion" />
+		<add key="timeoutUrl711" value="extranet/desgravamen/consulta-cotizacion" />
+		<add key="timeoutUrl712" value="extranet/desgravamen/consulta-cotizacion" />
+
+		<add key="flow77" value="sctr" />
+		<add key="flow73" value="vidaley" />
+		<add key="flow61" value="accpersonales" />
+		<add key="flow72" value="vidagrupo" />
+
+		<add key="flow71" value="desgravamen" />
+		<add key="flow74" value="desgravamen" />
+
+		<add key="urlContinuar77" value="/extranet/policy-transactions" />
+		<add key="urlContinuar73" value="/extranet/policy-transactions-all" />
+		<add key="urlContinuar61" value="/extranet/accidentes-personales/consulta-poliza" />
+		<add key="urlContinuar72" value="/extranet/accidentes-personales/consulta-poliza" />
+		<add key="urlContinuar74" value="/extranet/desgravamen-devolucion/consulta-poliza" />
+
+		<add key="urlContinuar71" value="/extranet/desgravamen/consulta-poliza" />
+
+		<add key="urlVolver771" value="/extranet/request-status" />
+		<add key="urlVolver772" value="/extranet/policy-transactions" />
+		<add key="urlVolver774" value="/extranet/policy-transactions" />
+		<add key="urlVolver730" value="/extranet/request-status" />
+		<add key="urlVolver731" value="/extranet/request-status" />
+		<add key="urlVolver732" value="/extranet/policy-transactions-all" />
+		<add key="urlVolver7314" value="/extranet/policy-transactions-all" />
+		<add key="urlVolver734" value="/extranet/policy-transactions-all" />
+		<add key="urlVolver738" value="/extranet/policy-transactions-all" />
+		<add key="urlVolver610" value="/extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="urlVolver611" value="/extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="urlVolver6111" value="/extranet/accidentes-personales/consulta-cotizacion" />
+		<add key="urlVolver612" value="/extranet/accidentes-personales/consulta-poliza" />
+		<add key="urlVolver614" value="/extranet/accidentes-personales/consulta-poliza" />
+		<add key="urlVolver618" value="/extranet/accidentes-personales/consulta-poliza" />
+		<add key="urlVolver720" value="/extranet/vida-grupo/consulta-cotizacion" />
+		<add key="urlVolver721" value="/extranet/vida-grupo/consulta-cotizacion" />
+		<add key="urlVolver722" value="/extranet/vida-grupo/consulta-poliza" />
+		<add key="urlVolver724" value="/extranet/vida-grupo/consulta-poliza" />
+		<add key="urlVolver7211" value="/extranet/vida-grupo/consulta-poliza" />
+		<!-- AVS - RENTAS -->
+		<add key="urlVolver728" value="/extranet/vida-grupo/consulta-poliza" />
+		<add key="urlVolver740" value="/extranet/desgravamen-devolucion/consulta-poliza" />
+		<add key="urlVolver741" value="/extranet/desgravamen-devolucion/consulta-poliza" />
+
+		<add key="urlVolver710" value="/extranet/desgravamen/consulta-cotizacion" />
+		<add key="urlVolver710" value="/extranet/desgravamen/consulta-cotizacion" />
+		<add key="urlVolver711" value="/extranet/desgravamen/consulta-cotizacion" />
+		<add key="condicionado61" value="58" />
+		<add key="condicionado72" value="79" />
+		<add key="condicionadoTramaAP" value="59" />
+		<!-- Textos -->
+		<add key="dscMotivoAjuste" value="Se ha hecho una propuesta de reajuste, la propuesta es {0}" />
+		<add key="errorTarifario" value="No se pudo generar token en tarifario" />
+		<add key="bulkyTrama" value="Se hizo la inserción correctamente"/>
+		<add key="dscTarifa" value="La combinación ingresada no cuenta con tarifas configuradas"/>
+		<add key="dscTarifaMapfre" value="La combinación ingresada no cuenta con tarifas configuradas - Mapfre"/>
+
+		<add key="RejectedStatusQuotationVL" value ="11"/>
+
+		<!-- Local -->
+		<!--<add key="GeneradorPDFATP" value="http://localhost:35162/DocumentManager/Convert2PDF" />-->
+		<!-- QA 
+    <add key="GeneradorPDFATP" value="https://plataformadigital.stg.protectasecurity.pe/Convert2PDF/DocumentManager/Convert2PDF" />-->
+		<!-- QA -->
+		<add key="GeneradorPDFATP" value="https://serviciosqavl.protectasecurity.pe/Convert2PDF/DocumentManager/Convert2PDF" />
+
+		<!--Send Notification To Devmente-->
+		<!--Desarrollo
+    <add key="Devmente:SendNotification:Request" value="https://api.lwlt.dev.protectasecuritycloud.pe/quotation-request/request/"/>
+    <add key="Devmente:SendNotification:Attachment" value="https://api.lwlt.dev.protectasecuritycloud.pe/quotation-request/attachment/create"/>
+    <add key="Devmente:SendNotification:Update" value="https://api.lwlt.dev.protectasecuritycloud.pe/quotation-request/update_state/"/> -->
+
+		<!--Staging-->
+		<add key="Devmente:SendNotification:Request" value="https://api.lwlt.qas.protectasecuritycloud.pe/quotation-request/request/"/>
+		<add key="Devmente:SendNotification:Attachment" value="https://api.lwlt.qas.protectasecuritycloud.pe/quotation-request/attachment/create"/>
+		<add key="Devmente:SendNotification:Update" value="https://api.lwlt.qas.protectasecuritycloud.pe/quotation-request/update_state/"/>
+
+		<!--Produccion
+    <add key="Devmente:SendNotification:Request" value="https://api.lwlt.prd.protectasecuritycloud.pe/quotation-request/request/"/>
+    <add key="Devmente:SendNotification:Attachment" value="https://api.lwlt.prd.protectasecuritycloud.pe/quotation-request/attachment/create"/>
+    <add key="Devmente:SendNotification:Update" value="https://api.lwlt.prd.protectasecuritycloud.pe/quotation-request/update_state/"/>-->
+
+		<!-- ELog -->
+		<add key="pathMain" value="D:/log/WSPlataforma/qa/" />
+		<!-- no modificar porque se puede acceder por red -->
+		<add key="pathMain1" value="D:/log/WSPlataforma/qa/seguimiento/" />
+		<!-- no modificar porque se puede acceder por red -->
+		<add key="pathMain2" value="D:/log/WSPlataforma/qa/json/" />
+		<!-- no modificar porque se puede acceder por red -->
+		<add key="pathMain3" value="D:/log/WSPlataforma/qa/error/" />
+		<!-- no modificar porque se puede acceder por red -->
+		<add key="pathMain4" value="D:/log/WSPlataforma/qa/error/" />
+		<!-- no modificar porque se puede acceder por red -->
+		<add key="logPathFrontend" value="C:/log/WSPlataformaFrontend/"/>
+		<!-- Serilog JSON del flujo UpdateStatusQuotationVidaLey (si se omite usa {pathMain}/vidaley/) -->
+		<add key="logPathVidaLey" value="D:/log/WSPlataforma/qa/vidaley/" />
+
+		<add key="provider" value="" />
+		<add key="providerPD" value="" />
+		<add key="providerEC" value="_ecommerce" />
+		<add key="providerEPS" value="_eps" />
+		<add key="providerPDFRONTEND" value="" />
+
+		<add key="genero" value="" />
+		<add key="genero1" value="F" />
+		<add key="genero2" value="M" />
+		<add key="genero3" value="N" />
+
+		<add key="trx" value="4" />
+		<add key="trxIN" value="2" />
+		<add key="trxEX" value="3" />
+		<add key="trxRE" value="4" />
+		<add key="trxDE" value="4" />
+		<add key="trxEN" value="8" />
+		<add key="trxNE" value="5" />
+		<!-- GCAA - 10102024 -->
+		<add key="trxAN" value="7" />
+
+		<add key="anexo61" value="apersonales" />
+		<add key="anexo72" value="vgrupo" />
+
+		<add key="aforo61" value="6" />
+		<add key="aforo72" value="6" />
+
+		<add key="cantidadMeses" value="6,9999;5,1;4,2;3,3;2,6;1,12" />
+		<add key="cantidadMesesVCF" value="6,9999;5,1;4,2;3,3;2,4;1,5" />
+		<add key="codRenovacion" value="9999,6;1,5;2,4;3,3;6,2;12,1" />
+		<add key="cantidadMesesDes" value="9999,6;1,5;2,4;3,3;4,2;5,1" />
+
+		<add key="categoriaPrima5" value="NPREMIUMN_MEN" />
+		<add key="categoriaPrima4" value="NPREMIUMN_BIM" />
+		<add key="categoriaPrima3" value="NPREMIUMN_TRI" />
+		<add key="categoriaPrima2" value="NPREMIUMN_SEM" />
+		<add key="categoriaPrima1" value="NPREMIUMN_ANU" />
+
+		<add key="monto5" value="NAMOUNT_MEN" />
+		<add key="monto4" value="NAMOUNT_BIM" />
+		<add key="monto3" value="NAMOUNT_TRI" />
+		<add key="monto2" value="NAMOUNT_SEM" />
+		<add key="monto1" value="NAMOUNT_ANU" />
+
+		<add key="catExc1" value="5"/>
+		<add key="catExc2" value="6"/>
+		<add key="catExc3" value="7"/>
+
+		<!-- Graphql -->
+		<!--Desarrollo AP 
+		<add key="urlGraphqlCotizador61" value="https://quoter-api.acpr.dev.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario61" value="https://matrix-api.acpr.dev.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlCore" value="https://api.core.stg.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador61" value="" />
+		<add key="apiKeyTarifario61" value="" />
+		<add key="apiKeyCore" value="" />-->
+
+		<!-- Desarrollo VG 
+		<add key="urlGraphqlCotizador72" value="https://quoter-api.tcvg.dev.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario72" value="https://matrix-api.tcvg.dev.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador72" value="" />
+		<add key="apiKeyTarifario72" value="" />  -->
+
+		<!-- Desarrollo SCTR
+		<add key="urlGraphqlCotizador77" value="https://quoter-api.sctr.dev.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario77" value="https://matrix-api.sctr.dev.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador77" value="" />
+		<add key="apiKeyTarifario77" value="" />  -->
+
+		<!--Calidad AP
+		<add key="urlGraphqlCotizador61" value="https://quoter-api.acpr.stg.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario61" value="https://matrix-api.acpr.stg.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlCore" value="https://api.core.stg.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador61" value="" />
+		<add key="apiKeyTarifario61" value="" />
+		<add key="apiKeyCore" value="" />-->
+
+		<!--Calidad VG
+		<add key="urlGraphqlCotizador72" value="https://quoter-api.tcvg.stg.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario72" value="https://matrix-api.tcvg.stg.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador72" value="" />
+		<add key="apiKeyTarifario72" value="" />-->
+
+		<!--QA NEW AP-->
+		<add key="urlGraphqlCotizador61" value="https://quoter-api.acpr.qas.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario61" value="https://matrix-api.acpr.qas.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlCore" value="https://api.core.stg.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador61" value="" />
+		<add key="apiKeyTarifario61" value="" />
+		<add key="apiKeyCore" value="" />
+
+		<!--QA NEW VG-->
+		<add key="urlGraphqlCotizador72" value="https://quoter-api.tcvg.qas.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario72" value="https://matrix-api.tcvg.qas.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador72" value="" />
+		<add key="apiKeyTarifario72" value="" />
+
+		<!--Calidad SCTR-->
+		<add key="urlGraphqlCotizador77" value="https://quoter-api.sctr.qas.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario77" value="https://matrix-api.sctr.qas.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador77" value="" />
+		<add key="apiKeyTarifario77" value="" />
+
+		<!--Produccion AP
+		<add key="urlGraphqlCotizador61" value="https://quoter-api.acpr.prd.protectasecuritycloud.pe/graphql" />	
+		<add key="urlGraphqlTarifario61" value="https://matrix-api.acpr.prd.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlCore" value="https://core-api.core.prd.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador61" value="" />
+		<add key="apiKeyTarifario61" value="" />
+		<add key="apiKeyCore" value="" />-->
+
+		<!--Produccion VG
+		<add key="urlGraphqlCotizador72" value="https://quoter-api.tcvg.prd.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario72" value="https://matrix-api.tcvg.prd.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador72" value="" />
+		<add key="apiKeyTarifario72" value="" />-->
+
+		<!--Calidad SCTR
+		<add key="urlGraphqlCotizador77" value="https://quoter-api.sctr.prd.protectasecuritycloud.pe/graphql" />
+		<add key="urlGraphqlTarifario77" value="https://matrix-api.sctr.prd.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyCotizador77" value="" />
+		<add key="apiKeyTarifario77" value="" />-->
+
+		<!--Re-Facturacion-->
+		<add key="sunatDias" value="7" />
+		<!--<add key="urlGraphqlTarifario71" value="https://matrix-api.acpr.stg.protectasecuritycloud.pe/graphql" />-->
+		<add key="urlGraphqlTarifario71" value="https://matrix-api.tcds.stg.protectasecuritycloud.pe/graphql" />
+		<!-- Original -->
+		<add key="urlGraphqlTarifarioPrueba71" value="https://matrix-api.tcds.stg.protectasecuritycloud.pe/graphql" />
+		<!-- Prueba-->
+		<add key="urlGraphqlCotizador71" value="https://matrix-api.tcds.stg.protectasecuritycloud.pe/graphql" />
+		<add key="apiKeyTarifarioPrueba71" value="" />
+		<!-- Prueba-->
+		<add key="apiKeyTarifario71" value="" />
+		<!-- Original -->
+		<add key="apiKeyCotizador71" value="" />
+		<!--<add key="apiKeyTarifario71" value="" />-->
+
+		<!-- Datos DPS -->
+		<!--<add key="tarifario" value="https://tarifario.protectasecurity.pe/kuntur/api/tariff/search"-->
+		<add key="authDPS" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/Dps/auth" />
+		<add key="registroDPS" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/Api/Dps/Registro" />
+		<add key="consultaDPS" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/Api/Dps/status" />
+		<!--<add key="tarifarioToken" value="https://tarifario.protectasecurity.pe/auth/realms/soat/protocol/openid-connect/token" /> -->
+		<!--<add key="tarifarioUser" value="" /> -->
+		<!--<add key="tarifarioPwd" value="" /> -->
+		<add key="pathPrincipalDPS" value="C:\JsonDPS\{0}" />
+		<!--Envio Recibos-->
+		<add key="urlProcessVDP" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/VidaIndividual/process/{0}/poliza/{1}/recibos" />
+		<add key="modeloVidaLey" value="D:\doc_templates\reportes\vt7\" />
+
+		<!--Conexion EPS - SCTR - QA-->
+		<add key="urlTokenEPS_SCTR" value="http://qa-ms-grandia-cotizacion.sabsa.com.pe/auth/login" />
+		<add key="urlComprobanteEPS_SCTR" value="http://qa-ms-grandia-cotizacion.sabsa.com.pe/emision/comprobante" />
+		<add key="EPSUser" value="" />
+		<add key="EPSoPwd" value="" />
+		<add key="urlCotizacionEPS_SCTR" value="http://qa-ms-grandia-cotizacion.sabsa.com.pe/cotizacion/registrar" />
+		<add key="urlEmisionEPS_SCTR" value="http://qa-ms-grandia-cotizacion.sabsa.com.pe/emision/registrar" />
+		<add key="urlAprobacionEPS_SCTR" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/approbationEps" />
+
+		<!-- PDF INFORME GENERAL - LAFT QA
+		<add key="pathTemplateLaft" value="D:\doc_templates\laft\templates\qa\informe\Template_Informe_General.docx"/>
+		<add key="pathTempLaft" value="D:\doc_temporales\laft\qa\informe\Informe_General.docx"/>
+		<add key="pathFinalLaft_1ero" value="D:\doc_generated\laft\qa\informe"/>
+		<add key="pathFinalLaft_2do" value="Informe_General.docx"/>
+		<add key="urlPagoCIPMixto_LOCAL" value="http://localhost:30897/Api/PolicyManager/GenerarCIPTransaccionesPD" />
+		<add key="urlPagoCIPMixto_QA" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/GenerarCIPTransaccionesPD" />
+		<add key="urlPagoCIPMixto_PROD" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/GenerarCIPTransaccionesPD" />-->
+
+		<!-- PDF INFORME GENERAL - LAFT PROD
+		<add key="pathTemplateLaft" value="D:\doc_templates\laft\templates\prod\informe\Template_Informe_General.docx"/>
+		<add key="pathTempLaft" value="D:\doc_temporales\laft\prod\informe\Informe_General.docx"/>
+		<add key="pathFinalLaft_1ero" value="D:\doc_generated\laft\prod\informe"/>
+		<add key="pathFinalLaft_2do" value="Informe_General.docx"/>-->
+
+		<!-- PDF INFORME GENERAL - LAFT QA NAS-->
+		<add key="pathTemplateLaft" value="D:\doc_templates\laft\templates\qa\informe\Template_Informe_General.docx"/>
+		<add key="pathTempLaft" value="D:\doc_temporales\laft\qa\informe\Informe_General.docx"/>
+		<add key="pathFinalLaft_1ero" value="D:\doc_generated\laft\qa\informe"/>
+		<add key="pathFinalLaft_2do" value="Informe_General.docx"/>
+		<add key="urlPagoCIPMixto_LOCAL" value="http://localhost:30897/Api/PolicyManager/GenerarCIPTransaccionesPD" />
+		<add key="urlPagoCIPMixto_QA" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/GenerarCIPTransaccionesPD" />
+		<add key="urlPagoCIPMixto_PROD" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/GenerarCIPTransaccionesPD" />
+
+		<add key="urlPagoKushki" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/PolicyManager/GenerarCIPKushkiTransaccionesPD" />
+		<add key="urlBaseWSK" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/"/>
+
+		<!-- PDF INFORME GENERAL - LAFT PROD NAS
+		<add key="pathTemplateLaft" value="D:\doc_templates\laft\templates\prod\informe\Template_Informe_General.docx"/>
+		<add key="pathTempLaft" value="D:\doc_temporales\laft\prod\informe\Informe_General.docx"/>
+		<add key="pathFinalLaft_1ero" value="D:\doc_generated\laft\prod\informe"/>
+		<add key="pathFinalLaft_2do" value="Informe_General.docx"/>-->
+
+
+
+		<add key="emailsError" value="juan.delacruz@materiagris.pe" />
+		<add key="asuntoError" value="Error - Primas erróneas Cotización N° {0}"/>
+		<add key="bodyError" value="La prima enviada para realizar la transacción es incorrecta. La prima enviada es: {0}."/>
+
+		<add key="profilesList73" value="7;134"/>
+		<add key="profilesList61" value="7;134;136"/>
+		<add key="profilesList72" value="7;134;136"/>
+		<add key="profilesList77" value="7;134;136;166;305;304;157;164"/>
+
+		<add key="statusList73" value="CREADO;APROBADO;POR DECLARAR;POR RENOVAR;POR INCLUIR;POR ENDOSAR;POR EXCLUIR;RECHAZADO;NO PROCEDE;AP. POR TÉCNICA;POR AUTORIZAR"/>
+		<add key="statusList61" value="CREADO;APROBADO;POR DECLARAR;POR RENOVAR;POR INCLUIR;POR ENDOSAR;POR EXCLUIR;RECHAZADO;NO PROCEDE;AP. POR TÉCNICA;POR AUTORIZAR"/>
+		<add key="statusList72" value="CREADO;APROBADO;POR DECLARAR;POR RENOVAR;POR INCLUIR;POR ENDOSAR;POR EXCLUIR;RECHAZADO;NO PROCEDE;AP. POR TÉCNICA;POR AUTORIZAR"/>
+
+		<!-- SERVICIO EXPERIA-->
+		<add key="urlExpDebtFinance" value ="https://www2.sentinelperu.com/wsrest/rest/reststandardsabiows"/>
+		<add key="userExp"			 value =""/>
+		<add key="paswrdExp"		 value =""/>
+		<add key="ExpKeyPublica"	 value =""/>
+		<add key="TipoReporte"		 value ="110110111101111011"/>
+
+		<!-- SERVICIO DE CORREO AMAZON SES VIGP -->
+		<!--<add key="EmailServiceUrl" value="https://hf0krbvvi7.execute-api.us-east-1.amazonaws.com/Stage/email/send" />-->
+		<add key="EmailServiceUrl" value="https://email.vdiv.stg.protectasecuritycloud.pe/email/send" />
+		
+		<!--<add key="EmailDefaultFrom" value="solsipembo@protectasecurity.pe" />-->
+		<add key="EmailDefaultFrom" value="notificacionesvigp@protectasecurity.pe" />
+		<add key="EmailSupervisor" value="pruebasproyectos@protectasecurity.pe" />
+
+		<!-- DERIVACION A COMERCIAL - TRAMITE-->
+		<add key="sendTramiteQA" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/TransactManager"/>
+		<add key="sendTramitePROD" value="https://serviciosqa.protectasecurity.pe/WSKunturQA/Api/TransactManager"/>
+		<!--queeee???-->
+
+		<add key="servicioExperian" value="https://serviciosqa.protectasecurity.pe/WsExperianQA/api/Consulta/GetHistory"/>
+
+		<add key="pathMainNAS" value="\\Prtsrvnasapp\QA\doc_generated\"/>
+		<add key="InitialRelativePath73" value="carga_masiva\qa_prod\vley\" />
+		<add key="InitialRelativePath72" value="carga_masiva\qa_prod\vgrupo\" />
+		<add key="InitialRelativePath61" value="carga_masiva\qa_prod\apersonales\" />
+		<add key="InitialRelativePath77" value="carga_masiva\qa_prod\sctr\" />
+		<add key="InitialRelativePath71" value="carga_masiva\qa_prod\vcredito\" />
+		<add key="InitialRelativePath74" value="carga_masiva\qa_prod\vdevolucion\" />
+		<add key="InitialRelativePath716" value="carga_masiva\qa_prod\vigp\" />
+		<add key="WhiteListPaths" value="\\10.10.1.56\doc_generated\;D:\doc_generated\;D:\doc_sctr\;C:\Laboratorio\" />
+		<add key="WhiteListExtensions" value= ".pdf;.zip;.jpg;.png;.xlsx;.xls;.xlsm;.doc;.docx;.csv;.ppt;.pptx"  />
+
+		<!--Validation Access-->
+		<add key="Secret" value=""/>
+		<!--Validation for this Paths-->
+		<!--<add key="pathsForValidate" value="plataformadigital.ecom.dev.protectasecuritycloud.pe;localhost;plataformadigital.ecom.qas.protectasecuritycloud.pe;plataformadigital.ecom.stg.protectasecuritycloud.pe;plataformadigital.protectasecurity.pe" />-->
+		<add key="pathsForValidate" value="plataformadigital.ecom.dev.protectasecuritycloud.pe;plataformadigital.ecom.qas.protectasecuritycloud.pe;plataformadigital.ecom.stg.protectasecuritycloud.pe;plataformadigital.protectasecurity.pe;http://localhost:4200" />
+		<!--Validation Access-->
+
+		<!-- Control de validaciones perimetrales -->
+		<add key="Security_ValidateIp" value="false" />
+		<add key="Security_ValidateOrigin" value="false" />
+		<add key="Security_ValidateToken" value="false" />
+		<add key="Security_ValidateClaims" value="false" />
+		<add key="Security_ValidateCookie" value="false" />
+
+		<!-- Mantener retrocompatibilidad si otros módulos leen esta clave -->
+		<add key="shouldValidateAccess" value="false" />
+	</appSettings>
+</configuration>

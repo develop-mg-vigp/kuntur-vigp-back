@@ -1,0 +1,1712 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Threading.Tasks;
+using System.Web;
+using WSPlataforma.DA;
+using WSPlataforma.Entities.Cliente360.BindingModel;
+using WSPlataforma.Entities.Cliente360.ViewModel;
+using WSPlataforma.Entities.Graphql;
+using WSPlataforma.Entities.HistoryCreditServiceModel.ViewModel;
+using WSPlataforma.Entities.PolicyModel.ViewModel;
+using WSPlataforma.Entities.QuotationModel.BindingModel;
+using WSPlataforma.Entities.QuotationModel.BindingModel.QuotationModification;
+using WSPlataforma.Entities.QuotationModel.ViewModel;
+using WSPlataforma.Entities.TechnicalTariffModel.BindingModel;
+using WSPlataforma.Entities.TechnicalTariffModel.ViewModel;
+using WSPlataforma.Entities.EPSModel.ViewModel;
+using WSPlataforma.Util;
+using static WSPlataforma.Entities.Graphql.CotizadorGraph;
+using Rule = WSPlataforma.Entities.Graphql.Rule;
+using WSPlataforma.Entities.SharedModel.BindingModel;
+using WSPlataforma.Entities.HistoryCreditServiceModel.BindingModel;
+using WSPlataforma.Entities.PolicyModel.BindingModel;
+using WSPlataforma.Entities.CalidadDatosModel.BindingModel;
+using WSPlataforma.Entities.CalidadDatosModel.ViewModel;
+using WSPlataforma.Entities.ProviderModel.BindingModel;
+using WSPlataforma.Entities.ProviderModel.ViewModel;
+using WSPlataforma.Entities.SavingTimeModel.ViewModel;
+using WSPlataforma.Entities.ProspectModel.BindingModel;
+using WSPlataforma.Entities.OriginDetailModel;
+using WSPlataforma.Entities.PerfilamientoModel.ViewModel;
+using WSPlataforma.Entities.PerfilamientoModel.BindingModel;
+using WSPlataforma.Entities.WorksModel.BindingModel;
+using WSPlataforma.Entities.SourceXClientModel.BindingModel;
+using WSPlataforma.Entities.SourceXClientModel.ViewModel;
+
+namespace WSPlataforma.Core
+{
+    public class QuotationCORE
+    {
+        QuotationDA quotationDA = new QuotationDA();
+        public SalidaInfoAuthBaseVM GetInfoQuotationAuth(InfoAuthBM infoAuth)
+        {
+            return quotationDA.GetInfoQuotationAuth(infoAuth);
+        }
+
+        public string GetProcessCode(int numeroCotizacion)
+        {
+            return quotationDA.GetProcessCode(numeroCotizacion);
+        }
+
+        public QuotationResponseVM ValidarReglasPago(ValidarPagoBM request)
+        {
+            return quotationDA.ValCotizacion(request.ncotizacion, request.nusercode);
+        }
+        public SalidaTramaBaseVM readInfoTramaDetailWeb(InfoClientBM infoClient, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTramaDetailWeb(infoClient, ref obj);
+        }
+
+        public SalidaTramaBaseVM readInfoTramaWeb(InfoClientBM infoClient, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTramaWeb(infoClient, ref obj);
+        }
+
+        public SalidaErrorBaseVM ValidateTramaWeb(InfoClientBM infoClient)
+        {
+            return quotationDA.ValidateTramaWeb(infoClient);
+        }
+
+        public List<BandejaVM> GetBandejaList(BandejaBM bandejaBM)
+        {
+            return quotationDA.GetBandejaList(bandejaBM);
+        }
+
+        public GenericResponseVM ChangeStatusVL(StatusChangeBM data, List<HttpPostedFile> fileList)
+        {
+            return quotationDA.ChangeStatusVL(data, fileList, null);
+        }
+
+        public CreditHistoryVM GetConfigCreditHistory(ConsultVM consultVM)
+        {
+            return quotationDA.GetConfigCreditHistory(consultVM);
+        }
+
+        public QuotationResponseVM UpdateCodQuotation(ValidaTramaBM request)
+        {
+            return quotationDA.UpdateCodQuotation(request);
+        }
+
+        public SalidaTramaBaseVM readInfoTramaDetail(ValidaTramaBM validaTramaBM, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTramaDetail(validaTramaBM, ref obj);
+        }
+
+        public SalidaTramaBaseVM readInfoTrama(ValidaTramaBM validaTramaBM, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTrama(validaTramaBM, ref obj);
+        }
+
+        public void ValidateTramaVL_ECOM(ValidaTramaBM validaTramaBM, ref InsuredDataQuality errorList, bool variablePD = true)
+        {
+            quotationDA.ValidateTramaVL_ECOM(validaTramaBM, ref errorList, variablePD);
+        }
+
+        public void ValidateTramaVL(ValidaTramaBM validaTramaBM, ref InsuredDataQuality errorList, bool variablePD = true)
+        {
+            quotationDA.ValidateTramaVL(validaTramaBM, ref errorList, variablePD);
+        }
+
+        public void deleteProcess(string idProcess)
+        {
+            quotationDA.deleteProcess(idProcess);
+        }
+
+        public SalidaErrorBaseVM ValidateTramaCovid(ValidaTramaBM validaTramaBM)
+        {
+            return quotationDA.ValidateTramaCovid(validaTramaBM);
+        }
+
+        public SalidaErrorBaseVM ValidateTramaAccidentesPersonales_SegundoProceso(ValidaTramaBM validaTramaBM, validaTramaVM objValida, ref InsuredDataQuality errorList, bool variablePD = true)
+        {
+            return quotationDA.ValidateTramaAccidentesPersonales_SegundoProceso(validaTramaBM, objValida, ref errorList, variablePD);
+        }
+
+        public void ValidateTramaAccidentesPersonales_PrimerProceso(ValidaTramaBM validaTramaBM, validaTramaVM objValida, ref InsuredDataQuality errorList, bool variablePD = true)
+        {
+            quotationDA.ValidateTramaAccidentesPersonales_PrimerProceso(validaTramaBM, objValida, ref errorList, variablePD);
+        }
+
+        public int ValCotizacionReglas(validaTramaVM request)
+        {
+            return quotationDA.ValCotizacionReglas(request);
+        }
+
+        public List<int> ValCantAseguradosPoliza(RecalculoTramaVM request)
+        {
+            return quotationDA.ValCantAseguradoPoliza(request);
+        }
+
+        public EmitPolVM UpdCotizacionDet(ProcesaTramaBM request)
+        {
+            return quotationDA.UpdCotizacionDet(request);
+        }
+
+        public SalidaTramaBaseVM InsCotizaTrama(validaTramaVM data, int flagTecnica = 0)
+        {
+            return quotationDA.InsertCotizaTrama(data, flagTecnica);
+        }
+
+        public SalidaTramaBaseVM InsertInfoMatriz(validaTramaVM data)
+        {
+            return quotationDA.InsertInfoMatriz(data);
+        }
+
+        public SalidaErrorBaseVM InsCotizaTramaPol(validaTramaVM data)
+        {
+            return quotationDA.InsertCotizaTramaPol(data);
+        }
+
+        public SalidaTramaBaseVM InsReCotizaTrama(validaTramaVM request)
+        {
+            return quotationDA.InsertReCotizaTrama(request);
+        }
+
+        //public EmitPolVM InsCoberturaDet(DatosPolizaVM request)
+        //{
+        //    return quotationDA.InsCoberturaDet(request);
+        //}
+
+        public SalidaTramaBaseVM ReaListCotiza(string codproceso, string tiporenov, string codProducto, string codRamo)
+        {
+            return quotationDA.ReaListCotiza(codproceso, tiporenov, codProducto, codRamo);
+        }
+
+        public SalidaPremiumVM ReaListDetCotiza(string idproc, string tipoplan, string codProducto, string codRamo, string flagCot = "2")
+        {
+            return quotationDA.ReaListDetCotiza(idproc, tipoplan, codProducto, codRamo, flagCot);
+        }
+
+        public SalidaTramaBaseVM ReaListDetPremiumAut(string nrocotizacion)
+        {
+            return quotationDA.ReaListDetPremiumAut(nrocotizacion);
+        }
+
+        public SalidaTramaBaseVM SaveUsingOracleBulkCopy(DataTable dt)
+        {
+            return quotationDA.SaveUsingOracleBulkCopy(dt);
+        }
+
+        public SalidaTramaBaseVM SaveUsingOracleBulkCopy(DataTable dt, string destTableName)
+        {
+            return quotationDA.SaveUsingOracleBulkCopy(dt, destTableName);
+        }
+
+        public SalidaTramaBaseVM InsertAseguradosBulk(List<aseguradoMas> asegurados, int primary)
+        {
+            return quotationDA.InsertAseguradosBulk(asegurados, primary);
+        }
+
+        //Adicionamos validacion de trama para vg - Angelica
+        public SalidaTramaBaseVM SaveUsingOracleBulkLoadSurcharges(DataTable dt)
+        {
+            return quotationDA.SaveUsingOracleBulkLoadSurcharges(dt);
+        }
+        //Adicionamos validacion de trama para vg - Angelica
+
+        public GenericResponseVM GetTrackingList(TrackingBM data)
+        {
+            return quotationDA.GetTrackingList(data);
+        }
+
+        public string tramitePendiente(QuotationTrackingVM info, int condicionado)
+        {
+            return quotationDA.tramitePendiente(info, condicionado);
+        }
+
+        public GenericResponseVM ChangeStatus(StatusChangeBM data, List<HttpPostedFile> fileList)
+        {
+            return quotationDA.ChangeStatus(data, fileList, null);
+        }
+
+        public GenericResponseVM ChangeStatusRenovate(StatusChangeBM data, List<HttpPostedFile> fileList)
+        {
+            return quotationDA.ChangeStatusRenovate(data, fileList, null);
+        }
+
+        public GenericResponseVM GetQuotationList(QuotationSearchBM dataToSearch)
+        {
+            return quotationDA.GetQuotationList(dataToSearch);
+        }
+
+        public GenericResponseVM GetPolicyList(QuotationSearchBM dataToSearch)
+        {
+            return quotationDA.GetPolicyList(dataToSearch);
+        }
+
+        public List<StatusVM> GetStatusList(string certype, string codProduct)
+        {
+            return quotationDA.GetStatusList(certype, codProduct);
+        }
+
+        public List<ReasonVM> GetReasonList(Int32 statusCode, string branch)
+        {
+            return quotationDA.GetReasonList(statusCode, branch);
+        }
+
+        public async Task<QuotationResponseVM> InsertQuotation(QuotationCabBM request, List<HttpPostedFile> files, dataQuotation_EPS request_EPS)
+        {
+            return await quotationDA.InsertQuotation(request, files, request_EPS);
+        }
+
+        public async Task<QuotationResponseVM> ValidateQuotationEstadoMatriz(QuotationCabBM request, int NID_COTIZACION, int usercode)
+        {
+            return await quotationDA.ValidateQuotationEstadoMatriz(request, NID_COTIZACION, usercode);
+        }
+
+        public async Task<string> invocarServicioDPS(string json)
+        {
+            return await quotationDA.invocarServicioDPS(json);
+        }
+
+        public QuotationResponseVM UpdateDPS(int nidcotizacion, int user, string iddps, string tokendps, int estadodps)
+        {
+            return quotationDA.UpdateDPS(nidcotizacion, user, iddps, tokendps, estadodps);
+        }
+
+        public DpsToken FindDPS(int nidcotizacion, int branch, int nproduct)
+        {
+            return quotationDA.FindDPS(nidcotizacion, branch, nproduct);
+        }
+
+        public string LimpiarTrama(string idproc)
+        {
+            return quotationDA.LimpiarTrama(idproc);
+        }
+
+        public string LimpiarTramaDes(string idproc)
+        {
+            return quotationDA.LimpiarTramaDes(idproc);
+        }
+
+        public QuotationResponseVM UpdateReQuotation(InfoPropBM request)
+        {
+            return quotationDA.UpdateReQuotation(request);
+        }
+
+        public string GetProcessCodePD(string nrocotizacion)
+        {
+            return quotationDA.GetProcessCodePD(nrocotizacion);
+        }
+
+        public EmitPolVM ObtenerSkey(string nrocotizacion, string idproc)
+        {
+            return quotationDA.ObtenerSkey(nrocotizacion, idproc);
+        }
+
+        public SalidadPolizaEmit EmitPolicyPol(string cotizacion, string skey)
+        {
+            return quotationDA.EmitPolicyPol(cotizacion, skey);
+        }
+
+        public EmitPolVM TRAS_CARGA_ASE(ProcesaTramaBM request)
+        {
+            return quotationDA.TRAS_CARGA_ASE(request);
+        }
+
+        public EmitPolVM Update_header(string idproc)
+        {
+            return quotationDA.UpdateHeader(idproc);
+        }
+        public EmitPolVM UpdateInsuredPremium_Matriz(ProcesaTramaBM request, int flagTecnica = 0)
+        {
+            return quotationDA.UpdateInsuredPremium_Matriz(request, flagTecnica);
+        }
+
+        public int ValidardataTrama(string idproc)
+        {
+            return quotationDA.ValidarDataTrama(idproc);
+        }
+
+        public EmitPolVM INS_JOB_CLOSE_SCTR(ProcesaTramaBM request)
+        {
+            return quotationDA.INS_JOB_CLOSE_SCTR(request);
+        }
+
+        public BrokerResponseVM SearchBroker(BrokerSearchBM data)
+        {
+            return quotationDA.SearchBroker(data);
+        }
+
+        public QuotationResponseVM ApproveQuotation(QuotationUpdateBM data)
+        {
+            return quotationDA.ApproveQuotation(data);
+        }
+
+        public QuotationResponseVM ModifyQuotation(QuotationModification data, List<HttpPostedFile> statusChangeFileList)
+        {
+            return quotationDA.ModifyQuotation(data, statusChangeFileList);
+        }
+
+        public string equivalentMunicipality(Int64 municipality)
+        {
+            return quotationDA.equivalentMunicipality(municipality);
+        }
+
+        public string GetIgv(QuotationIGVBM data)
+        {
+            return quotationDA.GetIgv(data);
+        }
+
+        public async Task<TariffVM> GetTariff(ProtectaBM data)
+        {
+            return await quotationDA.getTariffProtecta(data);
+        }
+
+        public async Task<CalidadDatosResponseVM> GesCliente360(CalidadDatosRequestBM data, string asegurado)
+        {
+            return await quotationDA.GesCliente360(data, asegurado);
+        }
+        public async Task<ResponseCVM> GesCliente360(ConsultaCBM data, string asegurado)
+        {
+            return await quotationDA.GesCliente360(data, asegurado);
+        }
+
+        public List<ComisionVM> ComisionGet(int nroCotizacion)
+        {
+            return quotationDA.ComisionGet(nroCotizacion);
+        }
+
+        public List<GlossVM> GlossGet()
+        {
+            return quotationDA.GlossGet();
+        }
+        public void insertHistTrama(ValidaTramaBM trama)
+        {
+            quotationDA.insertHistTrama(trama);
+        }
+
+        public List<PlanVM> GetPlansList(PlanBM data)
+        {
+            return quotationDA.GetPlansList(data);
+        }
+
+        public SalidaTramaBaseVM getDetail(validaTramaVM objValida, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.getDetail(objValida, ref obj);
+        }
+
+        public SalidaTramaBaseVM getDetailAmount(validaTramaVM objValida, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.getDetailAmount(objValida, ref obj);
+        }
+
+        public List<PlanVM> GetPlans()
+        {
+            return quotationDA.getPlans();
+        }
+
+        //marcos silverio
+        public GenericResponseVM UpdateStatusQuotationVidaLey(UpdateStatusQuotationBM data, List<CoberturaItemRequest> coberturasList)
+        {
+            return quotationDA.UpdateStatusQuotationVidaLey(data, coberturasList);
+        }
+        public QuotationRequestDM ReadInfoQuotationDM(int nroCotizacion)
+        {
+            return quotationDA.ReadInfoQuotationDM(nroCotizacion);
+        }
+        public List<QuotationCoverVM> GetQuotationCoverByNumQuotation(long nroCotizacion)
+        {
+            return quotationDA.GetQuotationCoverByNumQuotation(nroCotizacion);
+        }
+        public string GetCodeuserByUsername(string username)
+        {
+            return quotationDA.GetCodeuserByUsername(username);
+        }
+        public GenericResponseVM DeleteQuotationCover(int idCotizacion)
+        {
+            return quotationDA.DeleteQuotationCover(idCotizacion);
+        }
+        public QuotationByPolicyVM GetQuotationByPolicy(int npolicy)
+        {
+            return quotationDA.GetQuotationByPolicy(npolicy);
+        }
+
+        public QuotationResponseVM ValidateRetroactivity(QuotationCabBM request)
+        {
+            return quotationDA.ValRetroCotizacion(request, Convert.ToInt32(request.NumeroCotizacion));
+        }
+        public QuotationResponseVM UpdateFechaEfectoAsegurado(QuotationCabBM request)
+        {
+            return quotationDA.UpdateFechaEfectoAsegurado(request);
+        }
+
+        public string GetExcelQuotationList(QuotationSearchBM dataToSearch)
+        {
+            return quotationDA.GetExcelQuotationList(dataToSearch);
+        }
+
+        public void ValidateTramaEndosoVL(ValidaTramaBM validaTramaBM, ref InsuredDataQuality errorList)
+        {
+            quotationDA.ValidateTramaEndosoVL(validaTramaBM, ref errorList);
+        }
+
+        public SalidaTramaBaseVM readInfoTramaEndoso(ValidaTramaBM validaTramaBM, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTramaEndoso(validaTramaBM, ref obj);
+        }
+
+        // INI ENDOSO TECNICA JTV 22022023
+        /*public SalidaTramaBaseVM readInfoTramaDetailEndoso(ValidaTramaBM validaTramaBM, ref SalidaTramaBaseVM obj)
+        {
+            return quotationDA.readInfoTramaDetailEndoso(validaTramaBM, ref obj);
+        }*/
+        // FIN ENDOSO TECNICA JTV 22022023
+
+        public List<PlanVM> GetPlansListAcc(PlanBM data)
+        {
+            return quotationDA.GetPlansListAcc(data);
+        }
+
+        public List<TipoPlanVM> GetTipoPlan(PlanBM data)
+        {
+            return quotationDA.GetTipoPlan(data);
+        }
+
+        public List<ModalidadVm> GetModalidad(PlanBM data)
+        {
+            return quotationDA.GetModalidad(data);
+        }
+
+        public List<CoberturasVM> GetCoberturas(CoberturaBM data)
+        {
+            return quotationDA.GetCoberturas(data);
+        }
+
+        public List<CoberturasVM> GetCoberturasGenDev(CoberturaBM data)
+        {
+            return quotationDA.GetCoberturasGenDev(data);
+        }
+
+        public ReponsePrimaPlanVM CalculoPrimaEC(validaTramaVM data)
+        {
+            return quotationDA.CalculoPrimaEC(data);
+        }
+
+        //public List<PrimaPlanVM> GetPrimaPlan(PrimaPlanBM data)
+        //{
+        //    return quotationDA.GetPrimaPlan(data);
+        //}
+
+        public ComisionVM GetListComision()
+        {
+            return quotationDA.GetListComision();
+        }
+
+        public SalidaErrorBaseVM deleteRulesDerivation(string nid_proc, string quotatioNumber, string stype_transac)
+        {
+            return quotationDA.deleteRulesDerivation(nid_proc, quotatioNumber, stype_transac);
+        }
+
+        public SalidaErrorBaseVM regDetallePlanCot(validaTramaVM data, int condicion = 0, int tecnica = 0)
+        {
+            return quotationDA.regDetallePlanCot(data, condicion, tecnica);
+        }
+
+        public SalidaErrorBaseVM UpdCoberturasProp(string covergen, string sumaProp, string codProc, int flag)
+        {
+            return quotationDA.UpdCoberturasProp(covergen, sumaProp, codProc, flag);
+        }
+
+        public PremiumBM GetPremiumBM()
+        {
+            return quotationDA.GetPremiumMin();
+        }
+
+        public FechasRenoVM ObtenerFechasRenov(string nrocotizacion, string typetransac, string codproducto)
+        {
+            return quotationDA.ObtenerFechasRenovacion(nrocotizacion, typetransac, codproducto);
+        }
+        public GenericResponseVM getFechaFin(string fecha, int freq)
+        {
+            return quotationDA.getFechaFin(fecha, freq);
+        }
+        public void InsertLog(long cotizacion, string proceso, string url, string parametros, string resultados, string nid_proc = null)
+        {
+            quotationDA.InsertLog(cotizacion, proceso, url, parametros, resultados, nid_proc);
+        }
+
+        public ResponseBenefit ListBenefits(BenefitBM data)
+        {
+            return quotationDA.ListBenefits(data);
+        }
+
+        public ResponseBenefit ListSurcharges(BenefitBM data)
+        {
+            return quotationDA.ListSurcharges(data);
+        }
+
+        public ResponseAssists ListAssists(AssistsBM data)
+        {
+            return quotationDA.ListAssists(data);
+        }
+
+        public ResponseBenefit ListAdditionalServices(BenefitBM data)
+        {
+            return quotationDA.ListAdditionalServices(data);
+        }
+
+        public GenericResponseVM UpdateStatusCotPD(CoverBM data, DataTable dtCover)
+        {
+            return quotationDA.UpdateStatusCotPD(data, dtCover);
+        }
+        public GenericResponseVM UpdateStatusCotPD(InsertAssitsBM data, DataTable dtCover)
+        {
+            return quotationDA.UpdateStatusCotPD(data, dtCover);
+        }
+        public GenericResponseVM UpdateStatusCotPD(InsertBenefitBM data, DataTable dtCover)
+        {
+            return quotationDA.UpdateStatusCotPD(data, dtCover);
+        }
+
+        public EmitPolVM transferDataPM(string idproc)
+        {
+            return quotationDA.transferDataPM(idproc);
+        }
+
+        public async Task<ResponseGraph> SendDataQuotationGraphql(string nroQuotation, string trxCode, int polizaMatriz, string rutafiles)
+        {
+            return await new GraphqlDA().SendDataQuotationGraphql(nroQuotation, trxCode, polizaMatriz, rutafiles);
+        }
+
+        public async Task<ResponseGraph> SendDataTarifarioGraphql(validaTramaVM dataCotizacion)
+        {
+            return await new GraphqlDA().SendDataTarifarioGraphql(dataCotizacion);
+        }
+
+        //public SalidaErrorBaseVM regDetallePlanCot(validaTramaVM data, Entities.PolicyModel.ViewModel.GenericPackageVM dataQuotation)
+        //{
+        //    return quotationDA.regDetallePlanCot(data, dataQuotation);
+        //}
+
+        public SalidaTramaBaseVM insertCoverRequerid(validaTramaVM objValida, List<Coverage> cover)
+        {
+            return quotationDA.insertCoverRequerid(objValida, cover);
+        }
+
+        public SalidaErrorBaseVM insertAssistRequeridDes(validaTramaVM objValida, AssistanceDes assistance)
+        {
+            return quotationDA.insertAssistRequeridDes(objValida, assistance);
+        }
+        public SalidaErrorBaseVM insertCoverRequeridDes(validaTramaVM objValida, CoverageDes cover)
+        {
+            return quotationDA.insertCoverRequeridDes(objValida, cover);
+        }
+
+        public SalidaErrorBaseVM insertBenefitRequeridDes(validaTramaVM objValida, BenefitDes beneficios)
+        {
+            return quotationDA.insertBenefitRequeridDes(objValida, beneficios);
+        }
+
+        public SalidaTramaBaseVM updatePrimaCotizador(updateCotizador data)
+        {
+            return quotationDA.updatePrimaCotizador(data);
+        }
+
+        public SalidaErrorBaseVM InsCargaMasEspecial(validaTramaVM request)
+        {
+            return quotationDA.InsCargaMasEspecial(request);
+        }
+        public SalidaErrorBaseVM InsCargaMasEspecialBeneficiarios(validaTramaVM request, DatosBenefactors beneficiarios)
+        {
+            return quotationDA.InsCargaMasEspecialBeneficiarios(request, beneficiarios);
+        }
+
+        public SalidaTramaBaseVM DeleteInsuredCot(validaTramaVM data)
+        {
+            return quotationDA.DeleteInsuredCot(data);
+        }
+
+        public SalidaTramaBaseVM InsertInsuredCot(validaTramaVM data)
+        {
+            return quotationDA.InsertInsuredCot(data);
+        }
+
+        public validaTramaVM getInfoQuotationTransac(validaTramaVM request, bool propuesta = false)
+        {
+            return quotationDA.getInfoQuotationTransac(request, propuesta);
+        }
+
+        //public async Task<ResponseGraph> getSegmentsGraph(string nbranch)
+        //{
+        //    return await new GraphqlDA().getSegmentsGraph(nbranch);
+        //}
+
+        public async Task<ResponseGraph> getSegmentGraph(string segmentId, string nbranch)
+        {
+            return await new GraphqlDA().getSegmentGraph(segmentId, nbranch);
+        }
+
+        public SalidaTramaBaseVM InsertReajustes(validaTramaVM objValida, ReadjustmentFactor data)
+        {
+            return quotationDA.InsertReajustes(objValida, data);
+        }
+
+        public SalidaTramaBaseVM InsertRecargos(validaTramaVM objValida, List<SurchargeTariff> data)
+        {
+            return quotationDA.InsertRecargos(objValida, data);
+        }
+
+        public SalidaTramaBaseVM InsertExclusiones(validaTramaVM objValida, List<ExclusionTariff> data)
+        {
+            return quotationDA.InsertExclusiones(objValida, data);
+        }
+
+        public CalidadDatosRequestBM equivalenteTipoDocumento(clientList item)
+        {
+            return quotationDA.equivalenteTipoDocumento(item);
+        }
+
+        //public ConsultaCBM equivalenteTipoDocumento(ConsultaCBM item)
+        //{
+        //    return quotationDA.equivalenteTipoDocumento(item);
+        //}
+
+        public List<StatusVM> GetStatusListRQ(string certype, string codProduct)
+        {
+            return quotationDA.GetStatusListRQ(certype, codProduct);
+        }
+
+        public SalidaErrorBaseVM regLogCliente360(clientList item, CalidadDatosResponseVM response360)
+        {
+            return quotationDA.regLogCliente360(item, response360);
+        }
+
+        public List<insuredGraph> GetTramaAsegurado(string codProceso, string nbranch = null)
+        {
+            return quotationDA.GetTramaAsegurado(codProceso, nbranch);
+        }
+
+        public GenericResponseVM AgrupacionAPVG(ValidaTramaBM request)
+        {
+            return quotationDA.AgrupacionAPVG(request);
+        }
+
+        public string getProfileRepeat(string nbranch, string codPerfil)
+        {
+            return new GraphqlDA().getProfileRepeat(nbranch, codPerfil);
+        }
+
+        public bool validarAforo(string ramo, string perfil, string stransac)
+        {
+            return new GraphqlDA().validarAforo(ramo, perfil, stransac);
+        }
+
+        public string codPerfil(string perfil)
+        {
+            return new GraphqlDA().codPerfil(perfil);
+        }
+
+        public int validarConsultaAsegurado(clientList item, CalidadDatosRequestBM request)
+        {
+            return quotationDA.validarConsultaAsegurado(item, request);
+        }
+
+        public int validarConsultaAseguradoPD(ConsultaCBM item, ConsultaCBM request)
+        {
+            return quotationDA.validarConsultaAseguradoPD(item, request);
+        }
+
+        public PremiumFixVM TotalPremiumFix(PremiumFixBM data)
+        {
+            return quotationDA.TotalPremiumFix(data);
+        }
+
+        public PremiumFixVM TotalPremiumCred(PremiumFixBM data) //AVS PRY NC
+        {
+            return quotationDA.TotalPremiumCred(data);
+        }
+
+        public CipValidateVM validarCipExistente(CipValidateBM data)
+        {
+            return quotationDA.validarCipExistente(data);
+        }
+
+        public void UpdCargaTramaEndoso(ValidaTramaBM validaTramaBM)
+        {
+            quotationDA.UpdCargaTramaEndoso(validaTramaBM);
+        }
+        public async Task<ResponseGraph> getTariffGraph(TariffGraph data)
+        {
+            return await new GraphqlDA().getTariffGraph(data);
+        }
+        public async Task<ResponseGraph> getMiniTariffGraph(TariffGraph data, validaTramaVM request = null)
+        {
+            return await new GraphqlDA().getMiniTariffGraph(data, request);
+        }
+        public async Task<ResponseGraphDes> getMiniTariffGraphDes(TariffGraph data)
+        {
+            return await new GraphqlDA().getMiniTariffGraphDes(data);
+        }
+
+        public async Task<RulesLogic> getRulesLogic(List<Rule> data)
+        {
+            return await new GraphqlDA().getRulesLogic(data);
+        }
+
+        public async Task<RulesLogic> getRulesLogicDes(List<Rule> data)
+        {
+            return await new GraphqlDA().getRulesLogicDes(data);
+        }
+
+        public async Task<bool> valMiniTariffGraph(TariffGraph data)
+        {
+            return await new GraphqlDA().valMiniTariffGraph(data);
+        }
+
+        public int cantidadMeses(int renovationType, int nbranch = 0)
+        {
+            return new GraphqlDA().cantidadMeses(renovationType, nbranch);
+        }
+
+        public int cantidadMesesDes(int renovationType)
+        {
+            return new GraphqlDA().cantidadMesesDes(renovationType);
+        }
+
+        public SalidaTramaBaseVM insertRules(List<Rule> data, validaTramaVM info)
+        {
+            return quotationDA.insertRules(data, info);
+        }
+        public SalidaTramaBaseVM insertRulesDes(List<Rule> data, validaTramaVM info)
+        {
+            return quotationDA.insertRulesDes(data, info);
+        }
+        public SalidaTramaBaseVM insertRulesDes(Rule data, validaTramaVM info)
+        {
+            return quotationDA.insertRulesDes(data, info);
+        }
+
+        public SalidaErrorBaseVM insertSubItemTrx(validaTramaVM objValida, ItemGeneric subItem)
+        {
+            return quotationDA.insertSubItem(objValida, subItem);
+        }
+
+        public SalidaTramaBaseVM insertSubItemPD(validaTramaVM objValida, List<Coverage> coberturas)
+        {
+            return quotationDA.insertSubItemPD(objValida, coberturas);
+        }
+
+        public PremiumFixVM ReverseMovementsIncomplete(PremiumFixBM data)
+        {
+            return quotationDA.ReverseMovementsIncomplete(data);
+        }
+
+        public AuthDerivationVM getAuthDerivation(validaTramaVM data)
+        {
+            return quotationDA.getAuthDerivation(data);
+        }
+
+        public AuthDerivationVM getAuthDerivationTrama(validaTramaVM data)
+        {
+            return quotationDA.getAuthDerivationTrama(data);
+        }
+
+        public validaTramaVM valMinMaxAseguradosPolMatriz(validaTramaVM data)
+        {
+            return quotationDA.valMinMaxAseguradosPolMatriz(data);
+        }
+
+        public SalidaErrorBaseVM valSumasASeguradas(validaTramaVM data)
+        {
+            return quotationDA.valSumasASeguradas(data);
+        }
+        //INI MEJORAS VALIDACION VL 
+        public SalidaErrorBaseVM updateAsegReniec(clientList item, clientList client, validaTramaVM objValida = null)
+        {
+            return quotationDA.updateAsegReniec(item, client, objValida);
+        }
+        //FIN MEJORAS VALIDACION VL 
+        public async Task<ResponseGraph> getObtenerPrimaPD(validaTramaVM dataCotizacion)
+        {
+            return await quotationDA.getObtenerPrimaPD(dataCotizacion);
+        }
+
+        public CalidadDatosResponseVM GesClienteReniecTbl(CalidadDatosRequestBM request)
+        {
+            return quotationDA.GesClienteReniecTbl(request);
+        }
+
+        public QuotationResponseVM GetFlagPremiumMin(QuotationCabBM data)
+        {
+            return quotationDA.GetFlagPremiumMin(data);
+        }
+
+        public int GetFlagPremiumMin(ResponseSctr request)
+        {
+            return quotationDA.GetFlagPremiumMin(request);
+        }
+        // Desgravament 
+        public SalidaTramaBaseVM InsGenBenefactors(validaTramaVM request)
+        {
+            return quotationDA.InsGenBenefactors(request);
+        }
+        public SalidaTramaBaseVM DeleteBenefactors(string codProceso, string rol)
+        {
+            return quotationDA.DeleteBenefactors(codProceso, rol);
+        }
+
+        public List<BeneficiarVM> GetBeneficiarsList(BeneficiarBM data)
+        {
+            return quotationDA.GetBeneficiarsList(data);
+        }
+
+        public NumCredit UpdateNumCredit(NumCreditUPD request)
+        {
+            return quotationDA.UpdateNumCredit(request);
+        }
+
+        public SalidaErrorBaseVM regDPS(int nidcotizacion, string codproceso, int branch, int codprod, int usuario, Entities.QuotationModel.ViewModel.DatosDPS datosdps)
+        {
+            return quotationDA.regDPS(nidcotizacion, codproceso, branch, codprod, usuario, datosdps);
+        }
+
+        public List<DpsVM> getDPS(int numcotizacion, int nbranch, int nproduct)
+        {
+            return quotationDA.getDPS(numcotizacion, nbranch, nproduct);
+        }
+
+        public long getMaxTrama(string param, string codRamo)
+        {
+            return quotationDA.getMaxTrama(param, codRamo);
+        }
+
+        public long getMaxReg(string param)
+        {
+            return quotationDA.getMaxReg(param);
+        }
+
+        public SalidaTramaBaseVM InsertDataEC(ValidaTramaEcommerce data)
+        {
+            return quotationDA.InsertDataEC(data);
+        }
+
+        public List<coberturasDetail> getCoverEcommerce(ValidaTramaEcommerce objValida, int cod_plan)
+        {
+            return quotationDA.getCoverEcommerce(objValida, cod_plan);
+        }
+        public EdadValidarVM GetEdadesValidar(CoberturaBM rangoEdades)
+        {
+            return quotationDA.GetEdadesValidar(rangoEdades);
+        }
+
+        public SobrevivenciaVM GETSOBREVIXCOVER(string nidcotizacion, string nbranch)
+        {
+            return quotationDA.GETSOBREVIXCOVER(nidcotizacion, nbranch);
+        }
+
+        public bool ValEstadoCotizacion(string nroCotizacion)
+        {
+            return quotationDA.ValEstadoCotizacion(nroCotizacion);
+        }
+
+        public string ObtenerCorreoBroker(string nroCotizacion)
+        {
+            return quotationDA.ObtenerCorreoBroker(nroCotizacion);
+        }
+
+        // GCAA 30012024
+        public bool ValTransaccionCotizacion(string nroCotizacion, int opcion)
+        {
+            return quotationDA.ValTransaccionCotizacion(nroCotizacion, opcion);
+        }
+
+        public PrimaProrrateo GetPrimaProrrateo(int ncotizacion)
+        {
+            return quotationDA.GetPrimaProrrateo(ncotizacion);
+        }
+        //ARJG 19/09/2022
+        public ValidGesClie ValidarGestClie(string idproc)
+        {
+            return quotationDA.ValidarGestClie(idproc);
+        }
+
+        //ARJG 20/09/2022
+        public SalidaErrorBaseVM ConsultaAseguradoApi(string idproc)
+        {
+            return quotationDA.ConsultaAseguradoApi(idproc);
+        }
+
+        public async Task<QuotationResponseVM> updateCotizacionClienteEstado(QuotationCabBM request)
+        {
+            return await quotationDA.updateCotizacionClienteEstado(request);
+        }
+
+        public EmitPolVM finalizarCotizacionEstadoVL(ProcesaTramaBM request)
+        {
+            return quotationDA.finalizarCotizacionEstadoVL(request);
+        }
+
+        public SalidaErrorBaseVM updateCargaExclusion(ValidaTramaBM validaTramaBM)
+        {
+            return quotationDA.updateCargaExclusion(validaTramaBM);
+        }
+
+        public async Task<ResponseGraph> confirmQuote(ResponseUpdateVM data)
+        {
+            return await new GraphqlDA().confirmQuote(data);
+        }
+
+        public int getFactor(string nbranch, string nproduct, string ncover, string sclient)
+        {
+            return quotationDA.getFactor(nbranch, nproduct, ncover, sclient);
+        }
+
+        public SalidaTramaBaseVM InsertInsuredCotRentEst(validaTramaVM data)
+        {
+            return quotationDA.InsertInsuredCotRentEst(data);
+        }
+
+        public SalidaTramaBaseVM getTextCoverDetail(validaTramaVM data)
+        {
+            return quotationDA.getTextCoverDetail(data);
+        }
+
+        public validateBrokerVL validateBroker(validateBrokerVL data)
+        {
+            return quotationDA.validateBroker(data);
+        }
+        public DeleteIgv DeleteIgv(validaTramaVM data)
+        {
+            return quotationDA.DeleteIgv(data);
+        }
+
+        public GenericResponseEPS UpdateCotizacionState(SendStateEPS data)
+        {
+            return quotationDA.UpdateCotizacionState(data);
+        }
+
+        public GenericResponseVM NullQuotationCIP(QuotationCabBM data)
+        {
+            return quotationDA.NullQuotationCIP(data);
+        }
+
+        public rea_Broker GetBrokerAgenciadoSCTR(string P_SCLIENT, int P_TIPO)
+        {
+            return quotationDA.GetBrokerAgenciadoSCTR(P_SCLIENT, P_TIPO);
+        }
+
+        public string equivalentINEI(Int64 municipality)
+        {
+            return quotationDA.equivalentINEI(municipality);
+        }
+
+        public rmv_ACT obtRMV(string P_DATE)
+        {
+            return quotationDA.obtRMV(P_DATE);
+        }
+
+        public double GetIGV(validaTramaVM data)
+        {
+            return quotationDA.GetIGV(data);
+        }
+
+        public List<InvestmentFundsVM> InvestmentFunds()
+        {
+            return quotationDA.InvestmentFunds();
+        }
+
+        //public List<SavingTimeVM> SavingTime()
+        //{
+        //    return quotationDA.SavingTime();
+        //}
+
+        public List<listComisionesTecnica> GetComisionTecnica(string P_SCLIENT)
+        {
+            return quotationDA.GetComisionTecnica(P_SCLIENT);
+        }
+
+        public List<listtasastecnica> GetTasastecnica(string P_SCLIENT)
+        {
+            return quotationDA.GetTasastecnica(P_SCLIENT);
+        }
+
+        public ClienteEstado GetEstadoClienteNuevo(string P_SCLIENT)
+        {
+            return quotationDA.GetEstadoClienteNuevo(P_SCLIENT);
+        }
+
+        public async Task<SJSON_CIP> getSJSON_CIP(CipRelanzamiento data)
+        {
+            return await quotationDA.getSJSON_CIP(data);
+        }
+
+        public async Task<SJSON_CIP> getSJSON_LINK(LinkRelanzamiento data)
+        {
+            return await quotationDA.getSJSON_LINK(data);
+        }
+
+        public List<CouponList> getCuponesExclusion(string nid_proc)
+        {
+            return quotationDA.getCuponesExclusion(nid_proc);
+        }
+
+        public void saveQuotationEps(QuotationResponseVM data, QuotationCabBM cotizacion, dataQuotation_EPS request_EPS)
+        {
+            var returnEPS = quotationDA.saveQuotationEps(data, cotizacion, request_EPS);
+        }
+
+        public List<CotizadorDetalleVM> detailQuotationInfo(List<insuredGraph> listAsegurados, validaTramaVM objValida)
+        {
+            return quotationDA.detailQuotationInfo(listAsegurados, objValida);
+        }
+
+        public infoQuotationPreviewVM GetInfoQuotationPreview(infoQuotationPreviewBM request)
+        {
+            return quotationDA.GetInfoQuotationPreview(request);
+        }
+
+        public SalidaTramaBaseVM updateCoverageRE(studentCoverages aseg, InfoCover cover, validaTramaVM objValida)
+        {
+            return quotationDA.updateCoverageRE(aseg, cover, objValida);
+        }
+
+        public void GenerateInfoAmount(double igv, string trx, ref validaTramaVM objValida)
+        {
+            quotationDA.GenerateInfoAmount(igv, trx, ref objValida);
+        }
+
+        public SalidaErrorBaseVM regDetallePlanValidacion(validaTramaVM data, string origen)
+        {
+            return quotationDA.regDetallePlanValidacion(data, origen);
+        }
+
+        public EmitPolVM InsCotizaHisTecnica(int nroCotizacion)
+        {
+            return quotationDA.InsCotizaHisTecnica(nroCotizacion);
+        }
+
+        public string getQuotationType(validaTramaVM objValida)
+        {
+            return quotationDA.getQuotationType(objValida);
+        }
+        //public async Task<int> getTipoIntermed(string canal)
+        //{
+        //    return await quotationDA.getTipoIntermed(canal);
+        //}
+
+        public SalidaErrorBaseVM InsCargaMasVidInversion(validaTramaVM request)
+        {
+            return quotationDA.InsCargaMasVidInversion(request);
+        }
+
+        public List<QuotationVM> GetCotizacionesVigentesVIGP(ProspectClientBM usu)
+        {
+            return quotationDA.GetCotizacionesVigentesVIGP(usu);
+        }
+
+        public QuotationResponseVM CancelQuote(QuotationVM usu)
+        {
+            return quotationDA.CancelQuote(usu);
+        }
+
+        public List<QuotationVM> GetCotizacionesNoVigentesVIGP(ProspectClientBM usu)
+        {
+            return quotationDA.GetCotizacionesNoVigentesVIGP(usu);
+        }
+
+        /* DGC - VIGP - 23/01/2024 - INICIO */
+        public ResponseVIGPVM InsUpdDatosPEPVIGP(DatosPEPVIGPBM data)
+        {
+            return quotationDA.InsUpdDatosPEPVIGP(data);
+        }
+
+
+        public ResponseVIGPVM UpdDataComplementaryVIGP(DatosComplentariosVIGPBM data)
+        {
+            return quotationDA.UpdDataComplementaryVIGP(data);
+        }
+
+        public int ReGenDocumentsVIGP(DatosReGenDocumentosVIGP data)
+        {
+            return quotationDA.ReGenDocumentsVIGP(data);
+        }
+
+        public SelDatosPepVM SelDatosPEPVIGP(SelDatosPepBM data)
+        {
+            return quotationDA.SelDatosPEPVIGP(data);
+        }
+
+        public ResponseDocumentsVIGPVM ReadDocumentsVIGP(DocumentsVIGPBM data)
+        {
+            return quotationDA.ReadDocumentsVIGP(data);
+        }
+
+        public ResponseVIGPVM SaveDocumentsVIGP(DocumentsVIGPBM data, List<HttpPostedFile> files)
+        {
+            return quotationDA.SaveDocumentsVIGP(data, files);
+        }
+
+        public ResponseVIGPVM DeleteDocumentsVIGP(DocumentsVIGPBM data)
+        {
+            return quotationDA.DeleteDocumentsVIGP(data);
+        }
+        /* DGC - VIGP - 23/01/2024 - FIN */
+
+        public ResponseVIGPVM InsDatosPep(DatosPEPVIGPBM data)
+        {
+            return quotationDA.InsDatosPep(data);
+
+        }
+
+        public DatosPEPVIGPVM GetDatosPep(SelDatosPepBM data)
+        {
+            return quotationDA.GetDatosPep(data);
+        }
+        //ARJG
+        public List<FamOfPepVM> GetDatosPepFam(SelDatosPepFamBM data)
+        {
+            return quotationDA.GetDatosPepFam(data);
+        }
+
+        public List<RelativesOfPepVM> GetDatosPepRelatives(SelDatosPepRelativesBM data)
+        {
+            return quotationDA.GetDatosPepRelatives(data);
+        }
+
+
+
+        //--
+        public List<WorkVM> GetDatosWork(SelDatosPepBM data)
+        {
+            return quotationDA.GetDatosWork(data);
+        }
+        public NidStateAndDefStateVM GetNidStateAndDefState(int NID_COTIZACION)
+        {
+            return quotationDA.GetNidStateAndDefState(NID_COTIZACION);
+        }
+
+        public NidStateCotizacVM GetNidStateCotizac(int NID_COTIZACION)
+        {
+            return quotationDA.GetNidStateCotizac(NID_COTIZACION);
+        }
+
+
+        public GenericResponseVM GetQuotationsVIGP(QuotationSearchBM data)
+        {
+            return quotationDA.GetQuotationsVIGP(data);
+
+        }
+
+        public GenericResponseVM InsUpdOriginDetailCab(OriginDetailBM data)
+        {
+
+            return quotationDA.InsUpdOriginDetailCab(data);
+        }
+        public List<OriginDetailBM> GetOriginDetailCab(OriginDetailBM data)
+        {
+            return quotationDA.GetOriginDetailCab(data);
+        }
+        public GenericResponseVM InsUpdOriginDetailDet(OriginDetailBM data)
+        {
+            return quotationDA.InsUpdOriginDetailDet(data);
+        }
+
+        public List<OriginDetailBM> GetOriginDetailDet(OriginDetailBM data)
+        {
+            return quotationDA.GetOriginDetailDet(data);
+        }
+
+        public ResponseProvider GetProviderListVIGP(ProviderBM data)
+        {
+            return quotationDA.GetProviderListVIGP(data);
+        }
+
+        public GenericResponseVM DeleteOriginDetail(OriginDetailBM data)
+        {
+            return quotationDA.DeleteOriginDetail(data);
+        }
+
+        public async Task<PerfilamientoVM> InsPerfilamiento(PerfilamientoBM data)
+        {
+            return await quotationDA.InsPerfilamiento(data);
+        }
+
+        public PerfilamientoVM RequestScoring(PerfilamientoBM data)
+        {
+            return quotationDA.RequestScoring(data);
+        }
+
+        public QuotationVM GetCotizacionPre(QuotationCabBM data)
+        {
+            return quotationDA.GetCotizacionPre(data);
+        }
+
+        public List<PefilamietoItemVM> GetScoringOptions()
+        {
+            return quotationDA.GetScoringOptions();
+        }
+
+        public validaTramaVM CleanBeneficiar(QuotationCabBM data)
+        {
+            return quotationDA.CleanBeneficiar(data);
+        }
+        public List<Entities.SharedModel.ViewModel.RelationBenefeciariesVM> GetRelationBenefeciaries()
+        {
+            return quotationDA.GetRelationBenefeciaries();
+        }
+
+        public ResponseQuotationDefinitiveVM GetQuotationDefinitiveConsult(QuotationDefinitiveConsultBM data)
+        {
+            return quotationDA.GetQuotationDefinitiveConsult(data);
+        }
+
+        public ResponseVIGPVM InsUpdCotiStatesVIGP(QuotationSaveStateVIGPBM data)
+        {
+            return quotationDA.InsUpdCotiStatesVIGP(data);
+        }
+
+        public ResponseVIGPVM InsUpdCotiStatesVIGPDoc(QuotationSaveStateVIGPDOC data)
+        {
+            return quotationDA.InsUpdCotiStatesVIGPDoc(data);
+        }
+
+
+        public ResponseVIGPVM InsCommentsCotiVIGP(QuotationAddStateVIGPBM data)
+        {
+            return quotationDA.InsCommentsCotiVIGP(data);
+        }
+
+        public QuotationStateVIGPVM GetCommentsCotiVIGP(QuotationStateVIGPBM data)
+        {
+            return quotationDA.GetCommentsCotiVIGP(data);
+        }
+
+        public ErrorCodeWorks PostWorks(List<Work> dataArray)
+        {
+            return quotationDA.PostWorks(dataArray);
+        }
+        //ARJG
+        public ErrorCodeWorks PostFamily(List<FamilyPep> dataArray)
+        {
+            return quotationDA.PostFamily(dataArray);
+        }
+
+        public ErrorCodeWorks PostRelative(List<RelativePep> dataArray)
+        {
+            return quotationDA.PostRelative(dataArray);
+        }
+
+        //--
+        public ResponseVIGPVM SP_INS_DERI(QuotationAddStateDeriBM data)
+        {
+            return quotationDA.SP_INS_DERI(data);
+        }
+
+        public GetQuotationFundsVM GetQuotationFunds(GetQuotationFundsBM data)
+        {
+            return quotationDA.GetQuotationFunds(data);
+        }
+
+        public SalidaTramaBaseVM InsQuotationFunds(QuotationFunds data, validaTramaVM objValida)
+        {
+            return quotationDA.InsQuotationFunds(data, objValida);
+        }
+
+        // FIRMA ELECTRÓNICA - VIGP - 26/06/2024
+        public async Task<FirmaElectronicaVIGPVM> InsFirmaElectronicaVIGP(FirmaElectronicaVIGPBM data)
+        {
+            return await quotationDA.InsFirmaElectronicaVIGP(data);
+        }
+        public async Task<GenericResponseVIGPVM> ObtenerDocumentoVIGP(ObtenerDocumentoVIGPBM data)
+        {
+            return await quotationDA.ObtenerDocumentoVIGP(data);
+        }
+        public async Task<GenericResponseVIGPVM> FirmaUsuarioVIGP(FirmaUsuarioVIGPBM data)
+        {
+            return await quotationDA.FirmaUsuarioVIGP(data);
+        }
+        public async Task<GenericResponseVIGPVM> RechazoUsuarioVIGP(RechazoUsuarioVIGPBM data)
+        {
+            return await quotationDA.RechazoUsuarioVIGP(data);
+        }
+        public async Task<int> getTipoIntermed(string canal)
+        {
+            return await quotationDA.getTipoIntermed(canal);
+        }
+        public string GetParamConfig(string param)
+        {
+            return quotationDA.GetParamConfig(param);
+        }
+
+        public string getValidarTasaDiferenciada(string quotationNumber, int tipo)
+        {
+            return quotationDA.getValidarTasaDiferenciada(quotationNumber, tipo);
+        }
+
+        public SalidaTramaBaseVM InsLogPremium(validaTramaVM data, int tipoPrima)
+        {
+            return quotationDA.InsLogPremium(data, tipoPrima);
+        }
+
+        public string getRecotizacion(string tipo, string cotizacion)
+        {
+            return quotationDA.getRecotizacion(tipo, cotizacion);
+        }
+
+        public string postInsertCatRangos(string tipo, string cotizacion)
+        {
+            return quotationDA.postInsertCatRangos(tipo, cotizacion);
+        }
+
+        public bool getValidationPremium(PaymentModel data)
+        {
+            return quotationDA.getValidationPremium(data);
+        }
+
+        public void getPreiumCommissionProposed(ref ResponseGraph responseTarifario, ref validaTramaVM objValida)
+        {
+            quotationDA.getPreiumCommissionProposed(ref responseTarifario, ref objValida);
+        }
+
+        public SalidaTramaBaseVM readInfoPlanVL(ValidaTramaBM validaTramaBM, SalidaTramaBaseVM data, ref SalidaTramaBaseVM response) //AVS - MEJORA PLAN
+        {
+            return quotationDA.readInfoPlanVL(validaTramaBM, data, ref response);
+        }
+
+        public int GetOmitirRiesgo(ConsultBM request)
+        {
+            return quotationDA.GetOmitirRiesgo(request);
+        }
+
+        public DataTable prepareDataTableAPyVG(HttpPostedFile upload, DataTable dataTable, validaTramaVM objValida, ref int cantidadTrabajadores, ref int countTrama, ref SalidaTramaBaseVM responseMain)
+        {
+            return quotationDA.prepareDataTableAPyVG(upload, dataTable, objValida, ref cantidadTrabajadores, ref countTrama, ref responseMain);
+        }
+
+        public DataTable ReadDataTableCTL(validaTramaVM objValida, out int cantidadTrabajadores, out int countTrama)
+        {
+            return quotationDA.ReadDataTableCTL(objValida, out cantidadTrabajadores, out countTrama);
+        }
+
+        public ResponseCVM validarAseguradoCTL(ConsultaCBM item)
+        {
+            return quotationDA.validarAseguradoCTL(item);
+        }
+
+        public int validateDataQuality(string nbranch)
+        {
+            return quotationDA.validateDataQuality(nbranch);
+        }
+
+        public bool ValQuotationTeq(string data)
+        {
+            return quotationDA.ValQuotationTeq(data); // cuando encuentra pendiente o creado es true
+        }
+
+        public void InsStatusQuotationTeq(string nid_Cotizacion, string JSON)
+        {
+            InsStatusTeq data = new InsStatusTeq()
+            {
+                P_NID_COTIZACION = int.Parse(nid_Cotizacion),
+                CJSON = JSON
+            };
+            quotationDA.InsStatusQuotationTeq(data);
+        }
+
+        public void UpdStatusQuotationTeq(string NIDCOTIZACION, int NSTATUS, string MESSAGE)
+        {
+
+            LogControl.save("UpdStatusQuotationTeq", $"Numero de cotizacion => {NIDCOTIZACION} / Estado cotizacion = {NSTATUS} / Mensaje = {MESSAGE}", "2");
+
+            UpdStatusTeq obj = new UpdStatusTeq()
+            {
+                P_NIDCOTIZACION = int.Parse(NIDCOTIZACION),
+                P_NSTATUS = NSTATUS,
+                P_SRESULT = MESSAGE
+
+            };
+
+            quotationDA.UpdStatusQuotationTeqDA(obj);
+        }
+
+        public bool ValJobInProgress(string nid_cotizacion)
+        {
+            return quotationDA.ValJobInProgress(nid_cotizacion);
+        }
+
+        public DataTable insertDataTableVL(DataTable trabajada, HttpPostedFile upload, DataTable dataTable, validaTramaVM objValida, ref int cantidadTrabajadores, ref int countTrama, ref SalidaTramaBaseVM responseMain)
+        {
+            return quotationDA.insertDataTableVL(trabajada, upload, dataTable, objValida, ref cantidadTrabajadores, ref countTrama, ref responseMain);
+        }
+
+        public DataTable insertDataTableSCTR(HttpPostedFile upload, DataTable dataTable, validaPlanillaBM objValida, ref int cantidadTrabajadores, ref int countTrama, ref SalidaPlanilla responseMain)
+        {
+            return quotationDA.insertDataTableSCTR(upload, dataTable, objValida, ref cantidadTrabajadores, ref countTrama, ref responseMain);
+        }
+
+        #region //VIGP (actualmente no se utiliza)
+        public async Task<TariffList> GetListaTarifario(TariffListBM data)
+        {
+            return await quotationDA.GetListaTarifario(data);
+        }
+        #endregion
+
+        public async Task<TariffPlanListVM> GetListaPlanes(TariffPlanListBM data)
+        {
+            return await quotationDA.GetListaPlanes(data);
+        }
+        public async Task<TariffPlanVigpVM> GetTarifarioVigp(TariffPlanVigpBM data)
+        {
+            return await quotationDA.GetTarifarioVigp(data);
+        }
+        public SalidaTramaBaseVM InsertRulesVigp(TariffPlanBussinessRulesVigp data, validaTramaVM info)
+        {
+            return quotationDA.insertRulesVigp(data, info);
+        }
+
+        public SalidaTramaBaseVM InsertCostsVigp(TariffPlanCategoriesCostsVigp data, validaTramaVM info)
+        {
+            return quotationDA.insertCostsVigp(data, info);
+        }
+
+        public List<QuotizacionComBM> GetIntermedCotComerVigp(int canal)
+        {
+            return quotationDA.GetIntermedCotComerVigp(canal);
+        }
+
+        // EECC - VIGP - DGC - 23/10/2024
+        public GenericResponseEeccVIGPVM InsertEeccRecordVigp(RecordEeccVIGBM request)
+        {
+            return quotationDA.InsertEeccRecordVigp(request);
+        }
+
+        public GenericResponseEeccVIGPVM InsertEeccReportListVigp(ReportEeccVIGBM request)
+        {
+            return quotationDA.InsertEeccReportListVigp(request);
+        }
+
+        public MonthsEeccVIGPVM GetMonthsEeccVigp()
+        {
+            return quotationDA.GetMonthsEeccVigp();
+        }
+
+        public YearsEeccVIGPVM GetYearsEeccVigp()
+        {
+            return quotationDA.GetYearsEeccVigp();
+        }
+
+        public MaxRecordEeccVIGPVM GetMaxRecordEeccVigp()
+        {
+            return quotationDA.GetMaxRecordEeccVigp();
+        }
+
+        public RecordEeccTableVIGPVM GetRecordEeccVigp()
+        {
+            return quotationDA.GetRecordEeccVigp();
+        }
+        public string GetFechaFinVigenciaPoliza(QuotationCabBM request)
+        {
+            return quotationDA.GetFechaFinVigenciaPoliza(request);
+        }
+
+        //public SuscriptionIniVM InsSolicitud(SuscriptionIniBM request)
+        //{
+        //    return quotationDA.InsSolicitud(request);
+        //}
+
+        public SalidaErrorBaseVM DeletInsured(validaTramaVM request)
+        {
+            return quotationDA.DeletInsured(request);
+        }
+
+        public ValidateLastsDaysMonthsVM ValidateLastsDaysMonths(string val_date)
+        {
+            return quotationDA.ValidateLastsDaysMonths(val_date);
+        }
+
+        public List<StatusFileClientVM> GetFileClientStates()
+        {
+            return quotationDA.GetFileClientStates();
+        }
+        public ExpirDateVM GetExpirDate(ExpirDateBM request)
+        {
+            return quotationDA.GetExpirDate(request);
+        }
+
+        public AdditionalInformationPolicyVM GetAdditionalInformationPolicy(AdditionalInformationPolicyBM request)
+        {
+            return quotationDA.GetAdditionalInformationPolicy(request);
+        }
+
+        public QuotationResponseVM UpdDateFundQuotation(QuotationCabBM request)
+        {
+            return quotationDA.UpdDateFundQuotation(request);
+        }
+        public string getQuery(string param)
+        {
+            return new GraphqlDA().getQuery(param);
+        }
+
+        public void insertRulesSctr(RulesSctr request)
+        {
+            quotationDA.insertRulesSctr(request);
+        }
+
+        public async Task<ResponseRules> getPremiumByRules(PremiumMinConfigBM data)
+        {
+            return await quotationDA.getPremiumByRules(data);
+        }
+
+        public async Task<ResponseRules> getDerivationRules(DerivationBM data)
+        {
+            return await quotationDA.getDerivationRules(data);
+        }
+
+        public async Task<ResponseRules> getValidateRetroactivityRules(RetroactivityBM data)
+        {
+            return await quotationDA.getValidateRetroactivityRules(data);
+        }
+
+        public async Task<ResponseRules> getValidateDelimitationRules(DelimitationBM data)
+        {
+            return await quotationDA.getValidateDelimitationRules(data);
+        }
+
+        public async Task<ResponseRules> getValidateCommisionRules(CommisionBM data)
+        {
+            return await quotationDA.getValidateCommisionRules(data);
+        }
+
+        public async Task<ResponseRules> getValidateCommercialRateRules(CommercialRateBM data)
+        {
+            return await quotationDA.getValidateCommercialRateRules(data);
+        }
+
+        public async Task<QuotationResponseVM> insertQuotationSCTR(QuotationCabBM request, List<HttpPostedFile> files, dataQuotation_EPS request_EPS)
+        {
+            return await quotationDA.insertQuotationSCTR(request, files, request_EPS);
+        }
+
+        public async Task<List<TariffVM>> GetRateGraph(TariffBM data)
+        {
+            return await new GraphqlDA().getRateSctrGraph(data);
+        }
+
+        public SuscriptionTariffVM GetSuscriptionRules(TariffBM data)
+        {
+            return new GraphqlDA().GetSuscriptionRules(data).Result;
+        }
+
+        public List<GetAllVersionEntity> GetUltimateVersion(TariffBM data)
+        {
+            return new GraphqlDA().GetUltimateVersion(data).Result;
+        }
+
+        public async Task<CalidadDatosResponseVM> GesCliente360(CalidadadDatosInsBM data)
+        {
+            return await quotationDA.GesCliente360(data);
+        }
+
+        public async Task<CalidadDatosResponseVM> GesCliente360Reniec(DataQualityReniecBM data, string token)
+        {
+            return await quotationDA.GesCliente360Reniec(data, token);
+        }
+        public ValidateFundDateVM ValidateFundDate(ValidateFundDateBM data)
+        {
+            return quotationDA.ValidateFundDate(data);
+        }
+
+        public SignatureStatusVM UpdateSignatureStatus(SignatureStatusBM data)
+        {
+            return quotationDA.UpdateSignatureStatus(data);
+        }
+
+        public async Task<InsertScoringVm> InsertQuoteScoring(int quoteId, int typeClient)
+        {
+            return await quotationDA.InsertCalculatedScoring(quoteId, typeClient);
+        }
+
+        public HistorialEvaluacionesVM GetHistorialEvaluaciones(HistorialEvaluacionesBM request)
+        {
+            return quotationDA.GetHistorialEvaluaciones(request);
+        }
+
+        public UpdateSignatureTypeVM UpdateSignatureType(UpdateSignatureTypeBM request)
+        {
+            return quotationDA.UpdateSignatureType(request);
+        }
+
+        public ResponseVIGPVM UpdDataComplementaryCotProspect(DatosComplentariosCotProspectBM request)
+        {
+            return quotationDA.UpdDataComplementaryCotProspect(request);
+        }
+
+
+        public ListoParaEmitirVM ValidarListoParaEmitir(ListoParaEmitirBM request)
+        {
+            return quotationDA.ValidarListoParaEmitir(request);
+        }
+
+        /*------------------------------------*/
+        public List<Entities.SharedModel.ViewModel.RelationPepVM> GetRelationsPep(RelationPepBM request)
+        {
+            return quotationDA.GetRelationsPep(request);
+        }
+
+        public async Task<SourceXClientVM> SourceXClient(SourceXClientBM data)
+        {
+            return await quotationDA.SourceXClient(data);
+        }
+
+        public bool TriggerDocumentGenerationByType(TriggerDocumentGenerationByTypeBM data)
+        {
+            return quotationDA.TriggerDocumentGenerationByType(data);
+        }
+
+        public DataTable prepareDataTable(HttpPostedFile upload, DataTable dataTable, validaTramaVM objValida, ref int cantidadTrabajadores, ref int countTrama, ref SalidaTramaBaseVM responseMain)
+        {
+            return quotationDA.prepareDataTable(upload, dataTable, objValida, ref cantidadTrabajadores, ref countTrama, ref responseMain);
+        }
+        public async Task<GetScoringQualificationVm> GetScoringQualification(GetScoringQualificationBM GetScoringQualificationBM)
+        {
+            return await quotationDA.GetScoringQualification(GetScoringQualificationBM);
+        }
+        public ClassValidateMovementCuponOutout MValidateMovementCupon(ClassValidateMovementCupon data)
+        {
+
+            return quotationDA.MvalidateMovCpn(data);
+        }
+
+        public UpdateStatusTotalPaymentVM UpdateStatusTotalPayment(UpdateStatusTotalPaymentBM request)
+        {
+            return quotationDA.UpdateStatusTotalPayment(request);
+        }
+
+        public List<BancosVigpVM> GetBancosVigp()
+        {
+            return quotationDA.GetBancosVigp();
+        }
+
+        public StatusPaymentQuotationVigpVM GetStatusPaymentQuotationVigp(StatusPaymentQuotationVigpBM request)
+        {
+            return quotationDA.GetStatusPaymentQuotationVigp(request);
+
+        }
+
+        public QuotationResponseVM UpdateCambioFirma(QuotationCambioFirmaBM request)
+        {
+            return quotationDA.UpdateCambioFirma(request);
+        }
+
+        public GenericResponseVIGPVM AcceptPromotions(ObtenerDocumentoDetVIGPBM request)
+        {
+            return quotationDA.ObtenerDocumentoDetalleVIGP(request);
+        }
+
+        // INI VIGP-485
+        public GetCurrentPromotionValueVM GetCurrentPromotionValue(string NidCotizacion)
+
+        {
+            return quotationDA.GetCurrentPromotionValue(NidCotizacion);
+        }
+        // FIN VIGP-485
+
+        public ResponseGraphDes ValidateStatusCoupon(string NID_PROC)
+        {
+            return quotationDA.ValidateStatusCoupon(NID_PROC);
+        }
+    }
+}

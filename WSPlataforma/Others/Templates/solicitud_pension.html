@@ -1,0 +1,298 @@
+﻿<html>
+<head>
+    <title></title>
+    <style>
+        body {
+            position: relative;
+        }
+
+        * {
+            font-family: Arial
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        .tblwhite td, .tblwhite th {
+            border-color: white;
+            text-align: left;
+        }
+
+        td {
+            padding: 2px 2px 2px 5px;
+        }
+
+        span {
+            font-weight: 600
+        }
+
+        .grayRow {
+            background-color: #e0e2e6;
+            font-weight: 600;
+        }
+
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <table style='margin-top:20px' ;width:100%>
+            <tr class='grayRow'>
+                <td colspan='3'>
+                    <div style='width: 80%; text-align:center;margin:auto; font-weight: 600'>
+                        SOLICITUD DE SEGURO DE
+                        SEGURO COMPLEMENTARIO DE TRABAJO DE RIESGO - PENSIÓN
+                        PÓLIZA DE SEGURO N° [data.Policy.Number]
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    La entrada en vigor del presente Contrato de Seguro no determina el inicio de la vigencia de la cobertura, la cual se regirá por el acuerdo de las partes expresado en las Condiciones Particulares de la Póliza de Seguros, con la inclusión del siguiente texto:
+                    <br>
+                    De conformidad con lo estipulado en el segundo párrafo del Artículo N° 4 de la Ley N° 29946, Ley de Contrato de Seguro,
+                    las partes acuerdan postergar el inicio de la cobertura del seguro al pago de la primera cuota
+                    fraccionada o de la cuota
+                    anual de la prima dentro del plazo establecido, según corresponda.
+                    Las partes acuerdan igualmente, que se dará inicio a la cobertura del seguro, en caso ocurra un
+                    siniestro antes del plazo
+                    acordado para el pago de la primera cuota o de la cuota anual de la prima, según corresponda,
+                    oportunidad en la cual, se
+                    devengará la prima debida de acuerdo al convenio de pago suscrito, la cual será descontada del
+                    importe de la
+                    indemnización correspondiente.
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> EMPRESA DE SEGUROS </td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Denominación o razón social:</span>
+                    <div>  [data.Protecta.Name]  </div>
+                </td>
+                <td style='width: 50%' colspan='2'>
+                    <span> RUC:  </span>
+                    <div>  [data.Protecta.RUC]  </div>
+                </td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Domicilio:</span>
+                    <div>  [data.Protecta.Address]  </div>
+                </td>
+                <td style='width: 25%'>
+                    <span> Teléfono: </span>  [protectaPhoneList]
+                </td>
+                <td style='width: 25%'>
+                    <span> Correo Electrónico: </span>
+                    <div>  [data.Protecta.Email]  </div>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> CONTRATANTE DEL SEGURO</td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Denominación o razón social:</span>
+                    <div>  [data.Contractor.Name]  </div>
+                </td>
+                <td style='width: 50%' colspan='2'>
+                    <span>  [data.Contractor.DocumentType]  </span>
+                    <div>  [data.Contractor.DocumentNumber]  </div>
+                </td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Domicilio:</span>
+                    <div>  [data.Contractor.Address]  </div>
+                </td>
+                <td style='width: 50%' colspan='2'>
+                    <span> Teléfono: </span>
+                    <div>  [data.Contractor.Phone]  </div>
+                </td>
+            </tr>
+            <tr><td colspan='3'><span> Actividad: </span>   [data.Contractor.EconomicActiviy]  </td></tr>
+            <tr><td colspan='3'><span> Código CIIU: </span>   [data.Contractor.CIIU]  </td></tr>
+            <tr><td colspan='3'><span> Nombre de Persona a Cargo de la Gestión del Seguro: </span>   [data.InsuranceManager]  </td></tr>
+            <tr><td colspan='3'><span> Cargo en la empresa Contratante: </span>   [data.InsuranceManagerPosition]  </td></tr>
+            <tr><td colspan='3'><span> Correo Electrónico: </span>   [data.InsuranceManagerEmail]  </td></tr>
+            <tr class='grayRow'>
+                <td colspan='3'> CORREDOR DE SEGUROS</td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Razón social: </span>   [data.Broker.Name]
+                </td>
+                <td style='width: 50%' colspan='2'><span>  [data.Broker.DocumentType]  : </span>   [data.Broker.DocumentNumber]   </td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> Domicilio: </span>   [data.Broker.Address]
+                </td>
+                <td style='width: 50%' colspan='2'><span> Teléfono: </span>   [data.Broker.Phone]   </td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <span> N° Registro SBS: </span>   [data.Broker.SBSCode]
+                </td>
+                <td style='width: 50%' colspan='2'><span> Correo electrónico: </span>   [data.Broker.Email]   </td>
+            </tr>
+            <tr class='grayRow'><td colspan='3'> DATOS DE LOS ASEGURADOS(*)</td></tr>
+            <tr>
+                <td colspan='2'>
+                    <table class='tblwhite' style='width:100%'>
+                        <thead><tr><th style='text-align:center'>Número de empleados: </th><th style='text-align:center'>Actividad: </th></tr></thead>
+                        <tbody><tr><td style='text-align:center'>  [data.WorkersTotalNumber]  </td><td style='text-align:center'>  [data.Contractor.Location.EconomicActivity]  </td></tr></tbody>
+                    </table>
+                </td>
+                <td>
+                    <span>Total Planilla: </span>
+                    <div>  [data.PayrollAmount]  </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <span> (*) Se adjunta listado de Asegurados</span>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> COBERTURA DEL SEGURO</td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <span> Vigencia de la cobertura del seguro: </span>
+                    <div>Desde las 0:00 del [data.Policy.VigencyStartDate]   hasta las 23:59 horas del [data.Policy.VigencyEndDate].</div>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> PRIMA Y FORMA DE PAGO</td>
+            </tr>
+            <tr>
+                <td style='width: 50%'>
+                    <div><span>Monto de la prima: </span>   [data.Policy.TotalGrossPremium]  </div>
+                    <table class='tblwhite' style="width:100%">
+                        <thead>
+                            <tr style='width: 100%;margin-bottom: 5px'>
+                                <th style='width: 50%; text-align: left'>Empleados</th>
+                                <th style='width: 25%; text-align: center'>Trabajadores</th>
+                                <th style='width: 25%; text-align: center'>Tasa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            [riskDetailList]
+                        </tbody>
+                    </table>
+                </td>
+                <td style='width: 50%' colspan='2'>
+                    <span>Forma de pago de la prima:</span>
+                    <div>  [data.PremiumPaymentMode]  </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <span> Lugar de pago de la prima: </span>
+                    <div>  [data.PremiumPaymentPlace]  </div>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> Coberturas Principales por Accidentes de Trabajo y Enfermedades Profesionales</td>
+            </tr>  [insuranceCoverages]
+            <tr>
+                <td colspan='3'>
+                    <span> Exclusiones:</span>
+                    <div style='font-weight: 600'>
+                        Protecta queda eximida de cualquier obligación con respecto a un
+                        accidente de trabajo o a una
+                        enfermedad profesional
+                        en los siguientes casos:
+                    </div>
+                    <ol type='a'>
+                        [insuranceExclusions]
+                    </ol>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> INFORMACIÓN ADICIONAL</td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <span> Lugares autorizados para solicitar la cobertura del seguro: </span>
+                    <ul type='a'>
+                        [insuranceCoveragePlaceList]
+                    </ul>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> DECLARACIONES </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <span>El Contratante</span> declara que las respuestas consignadas en el presente documento son completas y verdaderas, que es de su conocimiento que cualquier declaración inexacta u ocultación efectuada con dolo o culpa
+                    inexcusable generará la pérdida de todos los beneficios de este seguro.
+                </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    Las partes reconocen que la presente Solicitud de Seguro, pasara a formar parte integrante del Contrato de Seguro.
+                </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    <ol type='1'>
+                        <li>
+                            El Solicitante declara haber tomado conocimiento de todas las Condiciones Generales del Seguro de Complementario de Trabajo de Riesgo Condiciones Particulares, Condiciones Especiales, Endosos, Cláusulas,
+                            Certificados y Anexos que se adhieren a la Póliza, cuyas estipulaciones quedan sometidas al presente contrato de acuerdo con la Ley de Contrato de Seguro, la Resolución de la SBS N° 3199-2013 – Reglamento de Transparencia de Información y
+                            Contratación de Seguros y la Resolución de Seguro Complementario de Trabajo de Riesgo – Pensión - Código SBS: VI2097700027 - Adecuado a la N° 29946 y sus normas reglamentarias la SBS N° 3198-2013 – Reglamento de Pago de Primas de
+                            Pólizas de Seguros. Las condiciones del seguro el Solicitante las podrá obtener en la página web de Protecta, así como a través de la página web de la Superintendencia de Banca, Seguros y AFP.
+                        </li>
+                        <li>
+                            El Asegurado reconoce que conforme al artículo 25 de la Ley General de Salud N° 26842, las clínicas, hospitales, o médicos tratantes están exceptuados de la reserva de la información del acto médico cuando
+                            fuere proporcionada a la entidad aseguradora vinculada con la atención prestada al paciente siempre que fuere con
+                            fines de reembolso, pago de beneficios, fiscalización o auditoría; por lo tanto, autoriza - a la Compañía de Seguros -´al acceso de dicha información, bajo el marco antes señalado.
+                        </li>
+                    </ol>
+                </td>
+            </tr>
+            <tr class='grayRow'>
+                <td colspan='3'> IMPORTANTE </td>
+            </tr>
+            <tr>
+                <td colspan='3'>
+                    El Contratante autoriza en forma expresa a Protecta el uso de los datos personales proporcionados
+                    en la contratación
+                    del presente Seguro para fines comerciales, tales como el envío de publicidad y promociones de
+                    diferentes productos y
+                    servicios así como para el tratamiento para datos personales a la que se refiere la ley 29733.
+                    Protecta está en la obligación de entregar los certificados de Seguro, sino media rechazo previo de
+                    la misma.
+                </td>
+            </tr>
+            <tr class='grayRow' style='height: 24px'>
+                <td colspan='3'>  </td>
+            </tr>
+            <tr>
+                <td style='height: 70px'></td>
+                <td colspan='2' style='height: 70px'></td>
+            </tr>
+            <tr class='grayRow'>
+                <td style='text-align: center'>
+                    Fecha de firma
+                </td>
+                <td style='text-align: center' colspan='2'>
+                    Firma de Contratante
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</body>
+</html>

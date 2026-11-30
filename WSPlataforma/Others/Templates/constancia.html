@@ -1,0 +1,92 @@
+﻿<html>
+<head>
+    <title></title>
+    <style type='text/css'>
+        body {
+            position: relative;
+            top: 10px;
+        }
+
+        * {
+            font-family: Arial;
+            font-size: 10pt;
+            line-height: 12pt;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-size: 10pt;
+            width: 100%;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        td, th {
+            padding: 5px;
+        }
+
+        p {
+            font-size: 10pt;
+        }
+
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
+    </style>
+</head>
+<body>
+    <div style='width: 100%'>
+        <div style='text-align: center; font-size: 10pt;'>
+            <br />
+            <h1 style='font-size:40px'>[title]  </h1>
+            <p>[firstSubtitle]</p>
+        </div>
+        <br>
+        <div style='text-align: center; font-weight: bold; font-size: 10pt; line-height: 10px;'>
+            <h3>  [data.Contractor.Name]  </h3>
+            <p>VIGENCIA:   [data.VigencyStartDate]   al   [data.VigencyEndDate]  </p>
+            <p>ACTIVIDAD:   [data.Contractor.EconomicActiviy]  </p>
+        </div>
+        <p style='text-align: justify; line-height: 12pt;'>[firstParagraph]</p>
+        <br>
+        <table border='1' style='width: 100%; text-align: left; line-height: 10px;'>
+            <tr>
+                [secondSubtitle]
+            </tr>
+        </table>
+        <span style="float: right">[rmaConcept]</span>
+        <br>
+        <p>Sede :   [data.Contractor.Location.Description] [data.Contractor.Location.District] - [data.Contractor.Location.Province] - [data.Contractor.Location.Department]</p>
+        <table border='1' style='width: 100%; text-align: left; line-height: 10pt;'>
+            <tr>
+                <th>Nro.</th>
+                <th>Nombres</th>
+                <th>Apellido Paterno</th>
+                <th>Apellido Materno</th>
+                <th>Nro. Documento</th>
+                <th>Sede</th>
+            </tr>
+            <tbody>
+                [insuredString]
+            </tbody>
+        </table>
+        <br>
+        <p>
+            Extendemos la presente constancia a solicitud de nuestro cliente [data.Contractor.Name] para los fines que considere pertinentes.
+        </p>
+        [miningText]
+        <br><br><br>
+        <p>[data.OperationDate]</p>
+        <br><br><br>
+        <table>
+            <tr>
+                [signatureHtml]
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

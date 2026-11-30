@@ -1,0 +1,676 @@
+using GraphQL;
+
+using RestSharp;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+using WSPlataforma.Entities.Graphql;
+
+namespace WSPlataforma.Util
+{
+    public class WebServiceUtil
+    {
+        public async Task<string> invocarServicio(string json, string url, string token = null, string usuario = null, string password = null, bool servicesCIP = false)
+        {
+            string response = String.Empty;
+            HttpResponseMessage data;
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    try
+                    {
+                        if (!string.IsNullOrEmpty(token))
+                        {
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                        }
+                        else
+                        {
+                            if (!string.IsNullOrEmpty(usuario) && !string.IsNullOrEmpty(password))
+                            {
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.Default.GetBytes(usuario + ":" + password)));
+                            }
+                        }
+
+                        if (servicesCIP)
+                        {
+                            try
+                            {
+                                System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                                client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+                                var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(json);
+                                LogControl.save("GenerarCIPTransaccionesPD", "invocarServicio 1: " + json, "2");
+                                var Data = System.Convert.ToBase64String(plainTextBytes);
+                                var jsonCIP = JsonHelper.Serialize(new { Data = Data });
+                                LogControl.save("GenerarCIPTransaccionesPD", "invocarServicio 2: " + jsonCIP, "2");
+                                if (url == ELog.obtainConfig("PagoGeneraCIP_Multiple")) /*AVS - INTERCONEXION SABSA*/
+                                {
+                                    data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+                                }
+                                else
+                                {
+                                    data = await client.PostAsync(url, new StringContent(jsonCIP, Encoding.UTF8, "application/json"));
+                                }
+                                response = await data.Content.ReadAsStringAsync();
+                                LogControl.save("GenerarCIPTransaccionesPD", "invocarServicio 3: " + response, "2");
+                            }
+                            catch (Exception ex)
+                            {
+                                client.CancelPendingRequests();
+                                LogControl.save("GenerarCIPTransaccionesPD", "invocarServicio: " + ex.ToString(), "3");
+                            }
+                        }
+                        else
+                        {
+                            System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                            client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+                            data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+                            response = await data.Content.ReadAsStringAsync();
+                            LogControl.save("invocarServicio", "PARTE 1: " + response, "3");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        client.CancelPendingRequests();
+                        response = ELog.obtainConfig("desTimeout");
+                        LogControl.save("invocarServicio", "PARTE 2: " + ex.ToString(), "3");
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                response = ELog.obtainConfig("desTimeout");
+                LogControl.save("invocarServicio", "PARTE 3: " + ex.ToString(), "3");
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        public async Task<string> invocarServicioKushki(string json, string url, string token = null, string usuario = null, string password = null, bool servicesCIP = false)
+        {
+            string response = String.Empty;
+            HttpResponseMessage data;
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    try
+                    {
+                        if (!string.IsNullOrEmpty(token))
+                        {
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                        }
+
+                        if (servicesCIP)
+                        {
+                            try
+                            {
+                                System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                                client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+                                var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(json);
+                                LogControl.save("PagoGeneraCIP_Kushki", json, "2");
+                                var Data = System.Convert.ToBase64String(plainTextBytes);
+                                var jsonCIP = JsonHelper.Serialize(new { Data = Data });
+                                LogControl.save("PagoGeneraCIP_Kushki", jsonCIP, "2");
+
+                                data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+
+                                response = await data.Content.ReadAsStringAsync();
+                                LogControl.save("PagoGeneraCIP_Kushki", response, "2");
+                            }
+                            catch (Exception ex)
+                            {
+                                client.CancelPendingRequests();
+                                LogControl.save("PagoGeneraCIP_Kushki", ex.ToString(), "3");
+                            }
+                        }
+                        else
+                        {
+                            System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                            client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+                            data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+
+                            if (data.IsSuccessStatusCode)
+                            {
+                                response = "success";
+                            }
+                            else
+                            {
+                                response = "error";
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        client.CancelPendingRequests();
+                        response = ELog.obtainConfig("desTimeout");
+                        LogControl.save("invocarServicioKushki", ex.ToString(), "4");
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                response = ELog.obtainConfig("desTimeout");
+                LogControl.save("invocarServicioKushki", ex.ToString(), "4");
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        public async Task<string> invocarServicioWithFiles(string json, string url, HttpPostedFile http_file, string cotizacion, string ruta, string token = null, string usuario = null, string password = null)
+        {
+            string response = String.Empty;
+            var rutaFinal = "";
+
+            try
+            {
+                if (String.IsNullOrEmpty(ruta))
+                {
+                    rutaFinal = String.Format(ELog.obtainConfig("pathPrincipal"), ELog.obtainConfig("pathCotizacion") + cotizacion + "\\" + ELog.obtainConfig("cotizacionKey") + "\\");
+                }
+                else
+                {
+                    rutaFinal = String.Format(ELog.obtainConfig("pathPrincipal"), ruta);
+                }
+
+                HttpWebRequest httpRequest = WebRequest.Create(url) as HttpWebRequest;
+                httpRequest.Method = "PUT";
+                httpRequest.ContentType = http_file.ContentType;
+                using (Stream dataStream = httpRequest.GetRequestStream())
+                {
+                    var buffer = new byte[90000];
+                    using (FileStream fileStream = new FileStream(rutaFinal + http_file.FileName, FileMode.Open, FileAccess.Read))
+                    {
+                        int bytesRead = 0;
+                        while ((bytesRead = fileStream.Read(buffer, 0, buffer.Length)) > 0)
+                        {
+                            dataStream.Write(buffer, 0, bytesRead);
+                        }
+                    }
+                }
+                var res = httpRequest.GetResponse() as HttpWebResponse;
+                if (res.StatusCode == HttpStatusCode.OK)
+                {
+                    response = "OK";
+                    LogControl.save("invocarServicioWithFiles", "Env�o de archivos a Devmente " + cotizacion + " - Resultado: OK", "1");
+                }
+            }
+            catch (Exception ex)
+            {
+                response = ex.ToString();
+                LogControl.save("invocarServicioWithFiles", ex.ToString(), "3");
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        public async Task<string> invocarServicioAseguradoFile(string url, string cotizacion, string rutaFinal)
+        {
+            string response = String.Empty;
+
+            try
+            {
+                HttpWebRequest httpRequest = WebRequest.Create(url) as HttpWebRequest;
+                httpRequest.Method = "PUT";
+                httpRequest.ContentType = MimeMapping.GetMimeMapping(rutaFinal + "asegurados.json");
+                using (Stream dataStream = httpRequest.GetRequestStream())
+                {
+                    var buffer = new byte[90000];
+                    using (FileStream fileStream = new FileStream(rutaFinal + "asegurados.json", FileMode.Open, FileAccess.Read))
+                    {
+                        int bytesRead = 0;
+                        while ((bytesRead = fileStream.Read(buffer, 0, buffer.Length)) > 0)
+                        {
+                            dataStream.Write(buffer, 0, bytesRead);
+                        }
+                    }
+                }
+                var res = httpRequest.GetResponse() as HttpWebResponse;
+                if (res.StatusCode == HttpStatusCode.OK)
+                {
+                    response = "OK";
+                    LogControl.save("invocarServicioAseguradoFile", "Env�o de asegurados de " + cotizacion + " - Resultado: OK", "1");
+                }
+            }
+            catch (Exception ex)
+            {
+                response = ex.ToString();
+                LogControl.save("invocarServicioAseguradoFile", ex.ToString(), "3");
+            }
+            finally
+            {
+                System.IO.Directory.Delete(rutaFinal, true);
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        #region Marcos Silverio
+        public async Task<ResponseEntity> CallApiService(string json, string url, string token = null, string usuario = null, string password = null)
+        {
+            ResponseEntity response = new ResponseEntity();
+
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    try
+                    {
+                        if (!string.IsNullOrEmpty(token))
+                        {
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                        }
+                        else
+                        {
+                            if (!string.IsNullOrEmpty(usuario) && !string.IsNullOrEmpty(password))
+                            {
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.Default.GetBytes(usuario + ":" + password)));
+                            }
+                        }
+
+                        System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                        client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+                        var data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+
+                        response.Status = data.StatusCode;
+                        response.Body = await data.Content.ReadAsStringAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        client.CancelPendingRequests();
+                        response.Error = ex.ToString(); //ELog.obtainConfig("desTimeout");
+                        LogControl.save("CallApiService", ex.ToString(), "2");
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                response.Error = ex.ToString();// ELog.obtainConfig("desTimeout");
+                LogControl.save("CallApiService", ex.ToString(), "3");
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        public async Task<ResponseEntity> CallApiServiceWithFiles(string json, string url, HttpPostedFile http_file, string token = null, string usuario = null, string password = null)
+        {
+            ResponseEntity response = new ResponseEntity();
+
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    try
+                    {
+                        if (!string.IsNullOrEmpty(token))
+                        {
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                        }
+                        else
+                        {
+                            if (!string.IsNullOrEmpty(usuario) && !string.IsNullOrEmpty(password))
+                            {
+                                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.Default.GetBytes(usuario + ":" + password)));
+                            }
+                        }
+
+                        System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                        client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeout")));
+
+                        //var data = await client.PostAsync(url, new StringContent(json, Encoding.UTF8, "application/json"));
+
+                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(http_file.ContentType));
+
+                        var requestContent = new MultipartFormDataContent();
+                        var fileContent = new StreamContent(http_file.InputStream);
+                        requestContent.Add(fileContent);
+
+                        var data = await client.PutAsync(url, requestContent);
+
+                        response.Status = data.StatusCode;
+                        response.Body = await data.Content.ReadAsStringAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        client.CancelPendingRequests();
+                        response.Error = ex.ToString(); // ELog.obtainConfig("desTimeout");
+                        LogControl.save("CallApiServiceWithFiles", ex.ToString(), "3");
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                response.Error = ex.ToString(); // = ELog.obtainConfig("desTimeout");
+                LogControl.save("CallApiServiceWithFiles", ex.ToString(), "3");
+            }
+
+            return await Task.FromResult(response);
+        }
+
+        #endregion
+
+        public async Task<string> GetServicio(string baseUrl, string url, string token)
+        {
+            string result = String.Empty;
+            try
+            {
+                UriBuilder builder = new UriBuilder(baseUrl + url);
+                using (var httpClient = new HttpClient())
+                {
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    }
+
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    var response = httpClient.GetAsync(builder.Uri).Result;
+                    result = response.Content.ReadAsStringAsync().Result;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return await Task.FromResult(result);
+        }
+
+        public async Task<string> validateToken(string baseUrl, string url, string token)
+        {
+            string result = String.Empty;
+            try
+            {
+                UriBuilder builder = new UriBuilder(baseUrl + url);
+                using (var httpClient = new HttpClient())
+                {
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    }
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    var response = httpClient.GetAsync(builder.Uri).Result;
+                    result = response.Content.ReadAsStringAsync().Result;
+                    if (response.StatusCode == HttpStatusCode.Unauthorized)
+                    {
+                        result = "Unauthorized";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return await Task.FromResult(result);
+        }
+
+        public async Task<string> invocarServicioGraphql(string json, string url, string trxKey, string branch = "")
+        {
+            LogControl.save("invocarServicioGraphql", JsonHelper.Serialize(json), "2");
+            var result = string.Empty;
+            try
+            {
+                var client = new RestClient(url);
+                client.Timeout = -1;
+                var request = new RestRequest(Method.POST);
+                request.AddHeader("X-api-key", ELog.obtainConfig("apiKey" + trxKey + branch));
+                request.AddHeader("Content-Type", "application/json");
+                request.AddParameter("application/json", json, ParameterType.RequestBody);
+                System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                LogControl.save("invocarServicioGraphql", JsonHelper.Serialize(request), "2");
+                IRestResponse response = client.Execute(request);
+                result = response.Content;
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("invocarServicioGraphql", ex.ToString(), "3");
+                throw ex;
+            }
+            LogControl.save("invocarServicioGraphql", JsonHelper.Serialize(result), "2");
+
+            return await Task.FromResult(result);
+
+        }
+
+        public async Task<string> PostServicioRentas(string baseUrl, string url, string token, HttpContent content)
+        {
+            string result = string.Empty;
+            try
+            {
+                UriBuilder builder = new UriBuilder(url);
+                using (var httpClient = new HttpClient())
+                {
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    }
+
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    var response = await httpClient.PostAsync(builder.Uri, content);
+                    result = await response.Content.ReadAsStringAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return result;
+        }
+
+        public async Task<string> GetServicioRentas(string baseUrl, string url, string token)
+        {
+            string result = String.Empty;
+            try
+            {
+                UriBuilder builder = new UriBuilder(url);
+                using (var httpClient = new HttpClient())
+                {
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    }
+
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                    System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+                    var response = httpClient.GetAsync(builder.Uri).Result;
+                    result = response.Content.ReadAsStringAsync().Result;
+
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return await Task.FromResult(result);
+        }
+        public async Task<string> InvocarTarifario(string url, string json = null, int type_service = 1)
+        {
+
+            string result = String.Empty;
+            try
+            {
+                // note: jwt expiration not used (jwt is not installed)
+                var authResponse = await GetTariffToken();
+                var token = authResponse?.Data?.token;
+                if (string.IsNullOrEmpty(token))
+                {
+                    LogControl.save("InvocarTarifario-response", authResponse.ToString(), "2");
+                }
+
+                result = await SendHttpRequest(url, json, type_service, token);
+                LogControl.save("InvocarTarifario-response", result, "2");
+
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("InvocarTarifario", ex.ToString(), "3");
+            }
+            return await Task.FromResult(result);
+        }
+
+        private async Task<TariffAuthVigpVM> GetTariffToken()
+        {
+            var result = new TariffAuthVigpVM()
+            {
+                IsSuccessful = false,
+            };
+            try
+            {
+
+                using (HttpClient client = new HttpClient())
+                {
+                    var data = new
+                    {
+                        username = "plataforma",
+                        password = "111d$ficultpsw"
+                    };
+
+                    var url = String.Format(ELog.obtainConfig("authtarifarioVIGP"), "0", "0");
+                    string json = JsonHelper.Serialize(data);
+
+                    var (encryptedData, iv) = AesEncryptionHelper.EncryptForTariff(json);
+                    string encryptedBase64 = Convert.ToBase64String(encryptedData);
+                    string ivBase64 = Convert.ToBase64String(iv);
+
+                    var encryptedBody = new { payload = encryptedBase64 };
+                    string encryptedJson = JsonHelper.Serialize(encryptedBody);
+
+                    var content = new StringContent(encryptedJson, Encoding.UTF8, "application/json");
+                    content.Headers.Add("X-Iv", ivBase64);
+
+                    var response = await client.PostAsync(url, content);
+                    var responseJson = await response.Content.ReadAsStringAsync();
+
+                    result = JsonHelper.Deserialize<TariffAuthVigpVM>(responseJson);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("TariffAuthentication", ex.ToString(), "3");
+            }
+
+            return result;
+        }
+        private async Task<string> SendHttpRequest(string url, string json, int requestMethod, string token = null)
+        {
+            LogControl.save("SendHttpRequest", "Url: " + " " + url + " , " + "json: " + " " + json + " , " + "type_service: " + " " + requestMethod.ToString(), "2");
+            using (HttpClient client = new HttpClient())
+            {
+                client.Timeout = TimeSpan.FromSeconds(Convert.ToInt32(ELog.obtainConfig("timeoutTarifario")));
+                if (!string.IsNullOrEmpty(token))
+                {
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                }
+
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+                if (requestMethod == (int)TypeService.Post)
+                {
+                    var (encryptedData, iv) = AesEncryptionHelper.EncryptForTariff(json);
+                    string encryptedBase64 = Convert.ToBase64String(encryptedData);
+                    string ivBase64 = Convert.ToBase64String(iv);
+
+                    var encryptedBody = new { payload = encryptedBase64 };
+                    string encryptedJson = JsonHelper.Serialize(encryptedBody);
+
+                    var content = new StringContent(encryptedJson, Encoding.UTF8, "application/json");
+                    content.Headers.Add("X-Iv", ivBase64);
+
+                    var response = await client.PostAsync(url, content);
+                    return await response.Content.ReadAsStringAsync();
+                }
+                else
+                {
+                    var response = await client.GetAsync(url);
+                    return await response.Content.ReadAsStringAsync();
+                }
+            }
+        }
+        public async Task<string> InvocarServicioEmail(string json, string url)
+        {
+            try
+            {
+                LogControl.save("InvocarServicioEmail", "Iniciando llamada al servicio de email", "1");
+
+                using (HttpClient client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromMinutes(5);
+
+                    System.Net.ServicePointManager.SecurityProtocol =
+                        SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+                    LogControl.save("InvocarServicioEmail", $"Enviando solicitud a: {url}", "1");
+                    LogControl.save("InvocarServicioEmail", $"Tamaño del JSON: {json.Length} caracteres", "1");
+
+                    var content = new StringContent(json, Encoding.UTF8, "application/json");
+                    var response = await client.PostAsync(url, content);
+
+                    LogControl.save("InvocarServicioEmail", $"Código de estado: {response.StatusCode}", "1");
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        LogControl.save("InvocarServicioEmail",
+                            $"Error en la respuesta del servicio: {response.StatusCode}", "3");
+                    }
+
+                    var responseContent = await response.Content.ReadAsStringAsync();
+                    LogControl.save("InvocarServicioEmail", $"Respuesta: {responseContent}", "1");
+
+                    return responseContent;
+                }
+            }
+            catch (TaskCanceledException ex)
+            {
+                LogControl.save("InvocarServicioEmail",
+                    $"Timeout al invocar el servicio de email: {ex.Message}", "3");
+                return "{'codError':'1', 'descError': 'La solicitud ha superado el tiempo establecido. Intente con un archivo más pequeño o contacte al administrador.'}";
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("InvocarServicioEmail",
+                    $"Error al invocar el servicio de email: {ex.Message}\n{ex.StackTrace}", "3");
+                return "{'codError':'1', 'descError': 'Error al procesar la solicitud: " + ex.Message.Replace("'", "\\'") + "'}";
+            }
+        }
+
+    }
+
+
+
+    public class ResponseEntity
+    {
+        public HttpStatusCode Status { get; set; }
+        public string Body { get; set; }
+        public string Error { get; set; }
+        public string errorType { get; set; }
+        public string errorMessage { get; set; }
+        public List<string> trace { get; set; }
+    }
+    public enum TypeService
+    {
+        Get = 1,
+        Post = 2,
+        Patch = 3,
+        Delete = 4
+    }
+}

@@ -1,0 +1,227 @@
+﻿<html>
+<head>
+    <title></title>
+    <style>
+        body {
+            position: relative;
+            padding-bottom: 60px;
+        }
+
+        * {
+            font-family: Arial;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            font-size: 10pt;
+            border: 1px solid black;
+        }
+
+        td,
+        th {
+            padding: 2px;
+        }
+
+        p {
+            font-size: 10pt;
+        }
+
+        span {
+            font-weight: 600
+        }
+
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align:right">[data.OperationDate(justdate)]</div>
+    <div style='text-align: center; font-weight: bold; font-size: 10pt; line-height: 1.5;'>
+        <p>PÓLIZA DE SEGURO COMPLEMENTARIO DE TRABAJO DE RIESGO-PENSIÓN</p>
+        <p>CONDICIONES PARTICULARES</p>
+    </div>
+    <p style='text-align: justify; line-height: 1.5;'>
+        Protecta, en virtud a los antecedentes declarados y a la
+        información
+        declarada al solicitar el presente seguro que se considera como base de esta póliza y parte integrante de la
+        misma,
+        la cual fue presentada por el contratante, conviene en asegurar a
+        sus trabajadores conforme se describe en las presentes condiciones particulares, en las condiciones generales,
+        en
+        los anexos de la presente póliza y en términos y condiciones impresas en sus endosos. <br><b>
+            El Contratante está
+            obligado a proporcionar
+            a Protecta la información médica de los Trabajadores durante la vigencia de la presente póliza para evaluar
+            su
+            estado de salud, atender solicitudes de beneficios o por auditoria médica para control de la evolución del
+            estado de salud de los Trabajadores.
+        </b>
+    </p>
+    <br>
+    <div style='border:1px solid black'>
+        <table border='1' style='width: 100%; text-align: left; line-height: 1.5;'>
+            <tr>
+                <th>Póliza No.</th>
+                <td>   [data.Policy.Number]   </td>
+            </tr>
+            <tr>
+                <th>Ramo</th>
+                <td> SCTR PENSIÓN </td>
+            </tr>
+            <tr>
+                <th>Compañia Aseguradora</th>
+                <td>   [data.Protecta.Name]   </td>
+            </tr>
+            <tr>
+                <th>Dirección</th>
+                <td>   [data.Protecta.Address], [data.Protecta.District], [data.Protecta.Province], [data.Protecta.Department]. </td>
+            </tr>
+            <tr>
+                <th>RUC</th>
+                <td>   [data.Protecta.RUC]   </td>
+            </tr>
+            <tr>
+                <th>Teléfono</th>
+                <td>   [protectaPhoneList]   </td>
+            </tr>
+            <tr>
+                <th>Correo Electrónico</th>
+                <td>   [data.Protecta.Email]   </td>
+            </tr>
+            <tr>
+                <th>Contratante</th>
+                <td>   [data.Contractor.Name]   </td>
+            </tr>
+            <tr>
+                <th>Dirección</th>
+                <td>   [data.Contractor.Address]   </td>
+            </tr>
+            <tr>
+                <th>Vigencia de Póliza</th>
+                <td>Desde: [data.Policy.VigencyStartDate]   Hasta: [data.Policy.VigencyEndDate]   </td>
+            </tr>
+            <tr>
+                <th>Código SBS</th>
+                <td> ASESOR / CORREDOR </td>
+            </tr>
+            <tr>
+                <th>Asegurado</th>
+                <td>   [data.TextA]   </td>
+            </tr>
+            <tr>
+                <th>Coberturas por Accidentes de Trabajo y Enfermedades Profesionales</th>
+                <td>
+                    <ul>   [insuranceCoverages]   </ul>
+                </td>
+            </tr>
+            <tr>
+                <th>Beneficio Máximo</th>
+                <td>   [data.TextB]  </td>
+            </tr>
+            <tr>
+                <th colspan='2'>Datos Particulares del Riesgo Asegurado</th>
+            </tr>
+            <tr>
+                <th>Sede</th>
+                <td>   [data.Contractor.Location.Description]  </td>
+            </tr>
+        </table>
+        <table style='width: 100%; line-height: 1.5;border:1px solid black'>
+            <thead>
+                <tr>
+                    <th style='width: 45%'>Actividad</th>
+                    <th style='width: 15%'>Clase Trab</th>
+                    <th style='width: 10%'>Cant.</th>
+                    <th style='width: 12%'>Planilla</th>
+                    <th style='width: 8%'>Tasa</th>
+                    <th style='width: 5%'>Mes</th>
+                    <th style='width: 5%'>Año</th>
+                </tr>
+            </thead>
+            <tbody>
+                [riskTableContent]
+            </tbody>
+            <tr>
+                <td colspan='2' style='text-align: right;border-color:white;font-weight: 600'>PRIMA COMERCIAL</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>: S/.</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>[data.Policy.TotalNetPremium]</td>
+                <td colspan='3' style='border-color:white;'></td>
+            </tr>
+            <tr>
+                <td colspan='2' style='text-align: right;border-color:white;font-weight: 600'>I.G.V.</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>: S/.</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>[data.Policy.TotalPremiumIGV]</td>
+                <td colspan='3' style='border-color:white;'></td>
+            </tr>
+            <tr>
+                <td colspan='2' style='text-align: right;border-color:white;font-weight: 600'>PRIMA COMERCIAL + IGV</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>: S/.</td>
+                <td style='text-align: right;border-color:white;font-weight: 600'>[data.Policy.TotalGrossPremium]</td>
+                <td colspan='3' style='border-color:white;'></td>
+            </tr>
+            <tr>
+                <td colspan='7' style='text-align: justify; line-height: 1.5;border-color:white'>
+                    <b>
+                        Forma de pago de la
+                        Prima:
+                    </b>
+                    [data.PaymentMode]
+                </td>
+            </tr>
+            <tr>
+                <td colspan='7' style='text-align: justify; line-height: 1.5;border-color:white'>
+                    <b>
+                        Lugar de pago de la
+                        Prima:
+                    </b>
+                    [data.PaymentPlace]
+                </td>
+            </tr>
+            <tr>
+                <td colspan='7'
+                    style='text-align: justify; line-height: 1.5; text-decoration: underline;border-color:white'>
+                    <b>
+                        Información del
+                        Corredor de
+                        Seguros:
+                    </b>
+                </td>
+            </tr>
+        </table>
+        <table style='width: 100%; border-bottom: 1px solid black;font-size:10pt; line-height: 1.5; text-align: left'>
+            <tr>
+                <th style='border-color:white'>Nombre</th>
+                <td style='border-color:white'>: [data.Broker.Name]</td>
+                <td style='border-color:white'></td>
+            </tr>
+            <tr>
+                <th style='border-color:white'>Código de Registro SBS</th>
+                <td style='border-color:white'>: [data.Broker.SBSCode]</td>
+            </tr>
+            <tr>
+                <th style='border-color:white'>Importe de Gasto por Asesoría</th>
+                <td style='border-color:white'>: [data.Broker.Commission] %</td>
+            </tr>
+        </table>
+
+    </div>
+    <br>
+    <p style="margin-top:100px">El Contratante declara que antes de suscribir esta Póliza, ha tomado conocimiento directo de todas las condiciones generales de la misma a cuyas estipulaciones queda sometido por el presente contrato.</p>
+    <p>El Contratante deberá firmar y devolver una copia de esta póliza en señal de conformidad.</p>
+    <p>  [data.OperationDate]  </p>
+    <div style='width: 100%;'>
+        <div style='margin: auto;height: 300px;width: 250px;'>
+            <div style='width:200px;height:150px;margin-bottom:10px;'></div>
+            <div style='border-top: 1px solid black; text-align: center;padding-top: 10px;font-weight: 600'>
+                Contratante
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+﻿query GetSuscription($version: String) {
+  getSuscription(version: $version) {
+    id
+    version
+    createdAt
+    updatedAt
+    items {
+      agency {
+        agencyChange
+        condition1
+        operator
+        condition2
+        conditionTimeType
+        requirement
+        client
+        status
+      }
+      commission {
+        commissionConfig
+        operator
+        reference
+        valueCommission
+        valueCommissionType
+        approval
+        client
+        status
+      }
+      correctionData {
+        correction
+        operator
+        conditionData
+        valueType
+        approval
+        client
+        status
+      }
+      declarationType {
+        declarationTypeTrame
+        operator
+        payrollAmount
+        approvalTypeDecl
+        clientType
+        status
+      }
+      delimitation {
+        activity
+        approval
+        client
+        status
+      }
+      derivation {
+        condition
+        operator
+        value
+        valueType
+        quotationType
+        approvalType
+        clientType
+        status
+      }
+      policyMovement {
+        movementPolType
+        date
+        rangeDays
+        operator
+        payrollAmount
+        requirementPolMov
+        excluded
+        approvalType
+        clientType
+        status
+      }
+      premiumMinMov {
+        movementTypePrem
+        premiumMin
+        premiumEnd
+        clientType
+        status
+      }
+      quotation {
+        commercialRate {
+          rateTariff
+          approvalType
+          clientType
+          status
+        }
+        newCategory {
+          lastApproval
+          rateTypeLastAppr
+          newCategory
+          approvalType
+          clientType
+          status
+        }
+        commercialRateAdjustment {
+          rateLastMov
+          approvalType
+          clientType
+          status
+        }
+      }
+      retroactivityMovement {
+        movementTypeRetr
+        date
+        rangeDays
+        operator
+        payrollAmount
+        requirement
+        excluded
+        approvalTypeRetr
+        clientType
+        status
+      }
+    }
+  }
+}

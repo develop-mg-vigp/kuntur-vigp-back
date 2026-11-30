@@ -1,0 +1,64 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "http://cip.pagoefectivo.pe/PagoEfectivoWSCrypto/WSCrypto.asmx"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, PEWSCryptoReference"
+    ],
+    "references": [
+      "BouncyCastle.Cryptography, {BouncyCastle.Cryptography, 2.7.0}",
+      "DocumentFormat.OpenXml, {DocumentFormat.OpenXml, 3.5.1}",
+      "DocumentFormat.OpenXml.Framework, {DocumentFormat.OpenXml.Framework, 3.5.1}",
+      "Google.Apis.Core, {Google.Apis.Core, 1.75.0}",
+      "GraphQL.Client, {GraphQL.Client, 6.1.0}",
+      "GraphQL.Client.Abstractions, {GraphQL.Client.Abstractions, 6.1.0}",
+      "GraphQL.Client.Abstractions.Websocket, {GraphQL.Client.Abstractions.Websocket, 6.1.0}",
+      "GraphQL.Primitives, {GraphQL.Primitives, 6.1.0}",
+      "HarfBuzzSharp, {HarfBuzzSharp, 8.3.0.1}",
+      "HtmlRenderer, {HtmlRenderer.Core, 1.6.1}",
+      "HtmlRenderer.PdfSharp, {HtmlRenderer.PdfSharp, 1.6.1}",
+      "Microsoft.AspNetCore.Http.Features, {Microsoft.AspNetCore.Http.Features, 5.0.17}",
+      "Microsoft.Bcl.AsyncInterfaces, {Microsoft.Bcl.AsyncInterfaces, 10.0.11}",
+      "Microsoft.Bcl.Cryptography, {Microsoft.Bcl.Cryptography, 10.0.11}",
+      "Microsoft.Bcl.HashCode, {Microsoft.Bcl.HashCode, 6.0.0}",
+      "Microsoft.Extensions.DependencyInjection.Abstractions, {Microsoft.Extensions.DependencyInjection.Abstractions, 10.0.11}",
+      "Microsoft.Extensions.Logging.Abstractions, {Microsoft.Extensions.Logging.Abstractions, 10.0.11}",
+      "Microsoft.Extensions.ObjectPool, {Microsoft.Extensions.ObjectPool, 10.0.0}",
+      "Microsoft.Extensions.Primitives, {Microsoft.Extensions.Primitives, 5.0.1}",
+      "Microsoft.Office.Interop.Word, {Microsoft.Office.Interop.Word, 15.0.4797.1004}",
+      "Newtonsoft.Json, {Newtonsoft.Json, 13.0.4}",
+      "NGS.Templater, {Templater, 8.3.0}",
+      "Oracle.ManagedDataAccess, {Oracle.ManagedDataAccess.Core, 23.26.300}",
+      "PdfSharp, {PDFsharp, 6.2.4}",
+      "PdfSharp.BarCodes, {PDFsharp, 6.2.4}",
+      "PdfSharp.Charting, {PDFsharp, 6.2.4}",
+      "PdfSharp.Cryptography, {PDFsharp, 6.2.4}",
+      "PdfSharp.Quality, {PDFsharp, 6.2.4}",
+      "PdfSharp.Shared, {PDFsharp, 6.2.4}",
+      "PdfSharp.Snippets, {PDFsharp, 6.2.4}",
+      "PdfSharp.System, {PDFsharp, 6.2.4}",
+      "PdfSharp.WPFonts, {PDFsharp, 6.2.4}",
+      "RestSharp, {RestSharp, 114.0.0}",
+      "Spire.Pdf, {Spire.PDF, 12.8.3}",
+      "SpreadsheetLight, {SpreadsheetLight, 3.5.0}",
+      "System.DirectoryServices.Protocols, {System.DirectoryServices.Protocols, 8.0.2}",
+      "System.Reactive, {System.Reactive, 6.0.0}",
+      "System.ServiceModel, {System.ServiceModel.Primitives, 10.0.652802}",
+      "System.ServiceModel.Duplex, {System.ServiceModel.Duplex, 6.0.0}",
+      "System.ServiceModel.Http, {System.ServiceModel.Http, 10.0.652802}",
+      "System.ServiceModel.NetFramingBase, {System.ServiceModel.NetFramingBase, 10.0.652802}",
+      "System.ServiceModel.NetTcp, {System.ServiceModel.NetTcp, 10.0.652802}",
+      "System.ServiceModel.Primitives, {System.ServiceModel.Primitives, 10.0.652802}",
+      "System.ServiceModel.Security, {System.ServiceModel.Primitives, 10.0.652802}",
+      "System.ServiceProcess.ServiceController, {System.ServiceProcess.ServiceController, 10.0.11}"
+    ],
+    "sync": true,
+    "targetFramework": "net10.0-windows",
+    "typeReuseMode": "All"
+  }
+}

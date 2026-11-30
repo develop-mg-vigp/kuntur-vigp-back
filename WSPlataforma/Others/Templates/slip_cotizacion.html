@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        * {
+            font-family: Arial;
+            font-size: 10pt;
+            line-height: 12pt;
+        }
+
+        table {
+            font-size: 10pt;
+            border-collapse: collapse;
+        }
+
+            table td, table th {
+                padding: 5px;
+            }
+
+        .amount-field {
+            text-align: right;
+        }
+
+        .white-table {
+            width: 100%;
+        }
+
+            .white-table td {
+                border: none;
+            }
+
+        table .white-field td {
+            border: none;
+        }
+
+        .product-title {
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: bold
+        }
+
+        p {
+            font-size: 10pt;
+            text-align: justify;
+        }
+
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
+
+        .label-container {
+            width: 100%;
+            display: flex;
+        }
+
+        .right-label {
+            font-weight: bold;
+            width: 25%;
+        }
+
+        .left-label {
+            width: 75%;
+        }
+
+        li {
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: center; font-weight: bold; line-height: 14pt;">
+        <br />
+        <div style="text-align: center; text-decoration: underline; font-size:14pt">COTIZACIÓN</div>
+    </div>
+    <div style="line-height: 12pt;margin-top: 20px">
+        <table class="white-table">
+            <tr>
+                <td class="right-label">PRODUCTO</td>
+                <td class="left-label">: [data.ProductName]</td>
+            </tr>
+            <tr>
+                <td class="right-label">CONTRATANTE</td>
+                <td class="left-label">: [data.Contractor]</td>
+            </tr>
+            <tr>
+                <td class="right-label">ASEGURADOS</td>
+                <td class="left-label">: [data.InsuredQuantity]</td>
+            </tr>
+            <tr>
+                <td class="right-label">PLANILLA</td>
+                <td class="left-label">: [data.Payroll]</td>
+            </tr>
+            <tr>
+                <td class="right-label">ACTIVIDAD A REALIZAR</td>
+                <td class="left-label">: [data.EconomicActivity]</td>
+            </tr>
+        </table>
+        [miningText]
+        <p>De acuerdo al D.S. 003-98-SA, las coberturas y exclusiones de ambos productos son las siguientes:</p>
+        <h3 style="text-decoration: underline">COBERTURAS</h3>
+        [conditions]
+        <h3 style="text-decoration: underline">EXCLUSIONES</h3>
+        <p>a) Lesiones voluntariamente autoinfligidas o derivadas de tentativa de autoeliminación;</p>
+        <p>
+            b) Accidente de trabajo o enfermedad profesional de los trabajadores asegurables que no hubieren sido declarados por La Entidad Empleadora; cuyas lesiones se mantendrán amparadas por el Seguro Social de Salud a cargo del IPSS, de acuerdo con el
+            Art. 88 del Decreto Supremo Nº 009-97-SA.
+        </p>
+        <p>
+            c) Procedimientos o terapias que no contribuyen a la recuperación o rehabilitación del paciente de naturaleza cosmética, estética o suntuaria, cirugías electivas (no recuperativas ni rehabilitadoras) cirugía plástica, odontología de estética,
+            tratamiento de periodoncia y ortodoncia; curas de reposo y del sueño, lentes de contacto. Sin embargo, serán obligatoriamente cubiertos los tratamientos de cirugía plástica reconstructiva o reparativa exigibles como consecuencia de un accidente
+            de trabajo o una enfermedad profesional.
+        </p>
+
+        <h3 style="text-decoration: underline">NO CONSTITUYE ACCIDENTE DE TRABAJO</h3>
+        <p>1) El que se produce en el trayecto de ida y retorno al centro de trabajo, aunque el transporte sea realizado por cuenta de la Entidad Empleadora en vehículos propios contratados para el efecto;</p>
+        <p>2) El provocado intencionalmente por el propio trabajador o por su participación en riñas o peleas u otra acción ilegal;</p>
+        <p>3) El que se produzca como consecuencia del incumplimiento del trabajador de una orden escrita específica impartida por el empleador;</p>
+        <p>4) El que se produzca con ocasión de actividades recreativas, deportivas o culturales, aunque se produzca dentro de la jornada laboral o en el centro de trabajo;</p>
+        <p>5) El que sobrevenga durante los permisos, licencia, vacaciones o cualquier otra forma de suspensión del contrato de trabajo;</p>
+        <p>6) Los que se produzcan como consecuencia del uso de sustancias alcohólicas o estupefacientes por parte de EL ASEGURADO;</p>
+        <p>7) Los que se produzcan en caso de guerra civil o internacional, declarada o no, dentro o fuera del Perú; motín conmoción contra el orden público o terrorismo;</p>
+        <p>8) Los que se produzcan por efecto de terremoto, maremoto, erupción volcánica o cualquier otra convulsión de la naturaleza;</p>
+        <p>9) Los que se produzcan como consecuencia de fusión o fisión nuclear por efecto de la combustión de cualquier combustible nuclear, salvo cobertura especial expresa.</p>
+        <h3 style="text-decoration: underline">PROPUESTA</h3>
+
+        <table class="white-table">
+            <tr><td style="width:40%"><b>PRIMA MÍNIMA MENSUAL DE RENOVACIÓN</b></td><td style="width:20%;">:</td><td style="width:20%;text-align:right">S/.</td><td style="width:20%;text-align:right">[data.RenovationMinimunPremium]</td></tr>
+            <tr><td style="width:40%"><b>PRIMA MÍNIMA MENSUAL DE ENDOSO</b></td><td style="width:20%;">:</td><td style="width:20%;text-align:right">S/.</td><td style="width:20%;text-align:right">[data.EndorsementMinimunPremium]</td></tr>
+        </table>
+        [tables]
+
+        <p>*La tasa se aplica sobre la remuneración declarada de los asegurados por el contratante de la póliza, la cual será sustentada con las boletas de pago.</p>
+        <h3 style="text-decoration: underline">DURACIÓN Y FINALIZACIÓN DEL CONTRATO</h3>
+        <p>La cobertura del contrato de seguro será conforme a lo establecido en las Condiciones Generales y Particulares de la póliza.</p>
+        <h3 style="text-decoration: underline">VALIDEZ</h3>
+        <p>Se deja expresa constancia que la presente cotización no implica la aceptación del riesgo y está sujeta al cumplimiento de los requisitos de asegurabilidad definidos para el otorgamiento de la cobertura, en caso corresponda.</p>
+        [textForConjunct]
+        <p>La presente propuesta tiene una validez de 30 días calendario contados desde la fecha de emisión del documento.</p>
+        [titleImportant]
+        [data.Gloss]
+        <p>[data.OperationDate]</p>
+    </div>
+</body>
+</html>

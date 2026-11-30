@@ -1,0 +1,123 @@
+﻿<html>
+<head>
+    <title></title>
+    <style>
+        * {
+            font-family: Arial;
+            font-size: 7pt;
+            line-height: 5pt;
+        }
+
+        span {
+            font-weight: 600
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div style='border: 2px solid black; border-radius: 15px; width: 100% '>
+            <img style='margin-left:10px;margin-top:10px' src=[data.Protecta.IconPath] height='65px'>
+            <table style='width: 100%; border-color: white; font-size: 7pt;'>
+                <tr>
+                    <td style='text-align: center; padding-left: 10px;width:60%'>
+                        <p>  [data.Protecta.Name] </p>
+                        <p>[data.Protecta.Address]</p>
+                    </td>
+                    <td style='width: 20%'>
+                        <P></P>
+                        <p style='font-size: 8pt; text-align:right'>AVISO DE COBRANZA</p>
+                        <p></p>
+                    </td>
+                    <td style='width: 20%'>
+                        <table style="width:100%">
+                            <tr><td style="width:30%">RUC</td><td style="width:70%">: [data.Protecta.RUC]</td></tr>
+                            <tr><td style="width:30%">FECHA </td><td style="width:70%">: [data.OperationDate]</td></tr>
+                            <tr><td colspan="2">[data.ProformaCode]</td></tr>
+                            <tr><td style="width:30%">VENCIMIENTO </td><td style="width:70%">: [data.ProformaExpirationDate]</td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <table style='margin-left: 10px;margin-top: 10px;width: 100%'>
+                <tr>
+                    <td style='width: 10%'>Contrato: </td>
+                    <td style='width: 60%;'>  [data.Policy.Number]  </td>
+                    <td style='width: 30%'></td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Oficina: </td>
+                    <td style='width: 60%'>  [data.Protecta.Department] - [data.Protecta.District]  </td>
+                    <td style='width: 30%'></td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Rubro: </td>
+                    <td style='width: 60%'>  [productName]  </td>
+                    <td style='width: 30%'></td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Vigencia: </td>
+                    <td style='width: 60%'>
+                        Desde:   [data.Policy.VigencyStartDate]   Hasta:   [data.Policy.VigencyEndDate]
+                    </td>
+                    <td style='width: 30%'></td>
+                </tr>
+            </table>
+            <br>
+            <table style='margin-left: 10px;margin-top: 10px;width: 100%'>
+                <tr>
+                    <td style='width: 10%;'>Contratante: </td>
+                    <td style='width: 90%;'>  [data.Contractor.Name]  </td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Usuario: </td>
+                    <td style='width: 90%'>  [data.Contractor.Name]  </td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Documento: </td>
+                    <td style='width: 90%'>  [data.Contractor.DocumentNumber]  </td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Dirección: </td>
+                    <td style='width: 90%'>
+                        [data.Contractor.Address] - [data.Contractor.Department] - [data.Contractor.Province] - [data.Contractor.District] [data.Contractor.ZipCode]
+                    </td>
+                </tr>
+                <tr>
+                    <td style='width: 10%'>Teléfono: </td>
+                    <td style='width: 90%'>  [data.Contractor.Phone]  </td>
+                </tr>
+            </table>
+            <table style='width: 40%; margin-left:180px'>
+                <tr style="height:13px">
+                    <td>CONCEPTO</td>
+                    <td>IMPORTE</td>
+                </tr>
+                <tr style="height:13px">
+                    <td>  [productName] vigencia Desde: [data.Policy.VigencyStartDate]   hasta:   [data.Policy.VigencyEndDate]  </td>
+                    <td></td>
+                </tr>
+                <tr style="height:13px">
+                    <td>PRIMA COMERCIAL</td>
+                    <td style="text-align:right">  [data.Policy.TotalNetPremium]  </td>
+                </tr>
+                <tr style="height:13px">
+                    <td>IGV</td>
+                    <td style="text-align:right">  [data.Policy.TotalPremiumIGV]  </td>
+                </tr>
+                <tr style="height:13px">
+                    <td>PRIMA TOTAL</td>
+                    <td style="text-align:right">  [data.Policy.TotalGrossPremium]  </td>
+                </tr>
+            </table>
+            <table style='margin-left: 10px;margin-top:10px;'>
+                [paymentModeList]
+            </table>
+            <br>
+            <div>
+                <p style='text-align: right; font-size: 7pt; padding-right: 10px;'><b>CLIENTE</b></p>
+                <p style='text-align: center; font-size: 6pt'>  [data.Protecta.WEB]  </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

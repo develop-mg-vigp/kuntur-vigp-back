@@ -1,0 +1,191 @@
+﻿<html>
+<head>
+    <title></title>
+    <style>
+        body {
+            position: relative;
+        }
+
+        * {
+            font-family: Arial;
+            font-size: 10pt;
+            line-height: 10pt;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-size: 10pt;
+            width: 100%;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        .tblwhite td, .tblwhite th {
+            border-color: white;
+            text-align: left;
+        }
+
+        p {
+            font-size: 10pt;
+            line-height: 12pt;
+        }
+
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
+    </style>
+</head>
+<body>
+    <div style='text-align: center; font-size: 10pt; line-height: 10pt;'>
+        [title]
+        <p><b>SCTR – SALUD Nº [data.Policy.Number] </b></p>
+    </div>
+    <br>
+    <p style='text-align: justify; line-height: 12pt;'>
+        Conforme al Decreto Supremo N° 003-98-SA, [data.Contractor.Name] de ahora en adelante “EL CONTRATANTE” ha pactado con SANITAS PERÚ S.A. - EPS, el Seguro Complementario de Trabajo de Riesgo - Salud. Así mismo, hacemos constar que a su solicitud se procede a dar cobertura al personal que se detalla en el anexo 1, bajo las condiciones y términos del contrato de
+        afiliación SCTR (Anexo 2).
+    </p>
+    <br>
+    <p style='text-decoration: underline;'><b>DATOS DEL CONTRATANTE</b></p>
+    <table class='tblwhite' style='border-color: white; line-height: 10pt; margin-top: 10px; '>
+        <tr>
+            <td>Contratante</td>
+            <td>:</td>
+            <td>[data.Contractor.Name]</td>
+        </tr>
+        <tr>
+            <td>[data.Contractor.DocumentType]</td>
+            <td>:</td>
+            <td>[data.Contractor.DocumentNumber]</td>
+        </tr>
+        <tr>
+            <td>Actividad</td>
+            <td>:</td>
+            <td>[data.Contractor.Location.EconomicActivity]</td>
+        </tr>
+        <tr>
+            <td>Dirección</td>
+            <td>:</td>
+            <td>[data.Contractor.Address]</td>
+        </tr>
+        <tr>
+            <td>Distrito-Provincia</td>
+            <td>:</td>
+            <td>[data.Contractor.District] - [data.Contractor.Province] - [data.Contractor.Department] </td>
+        </tr>
+    </table>
+    <br>
+    <p style='text-decoration: underline;'><b>SCTR-SALUD</b></p>
+    <table class='tblwhite' style='width:100%;border-color: white; line-height: 10pt; margin-top: 10px;'>
+        [riskDetailList]
+    </table>
+    <br>
+    <p style='text-decoration: underline;'><b>CONSOLIDADO DE PRIMAS</b></p>
+    <table class='tblwhite' style='border-color: white; line-height: 10pt; margin-top: 10px; '>
+        <tr>
+            <td style='width:20%'>Prima Neta</td>
+            <td style='width:20%'>:</td>
+            <td style='width:40%; text-align: right'>S/.</td>
+            <td style='width:20%; text-align: right'>[data.Policy.TotalNetPremium]</td>
+        </tr>
+        <tr>
+            <td style='width:20%'>Impuesto IGV (18%)</td>
+            <td style='width:20%'>:</td>
+            <td style='width:40%; text-align: right'>S/.</td>
+            <td style='width:20%; text-align: right'>[data.Policy.TotalPremiumIGV]</td>
+        </tr>
+        <tr>
+            <td style='width:20%'>Prima Total</td>
+            <td style='width:20%'>:</td>
+            <td style='width:40%; text-align: right'>S/.</td>
+            <td style='width:20%; text-align: right'>[data.Policy.TotalGrossPremium]</td>
+        </tr>
+    </table>
+    <br>
+    <p style='text-decoration: underline;'><b>DESCRIPCIÓN</b></p>
+    <table class='tblwhite' style='border-color: white; line-height: 10pt; margin-top: 10px; '>
+        <tr>
+            <th>Vigencia</th>
+            <td style='width:65%'>: [data.VigencyStartDate] al [data.VigencyEndDate]</td>
+            <th>Fecha de Emisión</th>
+            <td>:[data.OperationDate]</td>
+        </tr>
+        <tr>
+            <th>Sede</th>
+            <td colspan='3'>:[data.Contractor.Location.Description] - [data.Contractor.Location.District] - [data.Contractor.Location.Province] - [data.Contractor.Location.Department]</td>
+        </tr>
+    </table>
+    <br>
+    <p><b>Observaciones:</b></p>
+    <p>
+        1.- El presente Contrato queda sin efecto en caso de que El CONTRATANTE no cumpla con las obligaciones económicas contraídas.
+    </p>
+    <p><b>[data.OperationDate.String]</b></p>
+    <br>
+    <br>
+    <br>
+    <table>
+        <tr>
+            <td style='align-content: center; width: 50%; border-color: white'>
+                <div style='margin: auto;height: 300px;width: 250px;'>
+                    <div style='width:200px;height:150px;margin-bottom:10px;'></div>
+                    <div style='border-top: 1px solid black; text-align: center;padding-top: 10px;font-weight: 600'>
+                        [data.Contractor.Name]
+                    </div>
+                </div>
+            </td>
+            <td style='align-content: center; width: 50%; border-color: white'>
+                <div style='margin: auto;height: 300px;width: 250px;'>
+                    <img src=[data.Sanitas.SignaturePath] style='width:200px;height:150px;margin-bottom:10px;'>
+                    <div style='border-top: 1px solid black; text-align: center;padding-top: 10px;font-weight: 600'>
+                        SANITAS PERÚ S.A. - EPS
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <p style='text-align: center; margin-top:100px;'><b>ANEXO 1 : RELACIÓN DE USUARIOS</b></p><br>
+    [insuredSection]
+    <br>
+    <br>
+    <br>
+    <br>
+    <table>
+        <tr>
+            <td style='align-content: center; width: 50%; border-color: white'>
+                <div style='margin: auto;height: 300px;width: 250px;'>
+                    <div style='width:200px;height:150px;margin-bottom:10px;'></div>
+                    <div style='border-top: 1px solid black; text-align: center;padding-top: 10px;font-weight: 600'>
+                        [data.Contractor.Name]
+                    </div>
+                </div>
+            </td>
+            <td style='align-content: center; width: 50%; border-color: white'>
+                <div style='margin: auto;height: 300px;width: 250px;'>
+                    <img src=[data.Sanitas.SignaturePath] style='width:200px;height:150px;margin-bottom:10px;'>
+                    <div style='border-top: 1px solid black; text-align: center;padding-top: 10px;font-weight: 600'>
+                        SANITAS PERÚ S.A. - EPS
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <br>
+    <br>
+</body>
+</html>

@@ -1,0 +1,132 @@
+﻿{
+    "fields": [
+        {
+            "id": "4",
+            "tariff": "qa-demo",
+            "field": "PENSIÓN",
+            "fieldEquivalenceCore": "1",
+            "areaGroup": "",
+            "activityGroup": "",
+            "enterprise": [
+                {
+                    "size": "(>=) Mayor o igual a 50",
+                    "minimumPremium": 0,
+                    "minimumPremiumEndoso": 0,
+                    "netRate": [
+                        {
+                            "id": "11",
+                            "description": "Riesgo Medio (Obrero)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "10",
+                            "description": "Riesgo Bajo (Administrativo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "12",
+                            "description": "Riesgo alto (Obrero alto riesgo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "13",
+                            "description": "Flat",
+                            "rate": 0
+                        }
+                    ],
+                    "riskRate": [
+                        {
+                            "id": "11",
+                            "description": "Riesgo Medio (Obrero)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "10",
+                            "description": "Riesgo Bajo (Administrativo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "12",
+                            "description": "Riesgo alto (Obrero alto riesgo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "13",
+                            "description": "Flat",
+                            "rate": 0
+                        }
+                    ]
+                }
+            ],
+            "channels": [],
+            "channelDistributions": [],
+            "discount": "",
+            "activityVariation": 0,
+            "commission": "0"
+        },
+        {
+            "id": "5",
+            "tariff": "qa-demo",
+            "field": "SALUD",
+            "fieldEquivalenceCore": "2",
+            "areaGroup": "",
+            "activityGroup": "",
+            "enterprise": [
+                {
+                    "size": "(>=) Mayor o igual a 50",
+                    "minimumPremium": 0,
+                    "minimumPremiumEndoso": 0,
+                    "netRate": [
+                        {
+                            "id": "11",
+                            "description": "Riesgo Medio (Obrero)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "10",
+                            "description": "Riesgo Bajo (Administrativo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "12",
+                            "description": "Riesgo alto (Obrero alto riesgo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "13",
+                            "description": "Flat",
+                            "rate": 0
+                        }
+                    ],
+                    "riskRate": [
+                        {
+                            "id": "11",
+                            "description": "Riesgo Medio (Obrero)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "10",
+                            "description": "Riesgo Bajo (Administrativo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "12",
+                            "description": "Riesgo alto (Obrero alto riesgo)",
+                            "rate": 0
+                        },
+                        {
+                            "id": "13",
+                            "description": "Flat",
+                            "rate": 0
+                        }
+                    ]
+                }
+            ],
+            "channels": [],
+            "channelDistributions": [],
+            "discount": "",
+            "activityVariation": 0,
+            "commission": "0"
+        }
+    ]
+}

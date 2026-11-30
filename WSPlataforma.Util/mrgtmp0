@@ -1,0 +1,522 @@
+﻿using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.Common;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+namespace WSPlataforma.Util
+{
+    public class ELog
+    {
+        public static void save(object obj, Exception error)
+        {
+            try
+            {
+                string fecha = System.DateTime.Now.ToString("yyyyMMdd");
+                string hora = System.DateTime.Now.ToString("HH:mm:ss");
+                //string path = HttpContext.Current.Request.MapPath("~/log/" + fecha + ".txt");
+                string path = ELog.obtainConfig("pathMain");
+                if (!Directory.Exists(path))
+                    Directory.CreateDirectory(path);
+                string pathName = path + fecha + ".txt";
+                StreamWriter sw = new StreamWriter(pathName, true);
+
+                StackTrace stacktrace = new StackTrace();
+                sw.WriteLine(obj.GetType().FullName + " " + hora);
+                sw.WriteLine(stacktrace.GetFrame(1).GetMethod().Name + " - " + error.ToString());
+                sw.WriteLine("");
+                sw.Flush();
+                sw.Close();
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+            }
+        }
+
+        public static void saveDocumentos(object obj, Exception error)
+        {
+            try
+            {
+                string fecha = System.DateTime.Now.ToString("yyyyMMdd");
+                string hora = System.DateTime.Now.ToString("HH:mm:ss");
+                //string path =   HttpContext.Current.Request.MapPath("~/log/" + fecha + ".txt");
+                string path = ELog.obtainConfig("pathMain");
+                if (!Directory.Exists(path))
+                    Directory.CreateDirectory(path);
+                string pathName = path + "Documentos_" + fecha + ".txt";
+                StreamWriter sw = new StreamWriter(pathName, true);
+
+                StackTrace stacktrace = new StackTrace();
+                sw.WriteLine(obj.GetType().FullName + " " + hora);
+                sw.WriteLine(stacktrace.GetFrame(1).GetMethod().Name + " - " + error.ToString());
+                sw.WriteLine("");
+                sw.Flush();
+                sw.Close();
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+            }
+        }
+
+        public static void saveDocumentos(object obj, string error)
+        {
+            try
+            {
+                string fecha = System.DateTime.Now.ToString("yyyyMMdd");
+                string hora = System.DateTime.Now.ToString("HH:mm:ss");
+                //string path = HttpContext.Current.Request.MapPath("~/log/" + fecha + ".txt");
+                string path = ELog.obtainConfig("pathMain");
+                if (!Directory.Exists(path))
+                    Directory.CreateDirectory(path);
+                string pathName = path + "Documentos_" + fecha + ".txt";
+                StreamWriter sw = new StreamWriter(pathName, true);
+
+                StackTrace stacktrace = new StackTrace();
+                sw.WriteLine(obj.GetType().FullName + " " + hora);
+                sw.WriteLine(stacktrace.GetFrame(1).GetMethod().Name + " - " + error.ToString());
+                sw.WriteLine("");
+                sw.Flush();
+                sw.Close();
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+            }
+        }
+
+        public static string obtainConfig(string value)
+        {
+            try
+            {
+                ExeConfigurationFileMap customConfigFileMap = new ExeConfigurationFileMap();
+                customConfigFileMap.ExeConfigFilename = AppDomain.CurrentDomain.BaseDirectory + "appConfig.xml";
+                Configuration customConfig = ConfigurationManager.OpenMappedExeConfiguration(customConfigFileMap, ConfigurationUserLevel.None);
+                AppSettingsSection appSettings = (customConfig.GetSection("appSettings") as AppSettingsSection);
+                return appSettings.Settings[value].Value;
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("obtainConfig", "variable: " + value, "3");
+                return ex.Message.ToString();
+            }
+        }
+
+        public static string generarCodigo(object usuario, string different = "")
+        {
+            var result = string.Empty;
+
+            try
+            {
+                StringBuilder token = new StringBuilder();
+                const string alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+                Random rnd = new Random();
+
+                for (int i = 0; i < 8; i++)
+                {
+                    int indice = rnd.Next(alfabeto.Length);
+                    token.Append(alfabeto[indice]);
+                }
+
+                result = (different + usuario.ToString() + token.ToString() + DateTime.Now.ToString("yyyyMMddHHmmss")).PadLeft(30, '0');
+            }
+            catch (Exception ex)
+            {
+                LogControl.save("generarCodigo", ex.ToString(), "3");
+            }
+
+            return result;
+        }
+
+        public static void CloseConnection(OracleDataReader dataConnection)
+        {
+            if (dataConnection != null)
+            {
+                dataConnection.Close();
+                dataConnection.Dispose();
+            }
+        }
+
+        public static void CloseConnection(DbConnection dataConnection)
+        {
+            if (dataConnection != null)
+            {
+                if (dataConnection.State == ConnectionState.Open)
+                {
+                    dataConnection.Close();
+                    //dataConnection.Dispose();
+                }
+            }
+        }
+    }
+
+    public class ELogSendWS
+    {
+        public static void save(string sType, string sMessage)
+        {
+            try
+            {
+                string fecha = System.DateTime.Now.ToString("yyyyMMdd");
+                string sTime = System.DateTime.Now.ToString("HH:mm:ss");
+                //string path =   HttpContext.Current.Request.MapPath("~/log/" + fecha + ".txt");
+                string path = ELog.obtainConfig("rutaLogVDP");
+                if (!Directory.Exists(path))
+                    Directory.CreateDirectory(path);
+                string pathName = path + "SendWS_" + fecha + ".txt";
+                StreamWriter sw = new StreamWriter(pathName, true);
+
+                StackTrace stacktrace = new StackTrace();
+                sw.WriteLine(string.Format("{0} - SendWS ({1}) :", sTime, sType));
+                //sw.WriteLine(stacktrace.GetFrame(1).GetMethod().Name + " - " + sMessage);
+                sw.WriteLine(sMessage);
+
+                sw.Flush();
+                sw.Close();
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+            }
+        }
+    }
+
+    public class LogControl
+    {
+        /// <summary>
+        /// Se guarda log de forma detallada, 
+        /// se coloca el campo de tipo log con el fin de tener detalle de este (1: seguimiento (Comentarios) / 2: json (request / response) / 3: error)
+        /// </summary>
+        public static void save(string method, string message, string typeLog, string provider = "PD") // 1: seguimiento / 2: json / 3: error
+        {
+            try
+            {
+                //
+                typeLog = typeLog == "1" ? "2" : typeLog;
+                string fecha = System.DateTime.Now.ToString("yyyyMMdd");
+                string hora = System.DateTime.Now.ToString("HH:mm:ss:ffff");
+
+                //
+                string pathMain = provider == "PDFRONTEND" ? ELog.obtainConfig("logPathFrontend") : ELog.obtainConfig("pathMain" + typeLog);
+
+                string path = pathMain + fecha + "/";
+
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
+
+                provider = string.IsNullOrEmpty(provider) ? "PD" : provider;
+                string pathName = path + method + ELog.obtainConfig("provider" + provider) + ".txt";
+
+                StreamWriter sw = new StreamWriter(pathName, true);
+                StackTrace stacktrace = new StackTrace();
+                sw.WriteLine(method + " - " + hora);
+                sw.WriteLine(message);
+                sw.WriteLine("=====================================================================================");
+                sw.WriteLine("");
+                sw.Flush();
+                sw.Close();
+            }
+            catch (Exception ex)
+            {
+                //throw ex;
+            }
+
+        }
+    }
+
+    public class Generic
+    {
+        public static DateTime? ValidFormatDate(string texto)
+        {
+            try
+            {
+                return Convert.ToDateTime(texto);
+            }
+            catch (Exception)
+            {
+                try
+                {
+                    return DateTime.ParseExact(texto, "yyyyMMdd", CultureInfo.InvariantCulture);
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+
+            }
+        }
+
+        public static bool valRentaEstudiantil(string nbranch, string nproduct, string perfil = null)
+        {
+            bool flag = false;
+
+            if (ELog.obtainConfig("vidaGrupoBranch") == nbranch)
+            {
+                flag = valRentaEstudiantilVG(nbranch, perfil, perfil);
+            }
+
+
+            if (ELog.obtainConfig("accidentesBranch") == nbranch)
+            {
+                flag = valRentaEstudiantilAP(nbranch, nproduct);
+            }
+
+
+            return flag;
+        }
+
+        public static bool valRentaEstudiantilVG(string nbranch, string nproduct, string perfil = null)
+        {
+            bool flag = false;
+
+            if (ELog.obtainConfig("vidaGrupoBranch") == nbranch)
+            {
+                if (new string[] { ELog.obtainConfig("perfilEstIndiv"), ELog.obtainConfig("perfilEstGrupal") }.Contains(perfil))
+                {
+                    flag = true;
+                }
+            }
+
+            return flag;
+        }
+
+        public static bool valRentaEstudiantilAP(string nbranch, string nproduct, string perfil = null)
+        {
+            bool flag = false;
+
+            if (ELog.obtainConfig("accidentesBranch") == nbranch)
+            {
+                if (new string[] { ELog.obtainConfig("rentaEstIndiv"), ELog.obtainConfig("rentaEstGrupal") }.Contains(nproduct))
+                {
+                    flag = true;
+                }
+            }
+
+
+            return flag;
+        }
+
+        public static bool validarAforo(string ramo, string perfil = null)
+        {
+            bool flag = false;
+
+            if (perfil == ELog.obtainConfig("aforo" + ramo))
+            {
+                flag = true;
+            }
+
+            return flag;
+        }
+    }
+
+    public sealed class ProcedureName
+    {
+        private ProcedureName() { }
+
+        #region Se colocan los PKG que usamos
+        public static readonly string pkg_SendEmail = "PKG_PV_SEND_MAIL";
+        public static readonly string pkg_DocumentosSCTR = "PKG_PV_DOCUMENTOS";
+        public static readonly string pkg_IntegraSCTR = "PKG_INTEGRA_SCTR_MPE";
+        public static readonly string pkg_ReportesSCTR = "PKG_PV_SCTR_REPORTES";
+        // public static readonly string pkg_ReportesSCTR = "PKG_PV_SCTR_REPORTES_PRF"; // PERFILES 30/04/2024
+
+        public static readonly string pkg_Condicionados = "PKG_PV_CONDICIONADOS"; // _RI ///////////////////////////////////////////////
+        public static readonly string pkg_CargaMasiva = "INSUDB.PKG_PV_CARGA_MASIVA";
+        public static readonly string pkg_CargaMasivaTrama = "INSUDB.PKG_CARGA_MASIVA_TRAMA";
+        public static readonly string pkg_CargaMasivaPD = "PKG_CARGA_MASIVA_IMPRESION"; // _RI
+        public static readonly string pkg_EstadoCuenta = "PKG_PV_EST_CUENTA";
+        public static readonly string pkg_BrokerAgency = "PKG_PV_BROKERAGENCY";
+        public static readonly string pkg_ReportesProd = "PKG_PV_REPORTES_PRODUCCION";
+        public static readonly string pkg_PoliticasCredito = "PKG_PV_CREDIT_POLICIES";
+        public static readonly string pkg_EstadoCobroCliente = "PKG_PV_CLIENT_RESTRIC";
+        public static readonly string pkg_EstadoCiente = "PKG_PV_VAL_BLOCK_CLIENT";//"PKG_PV_VAL_BLOCK_CLIENT";
+        public static readonly string pkg_Comision = "PKG_INSUPD_COMMISSION";
+        public static readonly string pkg_Comision_VDP = "PKG_HIS_COMMISSION_VDP";
+        public static readonly string pkg_SedesCliente = "PKG_PV_CONTRACTOR_LOCATION";
+        public static readonly string pkg_ProcesoDemanda = "PKG_PV_PROC_DEMANDA";
+        public static readonly string pkg_ConfigParametros = "PKG_PV_PARAM_SETTINGS";
+        public static readonly string pkg_Cotizacion = "PKG_PV_COTIZACION";//"PKG_PV_COTIZACION"; // _RI
+        public static readonly string pkg_EPS = "PKG_PV_TRAT_EPS";//"PKG_PV_TRAT_EPS"; // AVS - INTERCONEXION SABSA 
+        public static readonly string pkg_Poliza = "PKG_PV_TRAT_POLICY";//"PKG_PV_TRAT_POLICY"; // _RI
+        public static readonly string pkg_ReaDataAP = "PKG_REA_DATA_OF_AP"; // _RI
+        public static readonly string pkg_ValidaReglas = "PKG_SCTR_VAL_REGLAS";//"PKG_SCTR_VAL_REGLAS";
+        public static readonly string pkg_TecnicaSCTR = "PKG_MOVEMENT_TECNICASCTR"; //PAQUETE DE CREACION AVS
+        public static readonly string pkg_ReportesPD = "PKG_PV_REPORTES"; // _RI
+        public static readonly string pkg_MovementsVcfPD = "PKG_PD_CREDIT_MOVEMENTS";
+        public static readonly string pkg_MovementsEndosoVcfPD = "PKG_MOVEMENTS_ENDOSO";
+        public static readonly string pkg_ClientePrima = "PKG_PV_CONTRACTOR_PREMIUM";
+        public static readonly string pkg_UserCanal = "PKG_PRO_USERS_PRODUCT";
+
+        public static readonly string pkg_ValidadorGenPD = "PKG_PD_VALIDACION_GEN"; // _RI ///////////////////////////////////////////////
+        public static readonly string pkg_TableroControl = "PKG_REPORTES_TABLERO_CONTROL";
+        public static readonly string pkg_TableroControlConsultas = "PKG_CONSULTAS_TABLERO_CONTROL";
+        public static readonly string pkg_RegistroRapido = "PKG_PV_REGISTRO_RAPIDO";
+        public static readonly string pkg_BDUCliente = "PKG_BDU_CLIENTE";
+        public static readonly string pkg_GeneraTransac = "PKG_PD_GENERA_TRANSACCION";//"PKG_PD_GENERA_TRANSACCION"; // _RI
+        public static readonly string pkg_PreliminarSCTR = "PKG_SCTR_PRELIMINARY";
+        public static readonly string pkg_ReportesBrokerSCTR = "PKG_SCTR_REPORT_BROKER";
+        public static readonly string pkg_MaintenanceComissDif = "PKG_COMMISSIONS_DIFF_CONFI";
+        public static readonly string pkg_MaintenancePlanesAsist = "PKG_PLANES";
+        public static readonly string pkg_MaintenancePlanesTasa = "PKG_TASAS_DESGRAVAMEN";//INI <RQ2024-57 - 03/04/2024>
+        public static readonly string pkg_HORARIO_MIGRACION_NUBE = "PKG_HORARIO_MIGRACION_NUBE";//INI <RQ2024-57 - 03/04/2024>
+        public static readonly string pkg_ReportesDetalleResumen = "PKG_REPORTE_DIN";//YVO|230313|reporte comisiones
+        public static readonly string pkg_ReportesProviComisiones = "PKG_REPORT_PROVI_COMISIONES";
+        public static readonly string pkg_ATP = "PKG_ATP";
+        public static readonly string pkg_ErrorVDP = "PKG_ERROR_VDP";
+        public static readonly string pkg_RebillPackage = "PKG_PV_REBILL";
+        public static readonly string pkg_Tramites = "INSUDB.PKG_PV_TRAMITES";
+        public static readonly string pkg_payment = "PKG_PV_PAYMENT";
+        public static readonly string pkg_ReporteIndicadores = "PKG_PV_REPORTE_INDICADORES";
+        public static readonly string pkg_Ecommerce = "PKG_ECOMMERCE";
+        public static readonly string pkg_BDUClienteOtros = "PKG_BDU_CLIENTE_OTROS";
+        public static readonly string pkg_Generales = "PKG_PD_GENERALES";
+        public static readonly string pkg_ClientSGC = "PKG_SGC_CLIENT";
+        public static readonly string pkg_CodeChannel = "PKG_SOAT_CODE_CHANNEL";
+        public static readonly string pkg_paymentNC = "PKG_PAYMENT_NCRED"; //AVS PRY NC
+        public static readonly string pkg_ReporteSucaveSCTR = "PKG_REPORTE_SUCAVE_SCTR";
+        public static readonly string pkg_pv_otros_procesos = "PKG_PV_OTROS_PROCESOS"; // Anulación de CIP y otros
+        public static readonly string pkg_CtaXCobrar = "PKG_OI_CUENTAXCOBRAR"; // PAQUETE OI CUENTA POR COBRAR RENTAS VITALICIAS
+        public static readonly string pkg_CargaMasivaTramaInmo = "INSUDB.PKG_IM_CARGA_MASIVA_TRAMA";
+        public static readonly string pkg_inmobiliaryMaintenance = "INSUDB.PKG_IM_MANT_CLIENTE";
+        public static readonly string pkg_inmobiliaryCierre = "INSUDB.PKG_IM_REPORTE_TABLERO_CONTROL";
+        public static readonly string pkg_rentas = "PKG_PD_AUTOM_DEVO_RENTA";
+        public static readonly string pkg_pv_qa_validaciones = "PKG_QA_VALIDACIONES"; // PAQUETE DE VALIDACIONES QA
+        public static readonly string pkv_val_nc = "PKG_CONCI_DEV_REPORT";
+        public static readonly string pkg_trama_CTL = "PKG_PD_TRAMA_CTL_PD";
+        public static readonly string pkg_ValidaReglasSCTR = "PKG_PD_VALIDACION_SCTR";
+        #endregion
+
+        #region  Se colocan los SP sueltos que usamos
+        public static readonly string sp_DescargaTrama = "PRC_DESCARGA_TRAMA";
+        public static readonly string sp_DescargaTramaSCTR = "PRC_DESCARGA_TRAMASCTR";
+        public static readonly string sp_ReporteFactura = "PD_REPORTE_FACTURA";
+        public static readonly string sp_CreaFactura = "INSUDB.CRE_FACTURA";
+        public static readonly string sp_CancelarMovimiento = "DEL_MOVIMIENTO";
+        public static readonly string sp_ValidaTramaSCTR = "PD_VAL_TRAMA_COT";
+        public static readonly string sp_ValidaTramaSCTR_Cliente360 = "PD_VAL_TRAMA_COT_CLIENTE360";
+        public static readonly string sp_ValidaTramaVL = "INSUDB.PD_VAL_TRAMA_COT_VL";
+        public static readonly string sp_ValidaTramaVL_Cliente360 = "INSUDB.PD_VAL_TRAMA_COT_VL_CLIENTE360";
+        public static readonly string sp_ValidaTramaWebVL = "INSUDB.PD_VAL_TRAMA_COT_VL_WEB";
+        public static readonly string sp_ValidaTramaEcommerceVL = "INSUDB.PD_VAL_TRAMA_COT_VL_ECOM";
+        public static readonly string sp_ValidaTramaEcommerceVL_Cliente360 = "INSUDB.PD_VAL_TRAMA_COT_VL_ECOM_CLIENTE360";
+        public static readonly string sp_ValidaTramaCovid = "INSUDB.PD_VAL_TRAMA_COVID";
+        public static readonly string sp_ValidaTramaEndosoVL = "INSUDB.PD_VAL_TRAMA_COT_VL_ENDOSO";
+        public static readonly string sp_VisualizadorProcesos = "PD_VISUALIZADOR_PROC";
+
+        public static readonly string sp_AjusteEndoso = "INSUDB.PD_AJUSTE_ENDOSO";///////////////////////////////////////////////
+        public static readonly string sp_AjusteEndosoAP = "INSUDB.PD_AJUSTE_ENDOSO_AP";
+
+        public static readonly string sp_DetalleMontos = "INSUDB.PD_DET_REA_AMOUNT"; ///////////////////////////////////////////////
+
+        public static readonly string sp_DetalleMontosCot = "INSUDB.PD_DET_AMOUNT_COT"; ///////////////////////////////////////////////
+        public static readonly string sp_DetalleMontosCotWeb = "INSUDB.PD_DET_AMOUNT_COT_WEB";
+        public static readonly string sp_DetalleMontosCotEndosos = "INSUDB.PD_DET_AMOUNT_COT_ENDOSO"; // ENDOSO TECNICA JTV 22022023
+
+        public static readonly string sp_DetalleCotizacion = "INSUDB.PD_DET_COTIZACION";///////////////////////////////////////////////
+        public static readonly string sp_DetalleCotizacionWeb = "INSUDB.PD_DET_COTIZACION_WEB";
+        public static readonly string sp_DetalleCotizacionEndoso = "INSUDB.PD_DET_COTIZACION_ENDOSO"; ///////////////////////////////////////////////
+        public static readonly string sp_LeerComision = "SP_REA_COMISION";
+        public static readonly string sp_LeerCodProceso = "SP_REA_IDPROC";
+        public static readonly string sp_LeerKeyPM = "SP_REA_SKEY";
+        public static readonly string sp_ProcesarEmisionPM = "PROC_SCTR_MAS_EMI_POL";
+
+        public static readonly string sp_LeerData = "INSUDB.PD_REA_DATA_SEND"; // _CC  ////////////////////////////////////////////////////
+        public static readonly string sp_LeerData_PD = "INSUDB.PD_REA_DATA_SEND_GEN";
+        public static readonly string sp_InfoCotCover = "INSUDB.PD_REA_COTIZACION_COVER";
+        public static readonly string sp_ValidaUsuario = "INSUDB.SPS_VAL_COD_USUARIO";
+        public static readonly string sp_InfoCotPoliza = "INSUDB.PD_REA_COTIZACION_BY_POLIZA";
+        public static readonly string sp_RemuneracionExclusion = "PD_REM_EXC_AUT";
+        public static readonly string sp_GenerarFechaFin = "PD_GEN_DNDURATION";
+        public static readonly string sp_InsertarLog = "INSUDB.INS_TBL_PD_LOG_AUTH";
+        public static readonly string sp_InsertarLogEvent = "INSUDB.INS_TBL_PD_EVENT_LOG";
+        public static readonly string sp_PerfilUsuario = "REA_USER_PROFILE";
+        public static readonly string sp_InfoTablaGenerica = "SP_REA_DATA_OF_TABLE";
+        public static readonly string sp_EliminarProcessPayment = "SP_DEL_PROCESS_PAYMENT";
+        public static readonly string sp_InsertarLog360 = "INSUDB.INS_LOG_CLIENT";
+        public static readonly string sp_LeerPolizaEstado = "PD_REA_POL_ESTADO";
+        public static readonly string sp_LeerValidacion = "SPS_GET_VALIDATION";
+        public static readonly string sp_InsertValidacion = "SPS_INSERT_VALIDATION";
+        public static readonly string sp_LeerClienteReniec = "INSUDB.REA_CLIENT_RENIEC";
+        public static readonly string sp_LeerClienteClient = "INSUDB.REA_CLIENT";
+        public static readonly string sp_UpdateReniec = "INSUDB.UPD_CLIENT_RENIEC";
+        public static readonly string sp_FixPrimaCotiza = "SP_OBT_INFO_PRIMA_COTIZA";
+        public static readonly string sp_updRemTramaEndoso = "INSUDB.PD_UPD_REM_TRAMA_ENDOSO";
+        public static readonly string sp_ReporteCotizacion = "INSUDB.PD_REPORTE_COTIZACION";
+        public static readonly string sp_ReaClientReniec = "SP_PD_REA_CLIENT_RENIEC";
+        public static readonly string sp_ReaAseguradoTrama = "SP_REA_ASEG_TRAMA";
+        public static readonly string sp_InsertDataEcommerce = "PD_INS_DATA_TRAMA_EC";
+        public static readonly string sp_GetCodHeader = "PD_SEL_MAX_NIDHEADER";
+        public static readonly string sp_GetCoverEC = "PD_REA_COVER_EC";
+        public static readonly string sp_ValEstadoCotizacion = "SP_VAL_STATE_COT";
+        public static readonly string sp_GenPremiumEstVG = "SP_GEN_PREMIUM_EST_VG";
+        public static readonly string sp_GetIgv = "SP_GET_IGV_VALUE";
+        public static readonly string sp_ValidarPendienteCIP = "SP_VALIDATE_CIP_PENDIENTE";
+        //
+        public static readonly string sp_ProcesasNewRango = "PD_PROCESA_NEW_RANGO";
+        public static readonly string sp_UpdateDetalleRangos = "UPD_COTIZACION_DET_RANGO";
+        public static readonly string sp_ProcesaCotizacionRango = "PD_PROCESA_DET_COTIZACION_BK";
+        public static readonly string sp_ProcesaCotizacionCategoria = "PD_PROCESA_DET_COTIZACION_CAT";
+        public static readonly string sp_ProcesaCotizacionCategoriaPonderada = "PD_PROCESA_DET_COTIZACION_CAT_MAT";
+        public static readonly string sp_ValidaTipoCotizacion = "SP_VAL_TIPO_COT";
+        public static readonly string sp_UpdateEstadoCotizador = "PD_UPDATE_ESTADO_COTIZADOR";
+        public static readonly string sp_ProcesaRangoEdadxAsociar = "PD_PROCESA_RANGO_X_ASOCIAR";
+
+
+        //ARJG 19/09/2022 
+        public static readonly string sp_ValApigc = "SP_VALIDAR_API_GESTCLIE";
+        public static readonly string sp_InsValError = "INS_LOG_GESTCLIE";
+        public static readonly string sp_ConAsegApi = "SP_CONS_ASEG_API";
+        public static readonly string sp_UpdateExlusion = "INSUDB.UPD_CARGA_EXCLUSION";
+        public static readonly string sp_LeerComisionTramite = "INSUDB.SP_PD_REA_COMISION_VL_TRAMITE";
+        public static readonly string sp_RelanzarDocumentos = "SP_RELANZAR_DOCUMENTOS";
+        public static readonly string sp_Configuraciondcd = "SP_CONFIGURATION_DCD";
+        public static readonly string sp_ValTramaApVg = "PD_VAL_TRAMA_COT_AP_VG"; //ED RENTA
+        public static readonly string sp_pagoDirectoAPVG = "SP_GET_PAGO_DIRECTO"; //AVS - RENTAS
+        public static readonly string sp_detailQuotation = "SP_GEN_DETAIL_INFO";
+        public static readonly string sp_InsCargaSctr = "SP_PD_INS_CARGA_MAS_SCTR"; // JDD 
+        public static readonly string sp_DelCargaSctrTMP = "SP_PD_DEL_CARGA_MAS_SCTR_TMP"; // JDD 
+        public static readonly string sp_InsLogPremium = "INSUDB.SP_INS_LOG_PREMIUM";
+        public static readonly string sp_InsCotizacionCover = "SP_INSERT_TBL_PD_COTIZACION_COVER";
+        public static readonly string sp_InsCoverByModule = "SP_INSERT_SET_NCOVER_BY_MODULE";
+
+        #endregion
+
+        #region Se colocan las tablas que usamos
+        public static readonly string tbl_CargaPD = "TBL_PD_CARGA_MAS_SCTR";
+        public static readonly string tbl_CargaPD_TMP = "TBL_PD_CARGA_MAS_SCTR_TMP";
+        public static readonly string tbl_CargaPD_Original = "TBL_PD_CARGA_MAS_SCTR_TRAMA";
+        public static readonly string tbl_CotizacionCover = "TBL_PD_COTIZACION_COVER";
+        public static readonly string tbl_CotizacionCoverPD = "DETAIL_COVER_COT_PD";
+        public static readonly string tbl_CotizacionCoverSubPD = "DETAIL_COVER_EXT_COT_PD";
+        public static readonly string tbl_CotizacionAsistencias = "TBL_PD_COTIZACION_COVER";
+        public static readonly string tbl_CotizacionBeneficios = "TBL_PD_COTIZACION_COVER";
+        public static readonly string tbl_CotizacionReglas = "TBL_PD_COTIZACION_REGLAS";
+        public static readonly string tbl_CotizacionRecargos = "TBL_PD_COTIZACION_SURCHARGE";
+        public static readonly string tbl_CotizacionExclusiones = "TBL_PD_COTIZACION_EXCLUSIONS";
+
+        public static readonly string pkg_NoteCreditSCTR = "PKG_SCTR_CREDITNOTE2_0015";
+        public static readonly string pkg_Devoluciones = "PKG_CONCI_DEV";
+        public static readonly string pkg_Devoluciones_tesoreria = "PKG_CONCI_DEV_EXA";
+        #endregion
+
+        //Inicio Rosa Angelica
+        #region Se colocan las tablas y procedure que se van a usar para carga masiva - VIDA GRUPO 
+        public static readonly string tbl_CargaMasivaRecargos = "TBL_PD_CARGA_GRUPO_RISK_V2";
+        public static readonly string tbl_CargaMasivaRecargos_Original = "TBL_PD_CARGA_MAS_SCTR_TRAMA";
+        //public static readonly string pkg_obtener_recargos = "PKG_PD_VALIDACION_GEN_ANGELICA";
+        public static readonly string sp_ValidaTramaVG = "PKG_VALIDACION_TRAMA_RECARGOS.PD_VAL_TRAMA";
+        public static readonly string sp_Ins_TramaVG = "PKG_VALIDACION_TRAMA_RECARGOS.INS_TRAMA";
+        #endregion
+        //Fin Rosa Angelica
+    }
+}
+

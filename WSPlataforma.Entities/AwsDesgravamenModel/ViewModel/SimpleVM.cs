@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WSPlataforma.Entities.AwsDesgravamenModel.ViewModel
+{
+    public class SimpleModelVM
+    {
+        public int Id { get; set; }
+        public string Description { get; set; }
+    }
+}

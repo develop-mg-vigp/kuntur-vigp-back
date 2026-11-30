@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="Connected Services\PEWSCryptoReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Update="Connected Services\PEWSGeneralReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Update="Connected Services\WsGenerarPDFReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WSPlataforma.Entities\WSPlataforma.Entities.csproj" />
+    <ProjectReference Include="..\WSPlataforma.Util\WSPlataforma.Util.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Connected Services\PEWSCryptoReference\WSPlataforma.DA.PEWSCryptoReference.DecryptTextResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSCryptoReference\WSPlataforma.DA.PEWSCryptoReference.EncryptTextResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSCryptoReference\WSPlataforma.DA.PEWSCryptoReference.SignerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.ActualizarCIPMod1Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.BEWSActualizaCIPResponseMod1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.BEWSConsultarCIPResponseMod1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.BEWSConsultarSolicitudResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.BEWSElimCIPResponseMod1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.BEWSGenCIPResponseMod1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.ConsultarCIPMod1Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.ConsultarSolicitudPagov2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.EliminarCIPMod1Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\PEWSGeneralReference\WSPlataforma.DA.PEWSGeneralReference.GenerarCIPMod1Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Connected Services\WsGenerarPDFReference\WsGenerarPDFexterno.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Connected Services\WsGenerarPDFReference\WsGenerarPDFexterno1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\PEWSCryptoReference\" />
+    <WCFMetadataStorage Include="Connected Services\PEWSGeneralReference\" />
+    <WCFMetadataStorage Include="Connected Services\WsGenerarPDFReference\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Connected Services\PEWSCryptoReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Connected Services\PEWSGeneralReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Connected Services\WsGenerarPDFReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <PackageReference Include="DocumentFormat.OpenXml.Framework" Version="3.5.1" />
+    <PackageReference Include="Google.Apis.Core" Version="1.75.0" />
+    <PackageReference Include="HtmlRenderer.Core" Version="1.6.1" />
+    <PackageReference Include="HtmlRenderer.PdfSharp" Version="1.6.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.11" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.300" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <PackageReference Include="RestSharp" Version="114.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Serilog.Sinks.Map" Version="2.0.0" />
+    <PackageReference Include="Spire.PDF" Version="12.8.3" />
+    <PackageReference Include="SpreadsheetLight" Version="3.5.0" />
+    <PackageReference Include="System.ServiceModel.Duplex" Version="6.0.0" />
+    <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.Security" Version="6.0.0" />
+  </ItemGroup>
+  <ItemGroup Label="Compile items now included by globbing that were not in the original project file">
+    <Compile Remove="AwsDesgravamenDA.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceModel.Federation" Version="4.10.*" />
+  </ItemGroup>
+</Project>

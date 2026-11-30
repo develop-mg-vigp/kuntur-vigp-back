@@ -1,0 +1,43 @@
+﻿query GetRate($request: [GetTariffAndCommissionRequestDTO]) {
+  getRate(request: $request) {
+    errors {
+      code
+      message
+    }
+    fields {
+      id
+      tariff
+      field
+      fieldEquivalenceCore
+      areaGroup
+      activityGroup
+      enterprise {
+        size
+        minimumPremium
+        minimumPremiumEndoso
+        netRate {
+          id
+          description
+          rate
+        }
+        riskRate {
+          id
+          description
+          rate
+        }
+      }
+      channels {
+        roleId
+        roleDescription
+        roleType
+      }
+      channelDistributions {
+        roleId
+        distribution
+      }
+      discount
+      activityVariation
+      commission
+    }
+  }
+}
