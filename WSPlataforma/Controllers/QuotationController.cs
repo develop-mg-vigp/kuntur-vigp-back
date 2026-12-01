@@ -737,13 +737,17 @@ namespace WSPlataforma.Controllers
         /// <param name="certype">Tipo de certificado.</param>
         /// <param name="codProduct">Código del producto a consultar.</param>
         /// <returns>Retorna la lista de estados configurados aplicables.</returns>
-        [Route("GetStatusList")]
-        [HttpGet]
-        [SecurityValidationAttribute]
-        public List<StatusVM> GetStatusList([FromQuery] string certype, [FromQuery] string codProduct)
-        {
-            return quotationCORE.GetStatusList(certype, codProduct);
-        }
+        // [MIGRACIÓN VIGP] GetStatusList se movió al módulo Vida Inversión
+        // (Controllers/VidaInversion/VigpQueryController.cs, misma ruta Api/QuotationManager/GetStatusList).
+        // Aquí ejecutaba PKG_PV_COTIZACION.REA_EST_COTIZA con cnxStringOracleTIMEP (= DBNCVL); el módulo usa VISUALTIME7.
+        // Se comenta para no duplicar la ruta (esta API será solo de VIGP).
+        //[Route("GetStatusList")]
+        //[HttpGet]
+        //[SecurityValidationAttribute]
+        //public List<StatusVM> GetStatusList([FromQuery] string certype, [FromQuery] string codProduct)
+        //{
+        //    return quotationCORE.GetStatusList(certype, codProduct);
+        //}
 
         /// <summary>
         /// Obtiene la lista de motivos o razones tipificadas para la aprobación o rechazo de un trámite o cotización.
@@ -3119,19 +3123,19 @@ namespace WSPlataforma.Controllers
             return quotationCORE.getRecotizacion(tipo, cotizacion);
         }
 
-        /// <summary>
-        /// Obtiene una vista preliminar (pre-cotización) de los datos y primas antes de la confirmación final de la transacción.
-        /// </summary>
-        /// <param name="data">Datos básicos requeridos para calcular la vista previa.</param>
-        /// <returns>Retorna la estructura preliminar de la cotización.</returns>
-        [Route("GetCotizacionPre")]
-        [HttpPost]
-        [EncryptApi]
-        [SecurityValidationAttribute]
-        public QuotationVM GetCotizacionPre([FromBody] QuotationCabBM data)
-        {
-            return quotationCORE.GetCotizacionPre(data);
-        }
+        // [MIGRACIÓN VIGP] GetCotizacionPre se movió al módulo Vida Inversión
+        // (Controllers/VidaInversion/VigpQuotationController.cs, misma ruta Api/QuotationManager/GetCotizacionPre).
+        // Es exclusivo de VIGP (PKG_PD_PROCCES_QUOTATION_VIGP.GET_INFO_COTIZACION_PRE) y aquí se ejecutaba con
+        // cnxStringOracleTIMEP (= DBNCVL), donde no están las cotizaciones VIGP. Se comenta para no duplicar la ruta.
+        //
+        // [Route("GetCotizacionPre")]
+        // [HttpPost]
+        // [EncryptApi]
+        // [SecurityValidationAttribute]
+        // public QuotationVM GetCotizacionPre([FromBody] QuotationCabBM data)
+        // {
+        //     return quotationCORE.GetCotizacionPre(data);
+        // }
 
         /// <summary>
         /// Consulta el estado actual de procesamiento y los posibles errores encontrados en una trama de asegurados cargada previamente.

@@ -1756,7 +1756,7 @@ namespace WSPlataforma.Controllers
             return response;
         }
 
-        public void DeleteFiles(string sruta)
+        private void DeleteFiles(string sruta)
         {
             try
             {

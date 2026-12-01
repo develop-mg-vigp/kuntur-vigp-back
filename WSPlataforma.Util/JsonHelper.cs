@@ -36,6 +36,14 @@ public static class JsonHelper
             new StringToLongConverter(),
             new StringToNullableLongConverter(),
 
+            // 3.1 Manejo de Enteros Cortos (Int16)
+            new StringToShortConverter(),
+            new StringToNullableShortConverter(),
+
+            // 3.2 Booleanos que llegan como número o texto (0/1, "true"), como los aceptaba Newtonsoft
+            new FlexibleBooleanConverter(),
+            new FlexibleNullableBooleanConverter(),
+
             // 4. Manejo de Decimales y Doubles
             new FlexibleDecimalConverter(),
             new FlexibleNullableDecimalConverter(),

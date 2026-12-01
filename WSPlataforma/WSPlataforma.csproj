@@ -45,9 +45,17 @@
     <Content Include="GraphQueries\SCTR\getRateDemo.txt" />
     <Content Include="GraphQueries\SCTR\getSuscription.txt" />
     <Content Include="GraphQueries\SCTR\getVersion.txt" />
-    <Content Include="Others\EmailTemplates\ContractorInsuredRN.html" />
-    <Content Include="Others\EmailTemplates\ContractorRN.html" />
-    <Content Include="Others\EmailTemplates\cotizacion.html" />
+    <!-- VIGP: el correo de registro negativo lee estas plantillas desde la carpeta de salida (AppContext.BaseDirectory) -->
+    <Content Include="Others\EmailTemplates\ContractorInsuredRN.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Others\EmailTemplates\ContractorRN.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- VIGP: el envío de la cotización por correo (Api/PDFGenerator/SendDocument) lee esta plantilla desde la carpeta de salida -->
+    <Content Include="Others\EmailTemplates\cotizacion.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Others\Footers\condiciones_particulares_pension.html" />
     <Content Include="Others\Headers\Both.html" />
     <Content Include="Others\Headers\Both_mapfre.html" />

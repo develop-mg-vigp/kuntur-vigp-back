@@ -5,9 +5,23 @@ namespace WSPlataforma.Util
 {
     public class SaveDocumentsVIGPPolicy : IFileValidationPolicy
     {
+        // [MIGRACIÓN VIGP]: lector de SP_REA_PARAM_CONFIG. Por defecto Generic.GetParamConfig (cnxStringOracleTIMEP);
+        // en este repo esa conexión apunta a DBNCVL, así que el módulo VIGP pasa el lector de INSUDB@VISUALTIME7
+        // (VidaInversionDABase.GetParamConfig), que es donde el legado leía SIZE_IMG, SIZE_DOC y UPLOAD_RATE_LIMIT_*.
+        private readonly Func<string, string> _getParamConfig;
+
+        public SaveDocumentsVIGPPolicy() : this(null)
+        {
+        }
+
+        public SaveDocumentsVIGPPolicy(Func<string, string> getParamConfig)
+        {
+            _getParamConfig = getParamConfig ?? (key => new Generic().GetParamConfig(key));
+        }
+
         public FileValidationContext BuildContext()
         {
-            var generic = new Generic();
+            var getParam = _getParamConfig;
 
             return new FileValidationContext
             {
@@ -33,12 +47,12 @@ namespace WSPlataforma.Util
                 },
                 UploadRateLimitSettings = new UploadRateLimitSettings
                 {
-                    MaxRequests = SafeGetIntParam(generic, "UPLOAD_RATE_LIMIT_MAX_REQUESTS", 10),
-                    WindowSeconds = SafeGetIntParam(generic, "UPLOAD_RATE_LIMIT_WINDOW_SECONDS", 60),
+                    MaxRequests = SafeGetIntParam(getParam, "UPLOAD_RATE_LIMIT_MAX_REQUESTS", 10),
+                    WindowSeconds = SafeGetIntParam(getParam, "UPLOAD_RATE_LIMIT_WINDOW_SECONDS", 60),
                     IsEnabled = true
                 },
-                MaxImageBytes = FileSecurityService.MbToBytesOrDefault(generic.GetParamConfig("SIZE_IMG"), 1),
-                MaxDocumentBytes = FileSecurityService.MbToBytesOrDefault(generic.GetParamConfig("SIZE_DOC"), 1)
+                MaxImageBytes = FileSecurityService.MbToBytesOrDefault(getParam("SIZE_IMG"), 1),
+                MaxDocumentBytes = FileSecurityService.MbToBytesOrDefault(getParam("SIZE_DOC"), 1)
             };
         }
 
@@ -108,10 +122,10 @@ namespace WSPlataforma.Util
             return bytes;
         }
 
-        private static int SafeGetIntParam(Generic generic, string key, int defaultValue)
+        private static int SafeGetIntParam(Func<string, string> getParamConfig, string key, int defaultValue)
         {
             int parsed;
-            var value = generic.GetParamConfig(key);
+            var value = getParamConfig(key);
             return int.TryParse(value, out parsed) && parsed > 0 ? parsed : defaultValue;
         }
     }

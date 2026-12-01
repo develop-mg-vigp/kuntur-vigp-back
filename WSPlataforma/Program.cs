@@ -24,6 +24,15 @@ namespace WSPlataforma
             // Mostrar errores criptográficos completos en logs de depuración
             Microsoft.IdentityModel.Logging.IdentityModelEventSource.ShowPII = true;
 
+            // [MIGRACIÓN VIGP] Misma cultura que el legado (Web.config: <globalization uiCulture="es" culture="es-MX" />).
+            // El código migrado usa Convert.ToDateTime / ToString sin cultura y el front manda fechas "dd/MM/yyyy":
+            // con la cultura del equipo (p. ej. en-US) "05/12/2026" se leería como 12 de mayo.
+            var legacyCulture = new System.Globalization.CultureInfo("es-MX");
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = legacyCulture;
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo("es");
+            System.Globalization.CultureInfo.CurrentCulture = legacyCulture;
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("es");
+
             try
             {
                 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -37,6 +46,7 @@ namespace WSPlataforma
 
                 // 1. Registro de Servicios (UNA SOLA VEZ)
                 builder.Services.AddWebApiServices();
+                builder.Services.AddVidaInversionModule();
 
                 // ====================================================================
                 // CONFIGURACIÓN DE LLAVES DE FIRMA JWT (Soporte Dual + Fábrica Permisiva)

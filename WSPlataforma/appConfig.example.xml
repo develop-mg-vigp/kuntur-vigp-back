@@ -274,7 +274,7 @@
 		<add key="pathRegistroNegativo" value="https://serviciosqa.protectasecurity.pe/RegNegativoApiQA/API/REGNEGATIVO/getCoincidenceRegNegativo" />
 		
 		<!-- Prod-->
-		<!--<add key="pathRegistroNegativo" value="https://servicios.protectasecurity.pe/RegNegativoApi/API/REGNEGATIVO/getCoincidenceRegNegativo" /> -->
+		<!--<add key="pathRegistroNegativo" value="https://serviciosqa.protectasecurity.pe/RegNegativoApi/API/REGNEGATIVO/getCoincidenceRegNegativo" /> -->
 		
 		<!-- Fin Registro Negativo-->
 
@@ -282,7 +282,9 @@
 		<!--Desarrollo-->
 		<!--<add key="CalculateScoreVIGP" value="https://localhost:7126/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" /> -->
 		<!--Calidad-->
-		<add key="CalculateScoreVIGP" value="https://protectavigp.protectasecurity.pe/backend/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" /> 
+		<add key="CalculateScoreVIGP" value="https://protectavigp-qas.protectasecurity.pe/backend/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" />
+		<!--<add key="CalculateScoreVIGP" value="https://protectavigp.protectasecurity.pe/backend/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" /> (producción)-->
+
 		<!--<add key="CalculateScoreVIGP" value="https://servicios360.protectasecurity.pe/qa/api/Scoring/calculate?quoteId={0}&amp;typeClient={1}" />-->
 		<!--Prod-->
 		<!--<add key="CalculateScoreVIGP" value="" />-->
@@ -293,12 +295,12 @@
 		<add key="cliente360" value="https://serviciosqa.protectasecurity.pe/ApiWSGClienteQA/api/{0}" />
 		<!--<add key="cliente360" value="https://soatservicios.protectasecurity.pe/WSGCliente/Api/{0}" />-->
 		<!-- DEV -->
-		<!--<add key="PagoGeneraCIP" value="https://servicios.protectasecurity.pe/WSPlataformaDigitaldev/api/Pago/pagoefectivo/generarcip" />-->
+		<!--<add key="PagoGeneraCIP" value="https://serviciosqa.protectasecurity.pe/WSPlataformaDigitaldev/api/Pago/pagoefectivo/generarcip" />-->
 		<!-- QA -->
 		<!-- <add key="PagoGeneraCIP" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/Pago/pagoefectivo/generarcip" />-->
 		<add key="PagoGeneraCIP" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/Pago/pagoefectivo/generarcip" />
 		<!--PROD-->
-		<!--<add key="PagoGeneraCIP" value="https://servicios.protectasecurity.pe/WSPlataformaDigital/api/Pago/pagoefectivo/generarcip" />-->
+		<!--<add key="PagoGeneraCIP" value="https://serviciosqa.protectasecurity.pe/WSPlataformaDigital/api/Pago/pagoefectivo/generarcip" />-->
 		<add key="sunatBase" value="http://172.23.2.103:82" />
 		<!--<add key="pagosBase" value="https://servicesdev.protectasecurity.pe/wsplataformadigital/api/{0}" />-->
 		<add key="pagosBase" value="https://serviciosqa.protectasecurity.pe/WSPlataformadigitalQas/api/{0}" />
@@ -308,7 +310,7 @@
 		<add key="pagosBaseNiubiz" value ="https://serviciosqa.protectasecurity.pe/wspdqas/api/{0}" />
 		<!-- <add key="pagosBase" value="http://190.216.170.173/apistaging/api/{0}" /> -->
 		<!--<add key="pagosBase" value="http://190.216.170.173/apitime7/api/{0}" />-->
-		<!--<add key="pagosBase" value="https://servicios.protectasecurity.pe/WSPlataformaDigital/api/{0}" />-->
+		<!--<add key="pagosBase" value="https://serviciosqa.protectasecurity.pe/WSPlataformaDigital/api/{0}" />-->
 		<add key="consultarCliente" value="Cliente/GestionarCliente" />
 		<add key="consultarCliente1" value="Cliente/GestionarClienteReniec" />
 		<add key="pagosCanal" value="codechannel/obtenertipopagocanal/" />
@@ -388,6 +390,7 @@
 		<add key="documentAuth11" value="1;2" />
 		<add key="documentAuth12" value="1;2" />
 		<add key="documentAuth13" value="2;4;6;14" />
+		<!-- [MIGRACIÓN VIGP] VIGP (producto-canal 18): DNI y Carné de Extranjería. No estaba en ningún appConfig del repo legado; confirmar contra el appConfig desplegado en producción. -->
 		<add key="documentAuth18" value="2;4" />
 		<add key="typefactura6" value="1;2" />
 		<add key="typefactura8" value="1;2" />
